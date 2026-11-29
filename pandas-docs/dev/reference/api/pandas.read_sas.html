@@ -627,13 +627,14 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">iterator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">compression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'infer'</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/sas/sasreader.py#L86-L214"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_sas" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/sas/sasreader.py#L120-L257"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_sas" title="Link to this definition">#</a></dt>
 <dd><p>Read SAS files stored as either XPORT or SAS7BDAT format files.</p>
 <p>The file format is inferred from the file extension if not explicitly
 specified. Supports both full reads and chunked iteration.</p>
@@ -653,6 +654,13 @@ URLs require the <code class="docutils literal notranslate"><span class="pre">s3
 ‘sas7bdat’, uses the corresponding format.</p>
 </dd>
 <dt><strong>index</strong><span class="classifier">identifier of index column, defaults to None</span></dt><dd><p>Identifier of column that should be used as index of the DataFrame.</p>
+</dd>
+<dt><strong>columns</strong><span class="classifier">list-like of str, optional</span></dt><dd><p>Names of the columns to read, returned in the given order. The other
+columns are skipped during parsing, which saves time and memory on
+wide files. Must include <code class="docutils literal notranslate"><span class="pre">index</span></code> if it is given.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
 </dd>
 <dt><strong>encoding</strong><span class="classifier">str, ‘infer’ or None, default is None</span></dt><dd><p>Encoding for text data.  If None, text data are stored as raw bytes.
 <code class="docutils literal notranslate"><span class="pre">'infer'</span></code> decodes SAS7BDAT files using the encoding recorded in the
