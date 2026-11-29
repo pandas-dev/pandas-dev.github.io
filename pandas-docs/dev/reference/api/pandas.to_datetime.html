@@ -600,7 +600,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/tools/datetimes.py#L848-L1296"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.to_datetime" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/tools/datetimes.py#L848-L1327"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.to_datetime" title="Link to this definition">#</a></dt>
 <dd><p>Convert argument to datetime.</p>
 <p>This function converts a scalar, array-like, <a class="reference internal" href="pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> or
 <a class="reference internal" href="pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>/dict-like to a pandas datetime object.</p>
@@ -663,6 +663,16 @@ time string (not necessarily in exactly the same format);</p></li>
 <li><p>“mixed”, to infer the format for each element individually. This is risky,
 and you should probably use it along with <cite>dayfirst</cite>.</p></li>
 </ul>
+<p>If <code class="docutils literal notranslate"><span class="pre">format</span></code> is not given and the first non-null element is a string,
+pandas tries to infer the format from that element and, if it can, uses it
+to parse all elements. With <code class="docutils literal notranslate"><span class="pre">errors=&quot;coerce&quot;</span></code>, elements that do not
+match the inferred format become <a class="reference internal" href="pandas.NaT.html#pandas.NaT" title="pandas.NaT"><code class="xref py py-const docutils literal notranslate"><span class="pre">NaT</span></code></a>; otherwise, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+is raised. A common case is ISO8601 strings with and without fractional
+seconds, since <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime.isoformat" title="(in Python v3.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">datetime.datetime.isoformat()</span></code></a> omits the fractional
+part when the microsecond is 0; pass <code class="docutils literal notranslate"><span class="pre">format=&quot;ISO8601&quot;</span></code> for such input.
+If the format cannot be inferred, each element is parsed individually
+(with a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> if there is more than one non-null element). See
+<a class="reference internal" href="#to-datetime-format-inference-examples"><span class="std std-ref">Examples</span></a>.</p>
 <div class="deprecated">
 <p><span class="versionmodified deprecated">Deprecated since version 3.1.0: </span>Passing integer or float values together with <code class="docutils literal notranslate"><span class="pre">format</span></code> is
 deprecated; cast them to strings first. In a future version numeric
@@ -839,6 +849,23 @@ unexpected behavior use a fixed-width exact type.</p>
 <p>Using a non-unix epoch origin</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"D"</span><span class="p">,</span> <span class="n">origin</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"1960-01-01"</span><span class="p">))</span>
 <span class="go">DatetimeIndex(['1960-01-02', '1960-01-03', '1960-01-04'],</span>
+<span class="go">              dtype='datetime64[us]', freq=None)</span>
+</pre></div>
+</div>
+<p id="to-datetime-format-inference-examples"><strong>Inferring the format</strong></p>
+<p>Elements in a different format from the first one raise a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="s2">"2018-10-26 12:00:00.500"</span><span class="p">,</span> <span class="s2">"2018-10-26 12:00:01"</span><span class="p">]</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">ValueError: time data "2018-10-26 12:00:01" doesn't match format</span>
+<span class="go">"%Y-%m-%d %H:%M:%S.%f". You might want to try: ...</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">format=&quot;ISO8601&quot;</span></code> instead:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="s2">"2018-10-26 12:00:00.500"</span><span class="p">,</span> <span class="s2">"2018-10-26 12:00:01"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"ISO8601"</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">DatetimeIndex(['2018-10-26 12:00:00.500000', '2018-10-26 12:00:01'],</span>
 <span class="go">              dtype='datetime64[us]', freq=None)</span>
 </pre></div>
 </div>
