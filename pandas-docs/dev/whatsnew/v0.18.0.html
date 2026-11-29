@@ -47,7 +47,7 @@
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -1171,7 +1171,7 @@ This change not only affects the display to the console, but also the output of 
 <p>When a DataFrame’s slice is updated with a new slice of the same dtype, the dtype of the DataFrame will now remain the same. (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/10503">GH 10503</a>)</p>
 <p>Previous behavior:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
-<span class="go">                           'b': pd.Series([100, 200, 300], dtype='uint32')})</span>
+<span class="gp">   ...: </span>                   <span class="s1">'b'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'uint32'</span><span class="p">)})</span>
 
 <span class="gp">In [7]: </span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span>
 <span class="gh">Out[7]:</span>
@@ -1208,8 +1208,8 @@ This change not only affects the display to the console, but also the output of 
 <p>When a DataFrame’s integer slice is partially updated with a new slice of floats that could potentially be down-casted to integer without losing precision, the dtype of the slice will be set to float instead of integer.</p>
 <p>Previous behavior:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span>
-<span class="go">                          columns=list('abc'),</span>
-<span class="go">                          index=[[4,4,8], [8,10,12]])</span>
+<span class="gp">   ...: </span>                  <span class="n">columns</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">),</span>
+<span class="gp">   ...: </span>                  <span class="n">index</span><span class="o">=</span><span class="p">[[</span><span class="mi">4</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">12</span><span class="p">]])</span>
 
 <span class="gp">In [5]: </span><span class="n">df</span>
 <span class="gh">Out[5]:</span>
@@ -1436,15 +1436,15 @@ the <code class="docutils literal notranslate"><span class="pre">dtype</span></c
 <p><code class="docutils literal notranslate"><span class="pre">Series.rank</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrame.rank</span></code> now have the same signature (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/11759">GH 11759</a>)</p>
 <p>Previous signature</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s1">'average'</span><span class="p">,</span> <span class="n">na_option</span><span class="o">=</span><span class="s1">'keep'</span><span class="p">,</span>
-<span class="go">                              ascending=True, pct=False)</span>
+<span class="gp">   ...: </span>                      <span class="n">ascending</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pct</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gh">Out[3]:</span>
 <span class="go">0    1</span>
 <span class="go">1    2</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [4]: </span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">numeric_only</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="go">                                 method='average', na_option='keep',</span>
-<span class="go">                                 ascending=True, pct=False)</span>
+<span class="gp">   ...: </span>                         <span class="n">method</span><span class="o">=</span><span class="s1">'average'</span><span class="p">,</span> <span class="n">na_option</span><span class="o">=</span><span class="s1">'keep'</span><span class="p">,</span>
+<span class="gp">   ...: </span>                         <span class="n">ascending</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">pct</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gh">Out[4]:</span>
 <span class="go">   0</span>
 <span class="go">0  1</span>
@@ -1610,7 +1610,7 @@ These are downsampling operations (going from a higher frequency to a lower one)
 performed with the <code class="docutils literal notranslate"><span class="pre">Resampler</span></code> objects with <a class="reference internal" href="../reference/api/pandas.api.typing.Resampler.bfill.html#pandas.api.typing.Resampler.bfill" title="pandas.api.typing.Resampler.bfill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">bfill()</span></code></a>,
 <a class="reference internal" href="../reference/api/pandas.api.typing.Resampler.ffill.html#pandas.api.typing.Resampler.ffill" title="pandas.api.typing.Resampler.ffill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ffill()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">fillna</span></code> and <a class="reference internal" href="../reference/api/pandas.api.typing.Resampler.asfreq.html#pandas.api.typing.Resampler.asfreq" title="pandas.api.typing.Resampler.asfreq"><code class="xref py py-meth docutils literal notranslate"><span class="pre">asfreq()</span></code></a> methods.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [89]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int64'</span><span class="p">),</span>
-<span class="go">              index=pd.date_range('2010-01-01', periods=5, freq='Q'))</span>
+<span class="gp">   ...: </span>      <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s1">'2010-01-01'</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s1">'Q'</span><span class="p">))</span>
 
 <span class="gp">In [90]: </span><span class="n">s</span>
 <span class="gh">Out[90]:</span>

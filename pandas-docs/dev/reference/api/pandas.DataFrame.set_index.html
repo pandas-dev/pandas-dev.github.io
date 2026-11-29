@@ -47,7 +47,7 @@
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/copybutton.js?v=c56f9ae3"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
@@ -778,19 +778,21 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">verify_integrity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L7765-L8026"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.set_index" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L7765-L8023"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.set_index" title="Link to this definition">#</a></dt>
 <dd><p>Set the DataFrame index using existing columns.</p>
 <p>Set the DataFrame index (row labels) using one or more existing
-columns or arrays (of the correct length). The index can replace the
-existing index or expand on it.</p>
+columns. The index can replace the existing index or expand on it.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>keys</strong><span class="classifier">label or array-like or list of labels/arrays</span></dt><dd><p>This parameter can be either a single column key, a single array of
-the same length as the calling DataFrame, or a list containing an
-arbitrary combination of column keys and arrays. Here, “array”
-encompasses <a class="reference internal" href="pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, <a class="reference internal" href="pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>, <code class="docutils literal notranslate"><span class="pre">np.ndarray</span></code>, and
-instances of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>.</p>
+<dt><strong>keys</strong><span class="classifier">label or list of labels</span></dt><dd><p>A single column key or a list of column keys.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Passing arrays (<a class="reference internal" href="pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, <a class="reference internal" href="pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>, <code class="docutils literal notranslate"><span class="pre">np.ndarray</span></code>,
+nested <code class="docutils literal notranslate"><span class="pre">list</span></code>, or <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterator</span></code></a>) as or
+within <code class="docutils literal notranslate"><span class="pre">keys</span></code> is deprecated. Use <a class="reference internal" href="pandas.DataFrame.set_axis.html#pandas.DataFrame.set_axis" title="pandas.DataFrame.set_axis"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.set_axis()</span></code></a> instead,
+or add the array as a column with <a class="reference internal" href="pandas.DataFrame.assign.html#pandas.DataFrame.assign" title="pandas.DataFrame.assign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.assign()</span></code></a> and
+pass its label.</p>
+</div>
 </dd>
 <dt><strong>drop</strong><span class="classifier">bool, default True</span></dt><dd><p>Delete columns to be used as the new index.</p>
 </dd>
@@ -828,6 +830,8 @@ directly instead.</p>
 <dl class="simple">
 <dt><a class="reference internal" href="pandas.DataFrame.reset_index.html#pandas.DataFrame.reset_index" title="pandas.DataFrame.reset_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataFrame.reset_index</span></code></a></dt><dd><p>Opposite of set_index.</p>
 </dd>
+<dt><a class="reference internal" href="pandas.DataFrame.set_axis.html#pandas.DataFrame.set_axis" title="pandas.DataFrame.set_axis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataFrame.set_axis</span></code></a></dt><dd><p>Set the index from an array.</p>
+</dd>
 <dt><a class="reference internal" href="pandas.DataFrame.reindex.html#pandas.DataFrame.reindex" title="pandas.DataFrame.reindex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataFrame.reindex</span></code></a></dt><dd><p>Change to new indices or expand indices.</p>
 </dd>
 <dt><a class="reference internal" href="pandas.DataFrame.reindex_like.html#pandas.DataFrame.reindex_like" title="pandas.DataFrame.reindex_like"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DataFrame.reindex_like</span></code></a></dt><dd><p>Change to same indices as other DataFrame.</p>
@@ -837,8 +841,7 @@ directly instead.</p>
 <p class="rubric">Notes</p>
 <p>Columns and Series do not store a <code class="docutils literal notranslate"><span class="pre">freq</span></code>, so a <a class="reference internal" href="pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatetimeIndex</span></code></a>
 or <a class="reference internal" href="pandas.TimedeltaIndex.html#pandas.TimedeltaIndex" title="pandas.TimedeltaIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimedeltaIndex</span></code></a> created from a column has <code class="docutils literal notranslate"><span class="pre">freq=None</span></code>; set
-<code class="docutils literal notranslate"><span class="pre">.index.freq</span></code> on the result to restore it. Passing the index directly
-as <code class="docutils literal notranslate"><span class="pre">keys</span></code> keeps its <code class="docutils literal notranslate"><span class="pre">freq</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">.index.freq</span></code> on the result to restore it.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="p">{</span>
@@ -873,26 +876,6 @@ as <code class="docutils literal notranslate"><span class="pre">keys</span></cod
 <span class="go">2014  4     40</span>
 <span class="go">2013  7     84</span>
 <span class="go">2014  10    31</span>
-</pre></div>
-</div>
-<p>Create a MultiIndex using an Index and a column:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]),</span> <span class="s2">"year"</span><span class="p">])</span>
-<span class="go">         month  sale</span>
-<span class="go">   year</span>
-<span class="go">1  2012  1      55</span>
-<span class="go">2  2014  4      40</span>
-<span class="go">3  2013  7      84</span>
-<span class="go">4  2014  10     31</span>
-</pre></div>
-</div>
-<p>Create a MultiIndex using two Series:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="o">**</span><span class="mi">2</span><span class="p">])</span>
-<span class="go">      month  year  sale</span>
-<span class="go">1 1       1  2012    55</span>
-<span class="go">2 4       4  2014    40</span>
-<span class="go">3 9       7  2013    84</span>
-<span class="go">4 16     10  2014    31</span>
 </pre></div>
 </div>
 <p>Append a column to the existing index:</p>
