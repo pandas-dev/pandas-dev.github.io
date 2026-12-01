@@ -767,7 +767,7 @@
 <h1>pandas.DataFrame.astype<a class="headerlink" href="#pandas-dataframe-astype" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.DataFrame.astype">
-<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">astype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raise'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L6660-L6867"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.astype" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">astype</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dtype</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raise'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L6660-L6889"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.astype" title="Link to this definition">#</a></dt>
 <dd><p>Cast a pandas object to a specified dtype <code class="docutils literal notranslate"><span class="pre">dtype</span></code>.</p>
 <p>This method allows the conversion of the data types of pandas objects,
 including DataFrames and Series, to the specified dtype. It supports casting
@@ -834,6 +834,11 @@ column labels (or, for a Series, not its name); those always raise
 timezone-aware dtype will raise an exception.
 Use <a class="reference internal" href="pandas.Series.dt.tz_localize.html#pandas.Series.dt.tz_localize" title="pandas.Series.dt.tz_localize"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.dt.tz_localize()</span></code></a> instead.</p>
 </div>
+<p>Casting datetime64 data to <code class="docutils literal notranslate"><span class="pre">str</span></code> uses a format chosen from the values
+rather than the unit. The time is omitted if all values are at midnight
+(timezone-naive data only), and fractional seconds are shown with the
+fewest digits (0, 3, 6 or 9) that represent every value exactly. Use
+<a class="reference internal" href="pandas.Series.dt.strftime.html#pandas.Series.dt.strftime" title="pandas.Series.dt.strftime"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.dt.strftime()</span></code></a> for a fixed format.</p>
 <p class="rubric">Examples</p>
 <p>Create a DataFrame:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"col1"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s2">"col2"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]}</span>
@@ -895,6 +900,22 @@ Use <a class="reference internal" href="pandas.Series.dt.tz_localize.html#pandas
 <span class="go">1   2020-01-02</span>
 <span class="go">2   2020-01-03</span>
 <span class="go">dtype: datetime64[us]</span>
+</pre></div>
+</div>
+<p>Cast to <code class="docutils literal notranslate"><span class="pre">str</span></code>. The time is omitted because all values are at midnight:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser_date</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="go">0    2020-01-01</span>
+<span class="go">1    2020-01-02</span>
+<span class="go">2    2020-01-03</span>
+<span class="go">dtype: str</span>
+</pre></div>
+</div>
+<p>Use <a class="reference internal" href="pandas.Series.dt.strftime.html#pandas.Series.dt.strftime" title="pandas.Series.dt.strftime"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.dt.strftime()</span></code></a> for a fixed format:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ser_date</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">)</span>
+<span class="go">0    2020-01-01 00:00:00</span>
+<span class="go">1    2020-01-02 00:00:00</span>
+<span class="go">2    2020-01-03 00:00:00</span>
+<span class="go">dtype: str</span>
 </pre></div>
 </div>
 </dd></dl>
