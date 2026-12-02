@@ -2558,7 +2558,7 @@ value will be an iterable object of type <code class="docutils literal notransla
 <span class="gp">   .....: </span>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
 <span class="gp">   .....: </span>        <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 <span class="gp">   .....: </span>
-<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7fede1c8b6b0&gt;</span>
+<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7fd3afb381a0&gt;</span>
 <span class="go">          0         1         2         3</span>
 <span class="go">0 -1.294524  0.413738  0.276662 -0.472035</span>
 <span class="go">1 -0.013960 -0.362543 -0.006154 -0.923061</span>
@@ -8143,8 +8143,10 @@ default <code class="docutils literal notranslate"><span class="pre">Text</span>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Due to the limited support for timedelta’s in the different database
-flavors, columns with type <code class="docutils literal notranslate"><span class="pre">timedelta64</span></code> will be written as integer
-values as nanoseconds to the database and a warning will be raised. The only
+flavors, columns with type <code class="docutils literal notranslate"><span class="pre">timedelta64</span></code> will be written to the database as
+integer values in the column’s unit (for example microseconds for
+<code class="docutils literal notranslate"><span class="pre">timedelta64[us]</span></code>), and a warning naming that unit will be raised. Columns
+with a pyarrow <code class="docutils literal notranslate"><span class="pre">duration</span></code> type are written as nanoseconds. The only
 exception to this is when using the ADBC PostgreSQL driver in which case a
 timedelta will be written to the database as an <code class="docutils literal notranslate"><span class="pre">INTERVAL</span></code></p>
 </div>
