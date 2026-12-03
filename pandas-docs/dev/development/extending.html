@@ -549,7 +549,7 @@ pandas.</p>
 <a class="reference internal" href="../reference/api/pandas.api.extensions.register_index_accessor.html#pandas.api.extensions.register_index_accessor" title="pandas.api.extensions.register_index_accessor"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.api.extensions.register_index_accessor()</span></code></a>, to add additional
 “namespaces” to pandas objects. All of these follow a similar convention: you
 decorate a class, providing the name of attribute to add. The class’s
-<code class="docutils literal notranslate"><span class="pre">__init__</span></code> method gets the object being decorated. For example:</p>
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code> method gets the object the attribute is accessed on. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">extensions</span><span class="o">.</span><span class="n">register_dataframe_accessor</span><span class="p">(</span><span class="s2">"geo"</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">GeoAccessor</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pandas_obj</span><span class="p">):</span>
@@ -603,6 +603,24 @@ as a class attribute instead:</p>
     <span class="n">plot</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">extensions</span><span class="o">.</span><span class="n">Accessor</span><span class="p">(</span><span class="s2">"plot"</span><span class="p">,</span> <span class="n">GeoPlotAccessor</span><span class="p">)</span>
 </pre></div>
 </div>
+<p>The same assignment adds an accessor to classes that have no <code class="docutils literal notranslate"><span class="pre">register_*_accessor</span></code>
+decorator, such as the groupby, resample and window classes in <code class="docutils literal notranslate"><span class="pre">pandas.api.typing</span></code>.
+The accessor’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> then receives the groupby, resample or window object:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SpanAccessor</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">groupby</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_groupby</span> <span class="o">=</span> <span class="n">groupby</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groupby</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_groupby</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">typing</span><span class="o">.</span><span class="n">DataFrameGroupBy</span><span class="o">.</span><span class="n">span</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">extensions</span><span class="o">.</span><span class="n">Accessor</span><span class="p">(</span>
+    <span class="s2">"span"</span><span class="p">,</span> <span class="n">SpanAccessor</span>
+<span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"key"</span><span class="p">)</span><span class="o">.</span><span class="n">span</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Unlike the decorators, this assignment does not warn if it replaces an existing
+attribute.</p>
 </section>
 <section id="extension-types">
 <span id="extending-extension-types"></span><h2>Extension types<a class="headerlink" href="#extension-types" title="Link to this heading">#</a></h2>
