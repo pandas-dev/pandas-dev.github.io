@@ -767,7 +767,7 @@
 <h1>pandas.DataFrame.replace<a class="headerlink" href="#pandas-dataframe-replace" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.DataFrame.replace">
-<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to_replace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L7778-L8284"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.replace" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">replace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">to_replace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L7778-L8270"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.replace" title="Link to this definition">#</a></dt>
 <dd><p>Replace values given in <cite>to_replace</cite> with <cite>value</cite>.</p>
 <p>Values of the Series/DataFrame are replaced with other values dynamically.
 This differs from updating with <code class="docutils literal notranslate"><span class="pre">.loc</span></code> or <code class="docutils literal notranslate"><span class="pre">.iloc</span></code>, which require
@@ -775,7 +775,7 @@ you to specify a location to update with some value.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>to_replace</strong><span class="classifier">str, regex, list, dict, Series, int, float, or None</span></dt><dd><p>How to find the values that will be replaced.</p>
+<dt><strong>to_replace</strong><span class="classifier">str, regex, list, dict, Series, int, float, or None, default None</span></dt><dd><p>How to find the values that will be replaced.</p>
 <ul class="simple">
 <li><p>numeric, str or regex:</p>
 <ul>
@@ -810,7 +810,7 @@ should be replaced in different columns. For example,
 <code class="docutils literal notranslate"><span class="pre">{'a':</span> <span class="pre">1,</span> <span class="pre">'b':</span> <span class="pre">'z'}</span></code> looks for the value 1 in column ‘a’
 and the value ‘z’ in column ‘b’ and replaces these values
 with whatever is specified in <cite>value</cite>. The <cite>value</cite> parameter
-should not be <code class="docutils literal notranslate"><span class="pre">None</span></code> in this case. You can treat this as a
+must be given in this case. You can treat this as a
 special case of passing two lists except that you are
 specifying the column to search in.</p></li>
 <li><p>For a DataFrame nested dictionaries, e.g.,
@@ -826,14 +826,16 @@ dictionary) <strong>cannot</strong> be regular expressions.</p></li>
 <ul>
 <li><p>This means that the <cite>regex</cite> argument must be a string,
 compiled regular expression, or list, dict, ndarray or
-Series of such elements. If <cite>value</cite> is also <code class="docutils literal notranslate"><span class="pre">None</span></code> then
-this <strong>must</strong> be a nested dictionary or Series.</p></li>
+Series of such elements. If <cite>value</cite> is not given then
+this <strong>must</strong> be a dictionary or Series.</p></li>
 </ul>
 </li>
 </ul>
 <p>See the examples section for examples of each of these.</p>
 </dd>
-<dt><strong>value</strong><span class="classifier">scalar, dict, list, str, regex, default None</span></dt><dd><p>Value to replace any values matching <cite>to_replace</cite> with.
+<dt><strong>value</strong><span class="classifier">scalar, dict, list, str, regex, or None, optional</span></dt><dd><p>Value to replace any values matching <cite>to_replace</cite> with.
+If not given, <cite>to_replace</cite> or <cite>regex</cite> must be dict-like;
+<code class="docutils literal notranslate"><span class="pre">None</span></code> is not the same as omitting it.
 For a DataFrame a dict of values can be used to specify which
 value to use for each column (columns not in the dict will not be
 filled). Regular expressions, strings and lists or dicts of such
@@ -1058,17 +1060,11 @@ argument, so the flags must be baked into the compiled pattern:</p>
 <span class="go">2  bar  BAR</span>
 </pre></div>
 </div>
-<p>Compare the behavior of <code class="docutils literal notranslate"><span class="pre">s.replace({'a':</span> <span class="pre">None})</span></code> and
-<code class="docutils literal notranslate"><span class="pre">s.replace('a',</span> <span class="pre">None)</span></code> to understand the peculiarities
-of the <cite>to_replace</cite> parameter:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">])</span>
-</pre></div>
-</div>
 <p>When one uses a dict as the <cite>to_replace</cite> value, it is like the
 value(s) in the dict are equal to the <cite>value</cite> parameter.
-<code class="docutils literal notranslate"><span class="pre">s.replace({'a':</span> <span class="pre">None})</span></code> is equivalent to
-<code class="docutils literal notranslate"><span class="pre">s.replace(to_replace={'a':</span> <span class="pre">None},</span> <span class="pre">value=None)</span></code>:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
+<code class="docutils literal notranslate"><span class="pre">s.replace({'a':</span> <span class="pre">None})</span></code> replaces <code class="docutils literal notranslate"><span class="pre">'a'</span></code> with <code class="docutils literal notranslate"><span class="pre">None</span></code>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="kc">None</span><span class="p">})</span>
 <span class="go">0      10</span>
 <span class="go">1    None</span>
 <span class="go">2    None</span>
@@ -1077,18 +1073,8 @@ value(s) in the dict are equal to the <cite>value</cite> parameter.
 <span class="go">dtype: object</span>
 </pre></div>
 </div>
-<p>If <code class="docutils literal notranslate"><span class="pre">None</span></code> is explicitly passed for <code class="docutils literal notranslate"><span class="pre">value</span></code>, it will be respected:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-<span class="go">0      10</span>
-<span class="go">1    None</span>
-<span class="go">2    None</span>
-<span class="go">3       b</span>
-<span class="go">4    None</span>
-<span class="go">dtype: object</span>
-</pre></div>
-</div>
-<p>When <code class="docutils literal notranslate"><span class="pre">regex=True</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code> and <cite>to_replace</cite> is a string,
-the replacement will be applied in all columns of the DataFrame.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">regex=True</span></code> and <cite>to_replace</cite> is a string, the replacement will be
+applied in all columns of the DataFrame.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="p">{</span>
 <span class="gp">... </span>        <span class="s2">"A"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
@@ -1107,7 +1093,7 @@ the replacement will be applied in all columns of the DataFrame.</p>
 <span class="go">4  4  e  j</span>
 </pre></div>
 </div>
-<p>If <code class="docutils literal notranslate"><span class="pre">value</span></code> is not <code class="docutils literal notranslate"><span class="pre">None</span></code> and <cite>to_replace</cite> is a dictionary, the dictionary
+<p>If <code class="docutils literal notranslate"><span class="pre">value</span></code> is given and <cite>to_replace</cite> is a dictionary, the dictionary
 keys will be the DataFrame columns that the replacement will be applied.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">to_replace</span><span class="o">=</span><span class="p">{</span><span class="s2">"B"</span><span class="p">:</span> <span class="s2">"^[a-c]"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">:</span> <span class="s2">"^[h-j]"</span><span class="p">},</span> <span class="n">value</span><span class="o">=</span><span class="s2">"e"</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="go">    A  B  C</span>
