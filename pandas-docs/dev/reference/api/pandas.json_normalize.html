@@ -631,16 +631,17 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raise'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">max_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/json/_normalize.py#L319-L694"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.json_normalize" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/json/_normalize.py#L373-L765"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.json_normalize" title="Link to this definition">#</a></dt>
 <dd><p>Normalize semi-structured JSON data into a flat table.</p>
 <p>This method is designed to transform semi-structured JSON data, such as nested
 dictionaries or lists, into a flat table. This is particularly useful when
 handling JSON-like data structures that contain deeply nested fields.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
+<dd class="field-odd"><dl>
 <dt><strong>data</strong><span class="classifier">dict, list of dicts, or Series of dicts</span></dt><dd><p>Unserialized JSON objects.</p>
 </dd>
 <dt><strong>record_path</strong><span class="classifier">str or list of str, default None</span></dt><dd><p>Path in each object to list of records. If not passed, data will be
@@ -667,6 +668,14 @@ e.g., for sep=’.’, {‘foo’: {‘bar’: 0}} -&gt; foo.bar.</p>
 </dd>
 <dt><strong>max_level</strong><span class="classifier">int, default None</span></dt><dd><p>Max number of levels(depth of dict) to normalize.
 if None, normalizes all levels.</p>
+</dd>
+<dt><strong>dtype</strong><span class="classifier">dtype or dict of {Hashable: dtype}, default None</span></dt><dd><p>Data type for the columns of the result, either for all columns or,
+as a dict, for the columns named by its keys (after any prefix is
+applied). Keys that do not match a column are ignored; the default
+of a <code class="docutils literal notranslate"><span class="pre">defaultdict</span></code> applies to the columns it does not list.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
 </dd>
 </dl>
 </dd>
@@ -697,6 +706,14 @@ if None, normalizes all levels.</p>
 <span class="go">0  1.0     Coleen      Volk        NaN         NaN         NaN</span>
 <span class="go">1  NaN        NaN       NaN       Mark      Regner         NaN</span>
 <span class="go">2  2.0        NaN       NaN        NaN         NaN  Faye Raker</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">dtype</span></code> to keep the <code class="docutils literal notranslate"><span class="pre">id</span></code> column as integers.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">json_normalize</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="s2">"Int64"</span><span class="p">})</span>
+<span class="go">     id name.first name.last name.given name.family        name</span>
+<span class="go">0     1     Coleen      Volk        NaN         NaN         NaN</span>
+<span class="go">1  &lt;NA&gt;        NaN       NaN       Mark      Regner         NaN</span>
+<span class="go">2     2        NaN       NaN        NaN         NaN  Faye Raker</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span>
