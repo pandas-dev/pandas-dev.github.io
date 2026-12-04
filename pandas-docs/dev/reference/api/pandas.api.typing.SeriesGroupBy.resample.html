@@ -690,11 +690,12 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">group_keys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">include_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/groupby/groupby.py#L3626-L3782"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.api.typing.SeriesGroupBy.resample" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/groupby/groupby.py#L3626-L3801"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.api.typing.SeriesGroupBy.resample" title="Link to this definition">#</a></dt>
 <dd><p>Provide resampling within each group of a groupby.</p>
 <p>Given a grouper, the function resamples it according to a string
 “string” -&gt; “frequency”.</p>
@@ -722,6 +723,9 @@ Column must be datetime-like.</p>
 <dt><strong>group_keys</strong><span class="classifier">bool, default False</span></dt><dd><p>Whether to include the group keys in the result index when using
 <code class="docutils literal notranslate"><span class="pre">.apply()</span></code> on the resampled object.</p>
 </dd>
+<dt><strong>level</strong><span class="classifier">str or int, optional</span></dt><dd><p>For a MultiIndex, level (name or number) to use for
+resampling. Level must be datetime-like.</p>
+</dd>
 <dt><strong>include_groups</strong><span class="classifier">bool, default False</span></dt><dd><p>When True, will attempt to include the groupings in the operation in
 the case that they are columns of the DataFrame. If this raises a
 TypeError, the result will be computed with the groupings excluded.
@@ -733,8 +737,11 @@ When False, the groupings will be excluded when applying <code class="docutils l
 <p><span class="versionmodified changed">Changed in version 3.0: </span>The default was changed to False, and True is no longer allowed.</p>
 </div>
 </dd>
-<dt><strong>**kwargs</strong></dt><dd><p>Additional keyword arguments forwarded to the underlying
-<a class="reference internal" href="pandas.Grouper.html#pandas.Grouper" title="pandas.Grouper"><code class="xref py py-class docutils literal notranslate"><span class="pre">Grouper</span></code></a>.</p>
+<dt><strong>**kwargs</strong></dt><dd><p>Additional keyword arguments.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Passing additional keyword arguments is deprecated and will
+raise in a future version.</p>
+</div>
 </dd>
 </dl>
 </dd>
