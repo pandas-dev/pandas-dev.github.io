@@ -1124,35 +1124,8 @@ functions. <code class="docutils literal notranslate"><span class="pre">LENGTHN<
 <p>You can find the length of a character string with <a class="reference internal" href="../../reference/api/pandas.Series.str.len.html#pandas.Series.str.len" title="pandas.Series.str.len"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.str.len()</span></code></a>.
 In Python 3, all strings are Unicode strings. <code class="docutils literal notranslate"><span class="pre">len</span></code> includes trailing blanks.
 Use <code class="docutils literal notranslate"><span class="pre">len</span></code> and <code class="docutils literal notranslate"><span class="pre">rstrip</span></code> to exclude trailing blanks.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">tips</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
-<span class="gh">Out[1]: </span>
-<span class="go">67     6</span>
-<span class="go">92     6</span>
-<span class="go">111    6</span>
-<span class="go">145    5</span>
-<span class="go">135    5</span>
-<span class="go">      ..</span>
-<span class="go">182    6</span>
-<span class="go">156    6</span>
-<span class="go">59     6</span>
-<span class="go">212    6</span>
-<span class="go">170    6</span>
-<span class="go">Name: time, Length: 244, dtype: int64</span>
-
-<span class="gp">In [2]: </span><span class="n">tips</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
-<span class="gh">Out[2]: </span>
-<span class="go">67     6</span>
-<span class="go">92     6</span>
-<span class="go">111    6</span>
-<span class="go">145    5</span>
-<span class="go">135    5</span>
-<span class="go">      ..</span>
-<span class="go">182    6</span>
-<span class="go">156    6</span>
-<span class="go">59     6</span>
-<span class="go">212    6</span>
-<span class="go">170    6</span>
-<span class="go">Name: time, Length: 244, dtype: int64</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tips</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+<span class="n">tips</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -1271,19 +1244,11 @@ Jane Cook;
 </div>
 <p>The equivalent pandas methods are <a class="reference internal" href="../../reference/api/pandas.Series.str.upper.html#pandas.Series.str.upper" title="pandas.Series.str.upper"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.str.upper()</span></code></a>, <a class="reference internal" href="../../reference/api/pandas.Series.str.lower.html#pandas.Series.str.lower" title="pandas.Series.str.lower"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.str.lower()</span></code></a>, and
 <a class="reference internal" href="../../reference/api/pandas.Series.str.title.html#pandas.Series.str.title" title="pandas.Series.str.title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.str.title()</span></code></a>.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">firstlast</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"string"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"John Smith"</span><span class="p">,</span> <span class="s2">"Jane Cook"</span><span class="p">]})</span>
-
-<span class="gp">In [2]: </span><span class="n">firstlast</span><span class="p">[</span><span class="s2">"upper"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-
-<span class="gp">In [3]: </span><span class="n">firstlast</span><span class="p">[</span><span class="s2">"lower"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-
-<span class="gp">In [4]: </span><span class="n">firstlast</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
-
-<span class="gp">In [5]: </span><span class="n">firstlast</span>
-<span class="gh">Out[5]: </span>
-<span class="go">       string       upper       lower       title</span>
-<span class="go">0  John Smith  JOHN SMITH  john smith  John Smith</span>
-<span class="go">1   Jane Cook   JANE COOK   jane cook   Jane Cook</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">firstlast</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"string"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"John Smith"</span><span class="p">,</span> <span class="s2">"Jane Cook"</span><span class="p">]})</span>
+<span class="n">firstlast</span><span class="p">[</span><span class="s2">"upper"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+<span class="n">firstlast</span><span class="p">[</span><span class="s2">"lower"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="n">firstlast</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]</span> <span class="o">=</span> <span class="n">firstlast</span><span class="p">[</span><span class="s2">"string"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="n">firstlast</span>
 </pre></div>
 </div>
 </section>
@@ -1291,25 +1256,10 @@ Jane Cook;
 <section id="merging">
 <h2>Merging<a class="headerlink" href="#merging" title="Link to this heading">#</a></h2>
 <p>The following tables will be used in the merge examples:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"key"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">],</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">)})</span>
-
-<span class="gp">In [2]: </span><span class="n">df1</span>
-<span class="gh">Out[2]: </span>
-<span class="go">  key     value</span>
-<span class="go">0   A  0.469112</span>
-<span class="go">1   B -0.282863</span>
-<span class="go">2   C -1.509059</span>
-<span class="go">3   D -1.135632</span>
-
-<span class="gp">In [3]: </span><span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"key"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">],</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">)})</span>
-
-<span class="gp">In [4]: </span><span class="n">df2</span>
-<span class="gh">Out[4]: </span>
-<span class="go">  key     value</span>
-<span class="go">0   B  1.212112</span>
-<span class="go">1   D -0.173215</span>
-<span class="go">2   D  0.119209</span>
-<span class="go">3   E -1.044236</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"key"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">],</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">)})</span>
+<span class="n">df1</span>
+<span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"key"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"B"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"D"</span><span class="p">,</span> <span class="s2">"E"</span><span class="p">],</span> <span class="s2">"value"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">)})</span>
+<span class="n">df2</span>
 </pre></div>
 </div>
 <p>In SAS, data must be explicitly sorted before merging.  Different
@@ -1337,47 +1287,17 @@ input frames.</p>
 <p>pandas DataFrames have a <a class="reference internal" href="../../reference/api/pandas.DataFrame.merge.html#pandas.DataFrame.merge" title="pandas.DataFrame.merge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code></a> method, which provides similar functionality. The
 data does not have to be sorted ahead of time, and different join types are accomplished via the
 <code class="docutils literal notranslate"><span class="pre">how</span></code> keyword.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">inner_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">inner_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">)</span>
+<span class="n">inner_join</span>
 
-<span class="gp">In [2]: </span><span class="n">inner_join</span>
-<span class="gh">Out[2]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   B -0.282863  1.212112</span>
-<span class="go">1   D -1.135632 -0.173215</span>
-<span class="go">2   D -1.135632  0.119209</span>
+<span class="n">left_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">left_join</span>
 
-<span class="gp">In [3]: </span><span class="n">left_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">right_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
+<span class="n">right_join</span>
 
-<span class="gp">In [4]: </span><span class="n">left_join</span>
-<span class="gh">Out[4]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   A  0.469112       NaN</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">2   C -1.509059       NaN</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
-
-<span class="gp">In [5]: </span><span class="n">right_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span>
-
-<span class="gp">In [6]: </span><span class="n">right_join</span>
-<span class="gh">Out[6]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   B -0.282863  1.212112</span>
-<span class="go">1   D -1.135632 -0.173215</span>
-<span class="go">2   D -1.135632  0.119209</span>
-<span class="go">3   E       NaN -1.044236</span>
-
-<span class="gp">In [7]: </span><span class="n">outer_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">)</span>
-
-<span class="gp">In [8]: </span><span class="n">outer_join</span>
-<span class="gh">Out[8]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   A  0.469112       NaN</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">2   C -1.509059       NaN</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
-<span class="go">5   E       NaN -1.044236</span>
+<span class="n">outer_join</span> <span class="o">=</span> <span class="n">df1</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"key"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">)</span>
+<span class="n">outer_join</span>
 </pre></div>
 </div>
 </section>
@@ -1387,28 +1307,9 @@ data does not have to be sorted ahead of time, and different join types are acco
 <p>pandas represents missing data with the special float value <code class="docutils literal notranslate"><span class="pre">NaN</span></code> (not a number).  Many of the
 semantics are the same; for example missing data propagates through numeric operations, and is
 ignored by default for aggregations.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">outer_join</span>
-<span class="gh">Out[1]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   A  0.469112       NaN</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">2   C -1.509059       NaN</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
-<span class="go">5   E       NaN -1.044236</span>
-
-<span class="gp">In [2]: </span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span> <span class="o">+</span> <span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_y"</span><span class="p">]</span>
-<span class="gh">Out[2]: </span>
-<span class="go">0         NaN</span>
-<span class="go">1    0.929249</span>
-<span class="go">2         NaN</span>
-<span class="go">3   -1.308847</span>
-<span class="go">4   -1.016424</span>
-<span class="go">5         NaN</span>
-<span class="go">dtype: float64</span>
-
-<span class="gp">In [3]: </span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="gh">Out[3]: </span><span class="go">np.float64(-3.5940742896293765)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outer_join</span>
+<span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span> <span class="o">+</span> <span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_y"</span><span class="p">]</span>
+<span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>One difference is that missing data cannot be compared to its sentinel value.
@@ -1425,59 +1326,27 @@ For example, in SAS you could do this to filter missing values.</p>
 </pre></div>
 </div>
 <p>In pandas, <a class="reference internal" href="../../reference/api/pandas.Series.isna.html#pandas.Series.isna" title="pandas.Series.isna"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.isna()</span></code></a> and <a class="reference internal" href="../../reference/api/pandas.Series.notna.html#pandas.Series.notna" title="pandas.Series.notna"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.notna()</span></code></a> can be used to filter the rows.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">outer_join</span><span class="p">[</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
-<span class="gh">Out[1]: </span>
-<span class="go">  key  value_x   value_y</span>
-<span class="go">5   E      NaN -1.044236</span>
-
-<span class="gp">In [2]: </span><span class="n">outer_join</span><span class="p">[</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
-<span class="gh">Out[2]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   A  0.469112       NaN</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">2   C -1.509059       NaN</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outer_join</span><span class="p">[</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+<span class="n">outer_join</span><span class="p">[</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
 </pre></div>
 </div>
 <p>pandas provides <a class="reference internal" href="../../user_guide/missing_data.html#missing-data"><span class="std std-ref">a variety of methods to work with missing data</span></a>. Here are some examples:</p>
 <section id="drop-rows-with-missing-values">
 <h3>Drop rows with missing values<a class="headerlink" href="#drop-rows-with-missing-values" title="Link to this heading">#</a></h3>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="n">outer_join</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
-<span class="gh">Out[3]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outer_join</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
 <section id="forward-fill-from-previous-rows">
 <h3>Forward fill from previous rows<a class="headerlink" href="#forward-fill-from-previous-rows" title="Link to this heading">#</a></h3>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">outer_join</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span>
-<span class="gh">Out[4]: </span>
-<span class="go">  key   value_x   value_y</span>
-<span class="go">0   A  0.469112       NaN</span>
-<span class="go">1   B -0.282863  1.212112</span>
-<span class="go">2   C -1.509059  1.212112</span>
-<span class="go">3   D -1.135632 -0.173215</span>
-<span class="go">4   D -1.135632  0.119209</span>
-<span class="go">5   E -1.135632 -1.044236</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outer_join</span><span class="o">.</span><span class="n">ffill</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
 <section id="replace-missing-values-with-a-specified-value">
 <h3>Replace missing values with a specified value<a class="headerlink" href="#replace-missing-values-with-a-specified-value" title="Link to this heading">#</a></h3>
 <p>Using the mean:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
-<span class="gh">Out[5]: </span>
-<span class="go">0    0.469112</span>
-<span class="go">1   -0.282863</span>
-<span class="go">2   -1.509059</span>
-<span class="go">3   -1.135632</span>
-<span class="go">4   -1.135632</span>
-<span class="go">5   -0.718815</span>
-<span class="go">Name: value_x, dtype: float64</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">outer_join</span><span class="p">[</span><span class="s2">"value_x"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
