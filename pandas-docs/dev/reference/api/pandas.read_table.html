@@ -670,7 +670,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">dtype_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/parsers/readers.py#L2013-L2579"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_table" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/parsers/readers.py#L2016-L2584"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_table" title="Link to this definition">#</a></dt>
 <dd><p>Read general delimited file into DataFrame.</p>
 <p>Also supports optionally iterating or breaking of the file
 into chunks.</p>
@@ -692,7 +692,9 @@ builtin <code class="docutils literal notranslate"><span class="pre">open</span>
 </dd>
 <dt><strong>sep</strong><span class="classifier">str, default ‘t’ (tab-stop)</span></dt><dd><p>Character or regex pattern to treat as the delimiter. <code class="docutils literal notranslate"><span class="pre">sep=None</span></code> detects
 the separator from the first valid row of the file with Python’s builtin
-sniffer tool, <code class="docutils literal notranslate"><span class="pre">csv.Sniffer</span></code>; the pyarrow engine does not support it.
+sniffer tool, <code class="docutils literal notranslate"><span class="pre">csv.Sniffer</span></code>, never picking a letter, digit or quote and
+reading a single column if no separator is found; the pyarrow engine
+does not support it.
 In addition, separators longer than 1 character and different from
 <code class="docutils literal notranslate"><span class="pre">'\s+'</span></code> will be interpreted as regular expressions and will force
 the use of the Python parsing engine. Note that regex delimiters are prone
