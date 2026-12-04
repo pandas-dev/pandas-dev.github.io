@@ -2037,46 +2037,49 @@ regularity will result in a <code class="docutils literal notranslate"><span cla
 <tr class="row-even"><td><p>timetz</p></td>
 <td><p>Returns datetime.time as local time with timezone information</p></td>
 </tr>
-<tr class="row-odd"><td><p>dayofyear</p></td>
+<tr class="row-odd"><td><p>fold</p></td>
+<td><p>Logical indicating if the wall time is the second occurrence of a repeated time</p></td>
+</tr>
+<tr class="row-even"><td><p>dayofyear</p></td>
 <td><p>The ordinal day of year</p></td>
 </tr>
-<tr class="row-even"><td><p>day_of_year</p></td>
+<tr class="row-odd"><td><p>day_of_year</p></td>
 <td><p>The ordinal day of year</p></td>
 </tr>
-<tr class="row-odd"><td><p>dayofweek</p></td>
+<tr class="row-even"><td><p>dayofweek</p></td>
 <td><p>The number of the day of the week with Monday=0, Sunday=6</p></td>
 </tr>
-<tr class="row-even"><td><p>day_of_week</p></td>
+<tr class="row-odd"><td><p>day_of_week</p></td>
 <td><p>The number of the day of the week with Monday=0, Sunday=6</p></td>
 </tr>
-<tr class="row-odd"><td><p>weekday</p></td>
+<tr class="row-even"><td><p>weekday</p></td>
 <td><p>The number of the day of the week with Monday=0, Sunday=6</p></td>
 </tr>
-<tr class="row-even"><td><p>quarter</p></td>
+<tr class="row-odd"><td><p>quarter</p></td>
 <td><p>Quarter of the date: Jan-Mar = 1, Apr-Jun = 2, etc.</p></td>
 </tr>
-<tr class="row-odd"><td><p>days_in_month</p></td>
+<tr class="row-even"><td><p>days_in_month</p></td>
 <td><p>The number of days in the month of the datetime</p></td>
 </tr>
-<tr class="row-even"><td><p>is_month_start</p></td>
+<tr class="row-odd"><td><p>is_month_start</p></td>
 <td><p>Logical indicating if first day of month (defined by frequency)</p></td>
 </tr>
-<tr class="row-odd"><td><p>is_month_end</p></td>
+<tr class="row-even"><td><p>is_month_end</p></td>
 <td><p>Logical indicating if last day of month (defined by frequency)</p></td>
 </tr>
-<tr class="row-even"><td><p>is_quarter_start</p></td>
+<tr class="row-odd"><td><p>is_quarter_start</p></td>
 <td><p>Logical indicating if first day of quarter (defined by frequency)</p></td>
 </tr>
-<tr class="row-odd"><td><p>is_quarter_end</p></td>
+<tr class="row-even"><td><p>is_quarter_end</p></td>
 <td><p>Logical indicating if last day of quarter (defined by frequency)</p></td>
 </tr>
-<tr class="row-even"><td><p>is_year_start</p></td>
+<tr class="row-odd"><td><p>is_year_start</p></td>
 <td><p>Logical indicating if first day of year (defined by frequency)</p></td>
 </tr>
-<tr class="row-odd"><td><p>is_year_end</p></td>
+<tr class="row-even"><td><p>is_year_end</p></td>
 <td><p>Logical indicating if last day of year (defined by frequency)</p></td>
 </tr>
-<tr class="row-even"><td><p>is_leap_year</p></td>
+<tr class="row-odd"><td><p>is_leap_year</p></td>
 <td><p>Logical indicating if the date belongs to a leap year</p></td>
 </tr>
 </tbody>
@@ -3412,7 +3415,7 @@ or calendars with additional rules.</p>
 <span class="gp">In [315]: </span><span class="n">cal</span><span class="o">.</span><span class="n">rules</span>
 <span class="gh">Out[315]: </span>
 <span class="go">[Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fbdcd4b1da0&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fbc7b6f2020&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 
 <span class="gp">In [316]: </span><span class="n">new_cal</span> <span class="o">=</span> <span class="n">HolidayCalendarFactory</span><span class="p">(</span><span class="s2">"NewExampleCalendar"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="n">USLaborDay</span><span class="p">)</span>
@@ -3421,7 +3424,7 @@ or calendars with additional rules.</p>
 <span class="gh">Out[317]: </span>
 <span class="go">[Holiday: Labor Day (month=9, day=1, offset=&lt;DateOffset: weekday=MO(+1)&gt;),</span>
 <span class="go"> Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fbdcd4b1da0&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fbc7b6f2020&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 </pre></div>
 </div>
@@ -4940,18 +4943,18 @@ twice within one day (“clocks fall back”). The following options are availab
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">527</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'US/Eastern'</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/datetimes.py:1710,</span> in <span class="ni">DatetimeIndex.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1569</span><span class="w"> </span><span class="sd">"""</span>
-<span class="g g-Whitespace">   </span><span class="mi">1570</span><span class="sd"> Localize tz-naive Datetime Array/Index to tz-aware Datetime Array/Index.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1571</span><span class="sd"> </span>
-<span class="sd">   (...)   1707 dtype: datetime64[ns, Europe/Warsaw]</span>
-<span class="g g-Whitespace">   </span><span class="mi">1708</span><span class="sd"> """</span>  <span class="c1"># noqa: E501</span>
-<span class="g g-Whitespace">   </span><span class="mi">1709</span> <span class="n">freq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_freq</span>
-<span class="ne">-&gt; </span><span class="mi">1710</span> <span class="n">arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">ambiguous</span><span class="p">,</span> <span class="n">nonexistent</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1711</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_simple_new</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1712</span> <span class="k">if</span> <span class="n">timezones</span><span class="o">.</span><span class="n">is_utc</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">tz</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">NaT</span><span class="p">):</span>
-<span class="g g-Whitespace">   </span><span class="mi">1713</span>     <span class="c1"># we can preserve freq</span>
-<span class="g g-Whitespace">   </span><span class="mi">1714</span>     <span class="c1"># TODO: Also for fixed-offsets</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/datetimes.py:1752,</span> in <span class="ni">DatetimeIndex.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1611</span><span class="w"> </span><span class="sd">"""</span>
+<span class="g g-Whitespace">   </span><span class="mi">1612</span><span class="sd"> Localize tz-naive Datetime Array/Index to tz-aware Datetime Array/Index.</span>
+<span class="g g-Whitespace">   </span><span class="mi">1613</span><span class="sd"> </span>
+<span class="sd">   (...)   1749 dtype: datetime64[ns, Europe/Warsaw]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1750</span><span class="sd"> """</span>  <span class="c1"># noqa: E501</span>
+<span class="g g-Whitespace">   </span><span class="mi">1751</span> <span class="n">freq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_freq</span>
+<span class="ne">-&gt; </span><span class="mi">1752</span> <span class="n">arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">ambiguous</span><span class="p">,</span> <span class="n">nonexistent</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1753</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_simple_new</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1754</span> <span class="k">if</span> <span class="n">timezones</span><span class="o">.</span><span class="n">is_utc</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">tz</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">NaT</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1755</span>     <span class="c1"># we can preserve freq</span>
+<span class="g g-Whitespace">   </span><span class="mi">1756</span>     <span class="c1"># TODO: Also for fixed-offsets</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/_mixins.py:82,</span> in <span class="ni">ravel_compat.&lt;locals&gt;.method</span><span class="nt">(self, *args, **kwargs)</span>
 <span class="g g-Whitespace">     </span><span class="mi">79</span> <span class="nd">@wraps</span><span class="p">(</span><span class="n">meth</span><span class="p">)</span>
@@ -4961,18 +4964,18 @@ twice within one day (“clocks fall back”). The following options are availab
 <span class="g g-Whitespace">     </span><span class="mi">84</span>     <span class="n">flags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ndarray</span><span class="o">.</span><span class="n">flags</span>
 <span class="g g-Whitespace">     </span><span class="mi">85</span>     <span class="n">flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="s2">"K"</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/datetimes.py:1113,</span> in <span class="ni">DatetimeArray.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1110</span>     <span class="n">tz</span> <span class="o">=</span> <span class="n">timezones</span><span class="o">.</span><span class="n">maybe_get_tz</span><span class="p">(</span><span class="n">tz</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1111</span>     <span class="c1"># Convert to UTC</span>
-<span class="ne">-&gt; </span><span class="mi">1113</span>     <span class="n">new_dates</span> <span class="o">=</span> <span class="n">tzconversion</span><span class="o">.</span><span class="n">tz_localize_to_utc</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1114</span>         <span class="bp">self</span><span class="o">.</span><span class="n">asi8</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1115</span>         <span class="n">tz</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1116</span>         <span class="n">ambiguous</span><span class="o">=</span><span class="n">ambiguous</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1117</span>         <span class="n">nonexistent</span><span class="o">=</span><span class="n">nonexistent</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1118</span>         <span class="n">creso</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_creso</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1119</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1120</span> <span class="n">new_dates_dt64</span> <span class="o">=</span> <span class="n">new_dates</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="sa">f</span><span class="s2">"M8[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1121</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">tz_to_dtype</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/datetimes.py:1114,</span> in <span class="ni">DatetimeArray.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1111</span>     <span class="n">tz</span> <span class="o">=</span> <span class="n">timezones</span><span class="o">.</span><span class="n">maybe_get_tz</span><span class="p">(</span><span class="n">tz</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1112</span>     <span class="c1"># Convert to UTC</span>
+<span class="ne">-&gt; </span><span class="mi">1114</span>     <span class="n">new_dates</span> <span class="o">=</span> <span class="n">tzconversion</span><span class="o">.</span><span class="n">tz_localize_to_utc</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1115</span>         <span class="bp">self</span><span class="o">.</span><span class="n">asi8</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1116</span>         <span class="n">tz</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1117</span>         <span class="n">ambiguous</span><span class="o">=</span><span class="n">ambiguous</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1118</span>         <span class="n">nonexistent</span><span class="o">=</span><span class="n">nonexistent</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1119</span>         <span class="n">creso</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_creso</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1120</span>     <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1121</span> <span class="n">new_dates_dt64</span> <span class="o">=</span> <span class="n">new_dates</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="sa">f</span><span class="s2">"M8[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1122</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">tz_to_dtype</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
 
 <span class="nn">File pandas/_libs/tslibs/tzconversion.pyx:442,</span> in <span class="ni">pandas._libs.tslibs.tzconversion.tz_localize_to_utc</span><span class="nt">()</span>
 <span class="ne">--&gt; </span><span class="mi">442</span> <span class="s1">'Could not get source, probably due dynamically evaluated source code.'</span>
@@ -5024,18 +5027,18 @@ can be controlled by the <code class="docutils literal notranslate"><span class=
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">532</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">dti</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'Europe/Warsaw'</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/datetimes.py:1710,</span> in <span class="ni">DatetimeIndex.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1569</span><span class="w"> </span><span class="sd">"""</span>
-<span class="g g-Whitespace">   </span><span class="mi">1570</span><span class="sd"> Localize tz-naive Datetime Array/Index to tz-aware Datetime Array/Index.</span>
-<span class="g g-Whitespace">   </span><span class="mi">1571</span><span class="sd"> </span>
-<span class="sd">   (...)   1707 dtype: datetime64[ns, Europe/Warsaw]</span>
-<span class="g g-Whitespace">   </span><span class="mi">1708</span><span class="sd"> """</span>  <span class="c1"># noqa: E501</span>
-<span class="g g-Whitespace">   </span><span class="mi">1709</span> <span class="n">freq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_freq</span>
-<span class="ne">-&gt; </span><span class="mi">1710</span> <span class="n">arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">ambiguous</span><span class="p">,</span> <span class="n">nonexistent</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1711</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_simple_new</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1712</span> <span class="k">if</span> <span class="n">timezones</span><span class="o">.</span><span class="n">is_utc</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">tz</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">NaT</span><span class="p">):</span>
-<span class="g g-Whitespace">   </span><span class="mi">1713</span>     <span class="c1"># we can preserve freq</span>
-<span class="g g-Whitespace">   </span><span class="mi">1714</span>     <span class="c1"># TODO: Also for fixed-offsets</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/datetimes.py:1752,</span> in <span class="ni">DatetimeIndex.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1611</span><span class="w"> </span><span class="sd">"""</span>
+<span class="g g-Whitespace">   </span><span class="mi">1612</span><span class="sd"> Localize tz-naive Datetime Array/Index to tz-aware Datetime Array/Index.</span>
+<span class="g g-Whitespace">   </span><span class="mi">1613</span><span class="sd"> </span>
+<span class="sd">   (...)   1749 dtype: datetime64[ns, Europe/Warsaw]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1750</span><span class="sd"> """</span>  <span class="c1"># noqa: E501</span>
+<span class="g g-Whitespace">   </span><span class="mi">1751</span> <span class="n">freq</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_freq</span>
+<span class="ne">-&gt; </span><span class="mi">1752</span> <span class="n">arr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">ambiguous</span><span class="p">,</span> <span class="n">nonexistent</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1753</span> <span class="n">result</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">_simple_new</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1754</span> <span class="k">if</span> <span class="n">timezones</span><span class="o">.</span><span class="n">is_utc</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">tz</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">NaT</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">1755</span>     <span class="c1"># we can preserve freq</span>
+<span class="g g-Whitespace">   </span><span class="mi">1756</span>     <span class="c1"># TODO: Also for fixed-offsets</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/_mixins.py:82,</span> in <span class="ni">ravel_compat.&lt;locals&gt;.method</span><span class="nt">(self, *args, **kwargs)</span>
 <span class="g g-Whitespace">     </span><span class="mi">79</span> <span class="nd">@wraps</span><span class="p">(</span><span class="n">meth</span><span class="p">)</span>
@@ -5045,18 +5048,18 @@ can be controlled by the <code class="docutils literal notranslate"><span class=
 <span class="g g-Whitespace">     </span><span class="mi">84</span>     <span class="n">flags</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ndarray</span><span class="o">.</span><span class="n">flags</span>
 <span class="g g-Whitespace">     </span><span class="mi">85</span>     <span class="n">flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ravel</span><span class="p">(</span><span class="s2">"K"</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/datetimes.py:1113,</span> in <span class="ni">DatetimeArray.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1110</span>     <span class="n">tz</span> <span class="o">=</span> <span class="n">timezones</span><span class="o">.</span><span class="n">maybe_get_tz</span><span class="p">(</span><span class="n">tz</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1111</span>     <span class="c1"># Convert to UTC</span>
-<span class="ne">-&gt; </span><span class="mi">1113</span>     <span class="n">new_dates</span> <span class="o">=</span> <span class="n">tzconversion</span><span class="o">.</span><span class="n">tz_localize_to_utc</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1114</span>         <span class="bp">self</span><span class="o">.</span><span class="n">asi8</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1115</span>         <span class="n">tz</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1116</span>         <span class="n">ambiguous</span><span class="o">=</span><span class="n">ambiguous</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1117</span>         <span class="n">nonexistent</span><span class="o">=</span><span class="n">nonexistent</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1118</span>         <span class="n">creso</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_creso</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1119</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1120</span> <span class="n">new_dates_dt64</span> <span class="o">=</span> <span class="n">new_dates</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="sa">f</span><span class="s2">"M8[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1121</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">tz_to_dtype</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/core/arrays/datetimes.py:1114,</span> in <span class="ni">DatetimeArray.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1111</span>     <span class="n">tz</span> <span class="o">=</span> <span class="n">timezones</span><span class="o">.</span><span class="n">maybe_get_tz</span><span class="p">(</span><span class="n">tz</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1112</span>     <span class="c1"># Convert to UTC</span>
+<span class="ne">-&gt; </span><span class="mi">1114</span>     <span class="n">new_dates</span> <span class="o">=</span> <span class="n">tzconversion</span><span class="o">.</span><span class="n">tz_localize_to_utc</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1115</span>         <span class="bp">self</span><span class="o">.</span><span class="n">asi8</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1116</span>         <span class="n">tz</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1117</span>         <span class="n">ambiguous</span><span class="o">=</span><span class="n">ambiguous</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1118</span>         <span class="n">nonexistent</span><span class="o">=</span><span class="n">nonexistent</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1119</span>         <span class="n">creso</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_creso</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1120</span>     <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1121</span> <span class="n">new_dates_dt64</span> <span class="o">=</span> <span class="n">new_dates</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="sa">f</span><span class="s2">"M8[</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="si">}</span><span class="s2">]"</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1122</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">tz_to_dtype</span><span class="p">(</span><span class="n">tz</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">unit</span><span class="p">)</span>
 
 <span class="nn">File pandas/_libs/tslibs/tzconversion.pyx:531,</span> in <span class="ni">pandas._libs.tslibs.tzconversion.tz_localize_to_utc</span><span class="nt">()</span>
 <span class="ne">--&gt; </span><span class="mi">531</span> <span class="s1">'Could not get source, probably due dynamically evaluated source code.'</span>
