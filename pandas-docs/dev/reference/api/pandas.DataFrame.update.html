@@ -767,12 +767,22 @@
 <h1>pandas.DataFrame.update<a class="headerlink" href="#pandas-dataframe-update" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.DataFrame.update">
-<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">join</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'left'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L13475-L13640"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.update" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">join</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">filter_func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ignore'</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L13496-L13673"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.update" title="Link to this definition">#</a></dt>
 <dd><p>Modify in place using non-NA values from another DataFrame.</p>
 <p>Aligns on indices. There is no return value.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><dl class="simple">
+<dd class="field-odd"><dl>
 <dt><strong>other</strong><span class="classifier">DataFrame, or object coercible into a DataFrame</span></dt><dd><p>Should have at least one matching index/column label
 with the original DataFrame. If a Series is passed,
 its name attribute must be set, and that will be
@@ -780,6 +790,10 @@ used as the column name to align with the original DataFrame.</p>
 </dd>
 <dt><strong>join</strong><span class="classifier">{‘left’}, default ‘left’</span></dt><dd><p>Only left join is implemented, keeping the index and columns of the
 original object.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>The <code class="docutils literal notranslate"><span class="pre">join</span></code> keyword is deprecated and will be removed in a
+future version.</p>
+</div>
 </dd>
 <dt><strong>overwrite</strong><span class="classifier">bool, default True</span></dt><dd><p>How to handle non-NA values for overlapping keys:</p>
 <ul class="simple">
@@ -811,7 +825,7 @@ both contain non-NA data in the same place.</p>
 </ul>
 </dd>
 <dt>NotImplementedError</dt><dd><ul class="simple">
-<li><p>If <cite>join != ‘left’</cite></p></li>
+<li><p>If <cite>join</cite> is passed and is not <cite>‘left’</cite></p></li>
 </ul>
 </dd>
 </dl>
