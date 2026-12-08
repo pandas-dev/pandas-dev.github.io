@@ -1134,7 +1134,7 @@ object in a similar way as the one used to get a column from a DataFrame, you ca
 </div>
 <p>This is mainly syntactic sugar for the alternative, which is much more verbose:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [69]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"A"</span><span class="p">])</span>
-<span class="gh">Out[69]: </span><span class="go">&lt;pandas.api.typing.SeriesGroupBy object at 0x7f0234631070&gt;</span>
+<span class="gh">Out[69]: </span><span class="go">&lt;pandas.api.typing.SeriesGroupBy object at 0x7f13f1488350&gt;</span>
 </pre></div>
 </div>
 <p>Additionally, this method avoids recomputing the internal grouping information
@@ -1670,7 +1670,7 @@ accepts the special syntax in <a class="reference internal" href="../reference/a
 <li><p>The keywords are the <em>output</em> column names</p></li>
 <li><p>The values are tuples whose first element is the column to select
 and the second element is the aggregation to apply to that column. pandas
-provides the <a class="reference internal" href="../reference/api/pandas.NamedAgg.html#pandas.NamedAgg" title="pandas.NamedAgg"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedAgg</span></code></a> namedtuple with the fields <code class="docutils literal notranslate"><span class="pre">['column',</span> <span class="pre">'aggfunc']</span></code>
+provides the <a class="reference internal" href="../reference/api/pandas.NamedAgg.html#pandas.NamedAgg" title="pandas.NamedAgg"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedAgg</span></code></a> dataclass with the fields <code class="docutils literal notranslate"><span class="pre">column</span></code> and <code class="docutils literal notranslate"><span class="pre">aggfunc</span></code>
 to make it clearer what the arguments are. As usual, the aggregation can
 be a callable or a string alias.</p></li>
 </ul>
@@ -1695,7 +1695,7 @@ be a callable or a string alias.</p></li>
 <span class="go">dog          6.0        34.0          102.75</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="../reference/api/pandas.NamedAgg.html#pandas.NamedAgg" title="pandas.NamedAgg"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedAgg</span></code></a> is just a <code class="docutils literal notranslate"><span class="pre">namedtuple</span></code>. Plain tuples are allowed as well.</p>
+<p>Plain tuples are allowed as well.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [111]: </span><span class="n">animals</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"kind"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
 <span class="gp">   .....: </span>    <span class="n">min_height</span><span class="o">=</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
 <span class="gp">   .....: </span>    <span class="n">max_height</span><span class="o">=</span><span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>

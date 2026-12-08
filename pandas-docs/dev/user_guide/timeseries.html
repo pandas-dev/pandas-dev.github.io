@@ -2506,7 +2506,7 @@ apply the offset to each element.</p>
 <code class="docutils literal notranslate"><span class="pre">Minute</span></code>, <code class="docutils literal notranslate"><span class="pre">Second</span></code>, <code class="docutils literal notranslate"><span class="pre">Micro</span></code>, <code class="docutils literal notranslate"><span class="pre">Milli</span></code>, <code class="docutils literal notranslate"><span class="pre">Nano</span></code>) it can be
 used exactly like a <code class="docutils literal notranslate"><span class="pre">Timedelta</span></code> - see the
 <a class="reference internal" href="timedeltas.html#timedeltas-operations"><span class="std std-ref">Timedelta section</span></a> for more examples.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [220]: </span><span class="n">s</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">Day</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [220]: </span><span class="n">s</span> <span class="o">-</span> <span class="n">pd</span><span class="o">.</span><span class="n">offsets</span><span class="o">.</span><span class="n">Hour</span><span class="p">(</span><span class="mi">48</span><span class="p">)</span>
 <span class="gh">Out[220]: </span>
 <span class="go">0   2011-12-30</span>
 <span class="go">1   2011-12-31</span>
@@ -3443,7 +3443,7 @@ or calendars with additional rules.</p>
 <span class="gp">In [315]: </span><span class="n">cal</span><span class="o">.</span><span class="n">rules</span>
 <span class="gh">Out[315]: </span>
 <span class="go">[Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f025ca90f40&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f1419da8f40&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 
 <span class="gp">In [316]: </span><span class="n">new_cal</span> <span class="o">=</span> <span class="n">HolidayCalendarFactory</span><span class="p">(</span><span class="s2">"NewExampleCalendar"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="n">USLaborDay</span><span class="p">)</span>
@@ -3452,7 +3452,7 @@ or calendars with additional rules.</p>
 <span class="gh">Out[317]: </span>
 <span class="go">[Holiday: Labor Day (month=9, day=1, offset=&lt;DateOffset: weekday=MO(+1)&gt;),</span>
 <span class="go"> Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f025ca90f40&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f1419da8f40&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 </pre></div>
 </div>
@@ -3701,11 +3701,6 @@ instead</p>
 </pre></div>
 </div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">axis</span></code> parameter can be set to 0 or 1 and allows you to resample the
-specified axis for a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">kind</span></code> can be set to ‘timestamp’ or ‘period’ to convert the resulting index
-to/from timestamp and time span representations. By default <code class="docutils literal notranslate"><span class="pre">resample</span></code>
-retains the input representation.</p>
 <p><code class="docutils literal notranslate"><span class="pre">convention</span></code> can be set to ‘start’ or ‘end’ when resampling period data
 (detail below). It specifies how low frequency periods are converted to higher
 frequency periods.</p>

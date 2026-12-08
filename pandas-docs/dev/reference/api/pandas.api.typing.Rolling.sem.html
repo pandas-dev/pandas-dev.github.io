@@ -632,10 +632,10 @@
 <h1>pandas.api.typing.Rolling.sem<a class="headerlink" href="#pandas-api-typing-rolling-sem" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.api.typing.Rolling.sem">
-<span class="sig-prename descclassname"><span class="pre">Rolling.</span></span><span class="sig-name descname"><span class="pre">sem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ddof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numeric_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/window/rolling.py#L3009-L3055"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.api.typing.Rolling.sem" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">Rolling.</span></span><span class="sig-name descname"><span class="pre">sem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ddof</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numeric_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/window/rolling.py#L3011-L3058"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.api.typing.Rolling.sem" title="Link to this definition">#</a></dt>
 <dd><p>Calculate the rolling standard error of mean.</p>
 <p>This is computed as the rolling standard deviation divided by the
-square root of the rolling count. A minimum of one period is required.</p>
+square root of the rolling count.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -667,7 +667,8 @@ is <code class="docutils literal notranslate"><span class="pre">N</span> <span c
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>A minimum of one period is required for the calculation.</p>
+<p>A window needs at least <code class="docutils literal notranslate"><span class="pre">ddof</span> <span class="pre">+</span> <span class="pre">1</span></code> observations to give a non-NaN
+result.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sem</span><span class="p">()</span>

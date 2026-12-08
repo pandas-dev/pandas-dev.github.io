@@ -675,7 +675,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">**kwds</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/excel/_base.py#L1738-L1933"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.ExcelFile.parse" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/excel/_base.py#L1734-L1925"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.ExcelFile.parse" title="Link to this definition">#</a></dt>
 <dd><p>Parse specified sheet(s) into a DataFrame.</p>
 <div class="deprecated">
 <p><span class="versionmodified deprecated">Deprecated since version 3.1.0: </span>Use <code class="xref py py-func docutils literal notranslate"><span class="pre">pd.read_excel()</span></code> instead.</p>
@@ -756,15 +756,11 @@ False otherwise. An example of a valid callable argument would be <code class="d
 <dt><strong>na_values</strong><span class="classifier">scalar, str, list-like, or dict, default None</span></dt><dd><p>Additional strings to recognize as NA/NaN. If dict passed, specific
 per-column NA values.</p>
 </dd>
-<dt><strong>parse_dates</strong><span class="classifier">bool, list-like, or dict, default False</span></dt><dd><p>The behavior is as follows:</p>
+<dt><strong>parse_dates</strong><span class="classifier">bool or list of Hashable, default False</span></dt><dd><p>The behavior is as follows:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">bool</span></code>. If True -&gt; try parsing the index.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of int or names. e.g. If [1, 2, 3] -&gt; try parsing columns 1, 2, 3
 each as a separate date column.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code> of lists. e.g.  If [[1, 3]] -&gt; combine columns 1 and 3 and
-parse as a single date column.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code>, e.g. {‘foo’ : [1, 3]} -&gt; parse columns 1, 3 as date and call
-result ‘foo’</p></li>
 </ul>
 <p>If a column or index contains an unparsable date, the entire column or
 index will be returned unaltered as an object data type. If you
