@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-1: Purpose and guidelines &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0001-purpose-and-guidelines';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-4: Consistent datetime parsing" href="0004-consistent-to-datetime-parsing.html" />
+    <link rel="prev" title="Roadmap" href="../about/roadmap.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0005-no-default-index-mode.html">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0006-ban-upcasting.html">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0008-inplace-methods-in-pandas.html">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0012-compact-and-reversible-JSON-interface.html">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0014-string-dtype.html">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-1: Purpose and guidelines</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-1-purpose-and-guidelines">
+<h1>PDEP-1: Purpose and guidelines<a class="headerlink" href="#pdep-1-purpose-and-guidelines" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: 3 August 2022</p></li>
+<li><p>Status: Accepted</p></li>
+<li><p>Discussion: <a class="reference external" href="https://github.com/pandas-dev/pandas/pull/47444">#47444</a>,
+<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/51417">#51417</a></p></li>
+<li><p>Author: <a class="reference external" href="https://github.com/datapythonista">Marc Garcia</a>,
+<a class="reference external" href="https://github.com/noatamir">Noa Tamir</a></p></li>
+<li><p>Revision: 3</p></li>
+</ul>
+<section id="pdep-definition-purpose-and-scope">
+<h2>PDEP definition, purpose and scope<a class="headerlink" href="#pdep-definition-purpose-and-scope" title="Link to this heading">#</a></h2>
+<p>A PDEP (pandas enhancement proposal) is a proposal for a <strong>major</strong> change in
+pandas, in a similar way as a Python <a class="reference external" href="https://peps.python.org/pep-0001/">PEP</a>
+or a NumPy <a class="reference external" href="https://numpy.org/neps/nep-0000.html">NEP</a>.</p>
+<p>Bug fixes and conceptually minor changes (e.g. adding a parameter to a function) are out of the
+scope of PDEPs. A PDEP should be used for changes that are not immediate and not obvious, when
+everybody in the pandas community needs to be aware of the possibility of an upcoming change.
+Such changes require detailed documentation before being implemented and frequently lead to a
+significant discussion within the community.</p>
+<p>PDEPs are appropriate for user facing changes, internal changes and significant discussions.
+Examples of topics worth a PDEP could include substantial API changes, breaking behavior changes,
+moving a module from pandas to a separate repository, or a refactoring of the pandas block manager.
+It is not always trivial to know which issue has enough scope to require the full PDEP process.
+Some simple API changes have sufficient consensus among the core team, and minimal impact on the
+community. On the other hand, if an issue becomes controversial, i.e. it generated a significant
+discussion, one could suggest opening a PDEP to formalize and document the discussion, making it
+easier for the wider community to participate. For context, see
+<a class="reference internal" href="#list-of-issues-that-could-have-been-pdeps-for-context"><span class="std std-ref">the list of issues that could have been a PDEP</span></a>.</p>
+</section>
+<section id="pdep-guidelines">
+<h2>PDEP guidelines<a class="headerlink" href="#pdep-guidelines" title="Link to this heading">#</a></h2>
+<section id="target-audience">
+<h3>Target audience<a class="headerlink" href="#target-audience" title="Link to this heading">#</a></h3>
+<p>A PDEP is a public document available to anyone, but the main stakeholders to
+consider when writing a PDEP are:</p>
+<ul class="simple">
+<li><p>The core development team, who will have the final decision on whether a PDEP
+is approved or not</p></li>
+<li><p>Contributors to pandas and other related projects, and experienced users. Their
+feedback is highly encouraged and appreciated, to make sure all points of views
+are taken into consideration</p></li>
+<li><p>The wider pandas community, in particular users, who may or may not have feedback
+on the proposal, but should know and be able to understand the future direction of
+the project</p></li>
+</ul>
+</section>
+<section id="pdep-authors">
+<h3>PDEP authors<a class="headerlink" href="#pdep-authors" title="Link to this heading">#</a></h3>
+<p>Anyone can propose a PDEP, but a core member should be engaged to advise on a proposal made by
+non-core contributors. To submit a PDEP as a community member, please propose the PDEP concept on
+<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/new/choose">an issue</a>, and find a pandas team
+member to collaborate with. They can advise you on the PDEP process and should be listed as an
+advisor on the PDEP when it is submitted to the PDEP repository.</p>
+</section>
+<section id="workflow">
+<h3>Workflow<a class="headerlink" href="#workflow" title="Link to this heading">#</a></h3>
+<section id="rationale">
+<h4>Rationale<a class="headerlink" href="#rationale" title="Link to this heading">#</a></h4>
+<p>Our workflow was created to support and enable a consensus seeking process, and to provide clarity,
+for current and future authors, as well as voting members. It is not a strict policy, and we
+discourage any interpretation which seeks to take advantage of it in a way that could “force” or
+“sneak” decisions in one way or another. We expect and encourage transparency, active discussion,
+feedback, and compromise from all our community members.</p>
+</section>
+<section id="pdep-states">
+<h4>PDEP States<a class="headerlink" href="#pdep-states" title="Link to this heading">#</a></h4>
+<p>The possible states of a PDEP are:</p>
+<ul class="simple">
+<li><p>Draft</p></li>
+<li><p>Under discussion</p></li>
+<li><p>Accepted</p></li>
+<li><p>Implemented</p></li>
+<li><p>Rejected</p></li>
+<li><p>Withdrawn</p></li>
+</ul>
+<p>Next is described the workflow that PDEPs can follow.</p>
+</section>
+<section id="submitting-a-pdep">
+<h4>Submitting a PDEP<a class="headerlink" href="#submitting-a-pdep" title="Link to this heading">#</a></h4>
+<p>Proposing a PDEP is done by creating a PR adding a new file to <code class="docutils literal notranslate"><span class="pre">doc/source/pdeps/</span></code>.
+The file is a markdown file, you can use <code class="docutils literal notranslate"><span class="pre">doc/source/pdeps/0001-purpose-and-guidelines.md</span></code> as a reference
+for the expected format.</p>
+<p>The initial status of a PDEP will be <code class="docutils literal notranslate"><span class="pre">Status:</span> <span class="pre">Draft</span></code>. This will be changed to
+<code class="docutils literal notranslate"><span class="pre">Status:</span> <span class="pre">Under</span> <span class="pre">discussion</span></code> by the author(s), when they are ready to proceed with the decision
+making process.</p>
+</section>
+<section id="pdep-discussion-timeline">
+<h4>PDEP Discussion Timeline<a class="headerlink" href="#pdep-discussion-timeline" title="Link to this heading">#</a></h4>
+<p>A PDEP discussion will remain open for up to 60 days. This period aims to enable participation
+from volunteers, who might not always be available to respond quickly, as well as provide ample
+time to make changes based on suggestions and considerations offered by the participants.
+Similarly, the following voting period will remain open for 15 days.</p>
+<p>To enable and encourage discussions on PDEPs, we follow a notification schedule. At each of the
+following steps, the pandas team, and the pandas-dev mailing list are notified via GitHub and
+E-mail:</p>
+<ul class="simple">
+<li><p>Once a PDEP is ready for discussion.</p></li>
+<li><p>After 30 days, with a note that there is at most 30 days remaining for discussion,
+and that a vote will be called for if no discussion occurs in the next 15 days.</p></li>
+<li><p>After 45 days, with a note that there is at most 15 days remaining for discussion,
+and that a vote will be called for in 15 days.</p></li>
+<li><p>Once the voting period starts, after 60 days or in case of an earlier vote, with 15 days
+remaining for voting.</p></li>
+<li><p>After 10 voting days, with 5 days remaining for voting.</p></li>
+</ul>
+<p>After 30 discussion days, in case 15 days passed without any new unaddressed comments,
+the authors may close the discussion period preemptively, by sending an early reminder
+of 15 days remaining until the voting period starts.</p>
+</section>
+<section id="casting-votes">
+<h4>Casting Votes<a class="headerlink" href="#casting-votes" title="Link to this heading">#</a></h4>
+<p>As the voting period starts, a VOTE issue is created which links to the PDEP discussion pull request.
+Each voting member, including author(s) with voting rights, may cast a vote by adding one of the following comments:</p>
+<ul class="simple">
+<li><p>+1: approve.</p></li>
+<li><p>0: abstain.</p>
+<ul>
+<li><p>Reason: A one sentence reason is required.</p></li>
+</ul>
+</li>
+<li><p>-1: disapprove</p>
+<ul>
+<li><p>Reason: A one sentence reason is required.</p></li>
+</ul>
+</li>
+</ul>
+<p>A disapprove vote requires prior participation in the PDEP discussion issue.</p>
+<p>Comments made on the public VOTE issue by non-voting members will be deleted.</p>
+<p>Once the voting period ends, any voter may tally the votes in a comment, using the format: w-x-y-z,
+where w stands for the total of approving, x of abstaining, y of disapproving votes cast, and z
+of number of voting members who did not respond to the VOTE issue. The tally of the votes will state
+if a quorum has been reached or not.</p>
+</section>
+<section id="quorum-and-majority">
+<h4>Quorum and Majority<a class="headerlink" href="#quorum-and-majority" title="Link to this heading">#</a></h4>
+<p>For a PDEP vote to result in accepting the proposal, a quorum is required. All votes (including
+abstentions) are counted towards the quorum. The quorum is computed as the lower of these two
+values:</p>
+<ul class="simple">
+<li><p>11 voting members.</p></li>
+<li><p>50% of voting members.</p></li>
+</ul>
+<p>Given a quorum, a majority of 70% of the non-abstaining votes is required as well, i.e. 70% of
+the approving and disapproving votes must be in favor.</p>
+<p>Thus, abstaining votes count towards a quorum, but not towards a majority. A voting member might
+choose to abstain when they have participated in the discussion, have some objections to the
+proposal, but do not wish to stop the proposal from moving forward, nor indicate their full
+support.</p>
+<p>If a quorum was not reached by the end of the voting period, the PDEP is not accepted. Its status
+will change to rejected.</p>
+</section>
+<section id="accepted-pdep">
+<h4>Accepted PDEP<a class="headerlink" href="#accepted-pdep" title="Link to this heading">#</a></h4>
+<p>Once a PDEP is accepted, any contributions can be made toward the implementation of the PDEP,
+with an open-ended completion timeline. Development of pandas is difficult to understand and
+forecast, being that the contributors to pandas are a mix of volunteers and developers paid from different sources,
+with different priorities. For companies, institutions or individuals with interest in seeing a
+PDEP being implemented, or to in general see progress to the pandas roadmap, please check how
+you can help in the <a class="reference external" href="../contribute.html">contributing page</a>.</p>
+</section>
+<section id="implemented-pdep">
+<h4>Implemented PDEP<a class="headerlink" href="#implemented-pdep" title="Link to this heading">#</a></h4>
+<p>Once a PDEP is implemented and available in the main branch of pandas, its
+status will be changed to <code class="docutils literal notranslate"><span class="pre">Status:</span> <span class="pre">Implemented</span></code>, so there is visibility that the PDEP
+is not part of the roadmap and future plans, but a change that has already
+happened. The first pandas version in which the PDEP implementation is
+available will also be included in the PDEP header with for example
+<code class="docutils literal notranslate"><span class="pre">Implemented:</span> <span class="pre">v2.0.0</span></code>.</p>
+</section>
+<section id="rejected-pdep">
+<h4>Rejected PDEP<a class="headerlink" href="#rejected-pdep" title="Link to this heading">#</a></h4>
+<p>A PDEP can be rejected when the final decision is that its implementation is
+not in the best interests of the project. Rejected PDEPs are as useful as accepted
+PDEPs, since there are discussions that are worth having, and decisions about
+changes to pandas being made. They will be merged with <code class="docutils literal notranslate"><span class="pre">Status:</span> <span class="pre">Rejected</span></code>, so
+there is visibility on what was discussed and what was the outcome of the
+discussion. A PDEP can be rejected for different reasons, for example good ideas
+that are not backward-compatible, and the breaking changes are not considered worth
+implementing.</p>
+<p>The PDEP author(s) can also decide to withdraw the PDEP before a final decision
+is made (<code class="docutils literal notranslate"><span class="pre">Status:</span> <span class="pre">Withdrawn</span></code>), when the PDEP authors themselves have decided
+that the PDEP is actually a bad idea, or have accepted that it is not broadly
+supported or a competing proposal is a better alternative.</p>
+<p>The author(s) may choose to resubmit a rejected or withdrawn PDEP. We expect
+authors to use their judgement in that case, as to whether they believe more
+discussion, or an amended proposal has the potential to lead to a different
+result. A new PDEP is then created, which includes a link to the previously
+rejected PDEP.</p>
+</section>
+<section id="invalid-pdep">
+<h4>Invalid PDEP<a class="headerlink" href="#invalid-pdep" title="Link to this heading">#</a></h4>
+<p>For submitted PDEPs that do not contain proper documentation, are out of scope, or
+are not useful to the community for any other reason, the PR will be closed after
+discussion with the author, instead of merging them as rejected. This is to avoid
+adding noise to the list of rejected PDEPs, which should contain documentation as
+good as an accepted PDEP, but where the final decision was to not implement the changes.</p>
+</section>
+</section>
+</section>
+<section id="evolution-of-pdeps">
+<h2>Evolution of PDEPs<a class="headerlink" href="#evolution-of-pdeps" title="Link to this heading">#</a></h2>
+<p>Most PDEPs are not expected to change after they are accepted. Once there is agreement on the changes,
+and they are implemented, the PDEP will be only useful to understand why the development happened,
+and the details of the discussion.</p>
+<p>But in some cases, a PDEP can be updated. For example, a PDEP defining a procedure or
+a policy, like this one (PDEP-1). Or cases when after attempting the implementation,
+new knowledge is obtained that makes the original PDEP obsolete, and changes are
+required. When there are specific changes to be made to the original PDEP, this will
+be edited, its <code class="docutils literal notranslate"><span class="pre">Revision:</span> <span class="pre">X</span></code> label will be increased by one, and a note will be added
+to the <code class="docutils literal notranslate"><span class="pre">PDEP-N</span> <span class="pre">history</span></code> section. This will let readers understand that the PDEP has
+changed and avoid confusion.</p>
+</section>
+<section id="list-of-issues-that-could-have-been-pdeps-for-context">
+<span id="-list-of-issues-that-could-have-been-pdeps-for-context"></span><span id="a-idlist-of-issuesa-list-of-issues-that-could-have-been-pdeps-for-context"></span><h2><a id="List-of-issues"></a> List of issues that could have been PDEPs for context<a class="headerlink" href="#list-of-issues-that-could-have-been-pdeps-for-context" title="Link to this heading">#</a></h2>
+<section id="clear-examples-for-potential-pdeps">
+<h3>Clear examples for potential PDEPs:<a class="headerlink" href="#clear-examples-for-potential-pdeps" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Adding a new parameter to many existing methods, or deprecating one in many places. For example:</p>
+<ul>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">numeric_only</span></code> deprecation (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/28900">GH-28900</a>) affected many methods and could have been a PDEP.</p></li>
+</ul>
+</li>
+<li><p>Adding a new data type has impact on a variety of places that need to handle the data type.
+Such wide-ranging impact would require a PDEP. For example:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Categorical</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/7217">GH-7217</a>, <a class="reference external" href="https://github.com/pandas-dev/pandas/issues/8074">GH-8074</a>), <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/8640">GH-8640</a>), <code class="docutils literal notranslate"><span class="pre">ArrowDtype</span></code></p></li>
+</ul>
+</li>
+<li><p>A significant (breaking) change in existing behavior. For example:</p>
+<ul>
+<li><p>Copy/view changes (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/36195">GH-36195</a>)</p></li>
+</ul>
+</li>
+<li><p>Support of new Python features with a wide impact on the project. For example:</p>
+<ul>
+<li><p>Supporting typing within pandas vs. creation of <code class="docutils literal notranslate"><span class="pre">pandas-stubs</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/43197">GH-43197</a>,
+<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/45253">GH-45253</a>)</p></li>
+</ul>
+</li>
+<li><p>New required dependency.</p></li>
+<li><p>Removing module from the project or splitting it off to a separate repository:</p>
+<ul>
+<li><p>Moving rarely used I/O connectors to a separate repository <a class="reference external" href="https://github.com/pandas-dev/pandas/issues/28409">GH-28409</a></p></li>
+</ul>
+</li>
+<li><p>Significant changes to contributors’ processes are not going to have an impact on users, but
+they do benefit from structured discussion among the contributors. For example:</p>
+<ul>
+<li><p>Changing the build system to meson (<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/49115">GH-49115</a>)</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="borderline-examples">
+<h3>Borderline examples:<a class="headerlink" href="#borderline-examples" title="Link to this heading">#</a></h3>
+<p>Small changes to core functionality, such as <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> and <code class="docutils literal notranslate"><span class="pre">Series</span></code>, should always be
+considered as a PDEP candidate as it will likely have a big impact on users. But the same types
+of changes in other functionalities would not be good PDEP candidates. That said, any discussion,
+no matter how small the change, which becomes controversial is a PDEP candidate. Consider if more
+attention and/or a formal decision-making process would help. Following are some examples we
+hope can help clarify our meaning here:</p>
+<ul class="simple">
+<li><p>API breaking changes, or discussion thereof, could be a PDEP. For example:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_counts</span></code> result rename (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/49497">GH-49497</a>). The scope does not justify a PDEP at first, but later a
+discussion about whether it should be executed as a breaking change or with deprecation
+emerges, which could benefit from the PDEP process.</p></li>
+</ul>
+</li>
+<li><p>Adding new methods or parameters to an existing method typically will not require a PDEP for
+non-core features. For example:</p>
+<ul>
+<li><p>Both <code class="docutils literal notranslate"><span class="pre">dropna(percentage)</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/35299">GH-35299</a>), and <code class="docutils literal notranslate"><span class="pre">Timestamp.normalize()</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/8794">GH-8794</a>)
+would not have required a PDEP.</p></li>
+<li><p>On the other hand, <code class="docutils literal notranslate"><span class="pre">DataFrame.assign()</span></code> might. While it is a single method without backwards
+compatibility concerns, it is also a core feature and the discussion should be highly visible.</p></li>
+</ul>
+</li>
+<li><p>Deprecating or removing a single method would not require a PDEP in most cases.</p>
+<ul>
+<li><p>That said, <code class="docutils literal notranslate"><span class="pre">DataFrame.append</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/35407">GH-35407</a>) is an example of deprecations on core
+features that would be a good candidate for a PDEP.</p></li>
+</ul>
+</li>
+<li><p>Changing the default value of parameters in a core pandas method is another edge case. For
+example:</p>
+<ul>
+<li><p>Such changes for <code class="docutils literal notranslate"><span class="pre">dropna</span></code> in <code class="docutils literal notranslate"><span class="pre">DataFrame.groupby</span></code> and <code class="docutils literal notranslate"><span class="pre">Series.groupby</span></code> could be a PDEP.</p></li>
+</ul>
+</li>
+<li><p>New top level modules and/or exposing internal classes. For example:</p>
+<ul>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">pandas.api.typing</span></code> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/48577">GH-48577</a>) is relatively small and would not necessarily
+require a PDEP.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="pdep-1-history">
+<h3>PDEP-1 History<a class="headerlink" href="#pdep-1-history" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>3 August 2022: Initial version (<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/47938">GH-47938</a>)</p></li>
+<li><p>15 February 2023: Version 2 (<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/51417">GH-51417</a>) clarifies the scope of PDEPs and adds examples</p></li>
+<li><p>09 June 2023: Version 3 (<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/53576">GH-53576</a>) defines a structured decision making process for PDEPs</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../about/roadmap.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Roadmap</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0004-consistent-to-datetime-parsing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-4: Consistent datetime parsing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-definition-purpose-and-scope">PDEP definition, purpose and scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-guidelines">PDEP guidelines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#target-audience">Target audience</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-authors">PDEP authors</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#workflow">Workflow</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rationale">Rationale</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-states">PDEP States</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#submitting-a-pdep">Submitting a PDEP</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-discussion-timeline">PDEP Discussion Timeline</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#casting-votes">Casting Votes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#quorum-and-majority">Quorum and Majority</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#accepted-pdep">Accepted PDEP</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#implemented-pdep">Implemented PDEP</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rejected-pdep">Rejected PDEP</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#invalid-pdep">Invalid PDEP</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evolution-of-pdeps">Evolution of PDEPs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-issues-that-could-have-been-pdeps-for-context"><a id="List-of-issues"></a> List of issues that could have been PDEPs for context</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#clear-examples-for-potential-pdeps">Clear examples for potential PDEPs:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#borderline-examples">Borderline examples:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-1-history">PDEP-1 History</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

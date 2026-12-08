@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-6: Ban upcasting in setitem-like operations &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0006-ban-upcasting';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write" href="0007-copy-on-write.html" />
+    <link rel="prev" title="PDEP-5: NoRowIndex" href="0005-no-default-index-mode.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0001-purpose-and-guidelines.html">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0005-no-default-index-mode.html">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0008-inplace-methods-in-pandas.html">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0012-compact-and-reversible-JSON-interface.html">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0014-string-dtype.html">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-6: Ban upcasting in setitem-like operations</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-6-ban-upcasting-in-setitem-like-operations">
+<h1>PDEP-6: Ban upcasting in setitem-like operations<a class="headerlink" href="#pdep-6-ban-upcasting-in-setitem-like-operations" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: 23 December 2022</p></li>
+<li><p>Status: Implemented</p></li>
+<li><p>Discussion: <a class="reference external" href="https://github.com/pandas-dev/pandas/pull/50424">#50424</a></p></li>
+<li><p>Author: <a class="reference external" href="https://github.com/MarcoGorelli">Marco Gorelli</a> (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/39584">original issue</a> by <a class="reference external" href="https://github.com/jorisvandenbossche">Joris Van den Bossche</a>)</p></li>
+<li><p>Revision: 1</p></li>
+</ul>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>The suggestion is that setitem-like operations would
+not change a <code class="docutils literal notranslate"><span class="pre">Series</span></code>’ dtype (nor that of a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>’s column).</p>
+<p>Current behaviour:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int64'</span><span class="p">)</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'potage'</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">ser</span>  <span class="c1"># dtype changed to 'object'!</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+<span class="mi">0</span>         <span class="mi">1</span>
+<span class="mi">1</span>         <span class="mi">2</span>
+<span class="mi">2</span>    <span class="n">potage</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="nb">object</span>
+</pre></div>
+</div>
+<p>Suggested behaviour:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'potage'</span>  <span class="c1"># raises!</span>
+<span class="o">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span><span class="p">:</span> <span class="n">Invalid</span> <span class="n">value</span> <span class="s1">'potage'</span> <span class="k">for</span> <span class="n">dtype</span> <span class="n">int64</span>
+</pre></div>
+</div>
+</section>
+<section id="motivation-and-scope">
+<h2>Motivation and Scope<a class="headerlink" href="#motivation-and-scope" title="Link to this heading">#</a></h2>
+<p>Currently, pandas is extremely flexible in handling different dtypes.
+However, this can potentially hide bugs, break user expectations, and copy data
+in what looks like it should be an inplace operation.</p>
+<p>An example of it hiding a bug is:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span><span class="p">[</span><span class="mi">9</span><span class="p">]:</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"2000"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">In</span><span class="p">[</span><span class="mi">10</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2000-01-04"</span>  <span class="c1"># works, is converted to datetime64</span>
+
+<span class="n">In</span><span class="p">[</span><span class="mi">11</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2000-01-04x"</span>  <span class="c1"># typo - but pandas does not error, it upcasts to object</span>
+</pre></div>
+</div>
+<p>The scope of this PDEP is limited to setitem-like operations on Series (and DataFrame columns).
+For example, starting with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">DataFrame</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">],</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]})</span>
+<span class="n">ser</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"a"</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>then the following would all raise:</p>
+<ul class="simple">
+<li><p>setitem-like operations:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.fillna('foo',</span> <span class="pre">inplace=True)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.where(ser.isna(),</span> <span class="pre">'foo',</span> <span class="pre">inplace=True)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.fillna('foo',</span> <span class="pre">inplace=False)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.where(ser.isna(),</span> <span class="pre">'foo',</span> <span class="pre">inplace=False)</span></code></p></li>
+</ul>
+</li>
+<li><p>setitem indexing operations (where <code class="docutils literal notranslate"><span class="pre">indexer</span></code> could be a slice, a mask,
+a single value, a list or array of values, or any other allowed indexer):</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.iloc[indexer]</span> <span class="pre">=</span> <span class="pre">'foo'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.loc[indexer]</span> <span class="pre">=</span> <span class="pre">'foo'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df.iloc[indexer,</span> <span class="pre">0]</span> <span class="pre">=</span> <span class="pre">'foo'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df.loc[indexer,</span> <span class="pre">'a']</span> <span class="pre">=</span> <span class="pre">'foo'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser[indexer]</span> <span class="pre">=</span> <span class="pre">'foo'</span></code></p></li>
+</ul>
+</li>
+</ul>
+<p>It may be desirable to expand the top list to <code class="docutils literal notranslate"><span class="pre">Series.replace</span></code> and <code class="docutils literal notranslate"><span class="pre">Series.update</span></code>,
+but to keep the scope of the PDEP down, they are excluded for now.</p>
+<p>Examples of operations which would not raise are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.diff()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pd.concat([ser,</span> <span class="pre">ser.astype(object)])</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser.mean()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser[0]</span> <span class="pre">=</span> <span class="pre">3</span></code>  # same dtype</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ser[0]</span> <span class="pre">=</span> <span class="pre">3.</span></code>  # 3.0 is a ‘round’ float and so compatible with ‘int64’ dtype</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df['a']</span> <span class="pre">=</span> <span class="pre">pd.date_range(datetime(2020,</span> <span class="pre">1,</span> <span class="pre">1),</span> <span class="pre">periods=3)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df.index.intersection(ser.index)</span></code></p></li>
+</ul>
+</section>
+<section id="detailed-description">
+<h2>Detailed description<a class="headerlink" href="#detailed-description" title="Link to this heading">#</a></h2>
+<p>Concretely, the suggestion is:</p>
+<ul class="simple">
+<li><p>If a <code class="docutils literal notranslate"><span class="pre">Series</span></code> is of a given dtype, then a <code class="docutils literal notranslate"><span class="pre">setitem</span></code>-like operation should not change its dtype.</p></li>
+<li><p>If a <code class="docutils literal notranslate"><span class="pre">setitem</span></code>-like operation would previously have changed a <code class="docutils literal notranslate"><span class="pre">Series</span></code>’ dtype, it would now raise.</p></li>
+</ul>
+<p>For a start, this would involve:</p>
+<ol class="arabic">
+<li><p>changing <code class="docutils literal notranslate"><span class="pre">Block.setitem</span></code> such that it does not have an <code class="docutils literal notranslate"><span class="pre">except</span></code> block in:</p>
+ <!-- language: python -->
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> value = extract_array(value, extract_numpy=True)
+ try:
+     casted = np_can_hold_element(values.dtype, value)
+ except LossSetitiemError:
+     # current dtype cannot store value, coerce to common dtype
+     nb = self.coerce_to_target_dtype(value)
+     return nb.setitem(index, value)
+ else:
+</pre></div>
+</div>
+</li>
+<li><p>making a similar change in:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Block.where</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Block.putmask</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EABackedBlock.setitem</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EABackedBlock.where</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EABackedBlock.putmask</span></code></p></li>
+</ul>
+</li>
+</ol>
+<p>The above would already require several hundreds of tests to be adjusted. Note that once
+implementation starts, the list of locations to change may turn out to be slightly
+different.</p>
+<section id="ban-upcasting-altogether-or-just-upcasting-to-object">
+<h3>Ban upcasting altogether, or just upcasting to <code class="docutils literal notranslate"><span class="pre">object</span></code>?<a class="headerlink" href="#ban-upcasting-altogether-or-just-upcasting-to-object" title="Link to this heading">#</a></h3>
+<p>The trickiest part of this proposal concerns what to do when setting a float in an integer column:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+<span class="mi">0</span>    <span class="mi">1</span>
+<span class="mi">1</span>    <span class="mi">2</span>
+<span class="mi">2</span>    <span class="mi">3</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">int64</span>
+
+<span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span>  <span class="c1"># what should this do?</span>
+</pre></div>
+</div>
+<p>The current behaviour is to upcast to ‘float64’:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">ser</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span>
+<span class="mi">0</span>    <span class="mf">1.5</span>
+<span class="mi">1</span>    <span class="mf">2.0</span>
+<span class="mi">2</span>    <span class="mf">3.0</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">float64</span>
+</pre></div>
+</div>
+<p>This is not necessarily a sign of a bug, because the user might just be thinking of their <code class="docutils literal notranslate"><span class="pre">Series</span></code> as being
+numeric (without much regard for <code class="docutils literal notranslate"><span class="pre">int</span></code> vs <code class="docutils literal notranslate"><span class="pre">float</span></code>) - <code class="docutils literal notranslate"><span class="pre">'int64'</span></code> is just what pandas happened to infer
+when constructing it.</p>
+<p>Possible options could be:</p>
+<ol class="arabic simple">
+<li><p>Only accept round floats (e.g. <code class="docutils literal notranslate"><span class="pre">1.0</span></code>) and raise on anything else (e.g. <code class="docutils literal notranslate"><span class="pre">1.01</span></code>).</p></li>
+<li><p>Convert the float value to <code class="docutils literal notranslate"><span class="pre">int</span></code> before setting it (i.e. silently round all float values).</p></li>
+<li><p>Limit “banning upcasting” to when the upcasted dtype is <code class="docutils literal notranslate"><span class="pre">object</span></code> (i.e. preserve current behavior of upcasting the int64 Series to float64).</p></li>
+</ol>
+<p>Let us compare with what other libraries do:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy</span></code>: option 2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cudf</span></code>: option 2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">polars</span></code>: option 2</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">data.frame</span></code>: just upcasts (like pandas does now for non-nullable dtypes);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pandas</span></code> (nullable dtypes): option 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">datatable</span></code>: option 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DataFrames.jl</span></code>: option 1</p></li>
+</ul>
+<p>Option <code class="docutils literal notranslate"><span class="pre">2</span></code> would be a breaking behaviour change in pandas. Further,
+if the objective of this PDEP is to prevent bugs, then this is also not desirable:
+someone might set <code class="docutils literal notranslate"><span class="pre">1.5</span></code> and later be surprised to learn that they actually set <code class="docutils literal notranslate"><span class="pre">1</span></code>.</p>
+<p>There are several downsides to option <code class="docutils literal notranslate"><span class="pre">3</span></code>:</p>
+<ul class="simple">
+<li><p>It would be inconsistent with the nullable dtypes’ behaviour.</p></li>
+<li><p>It would also add complexity to the codebase and to tests.</p></li>
+<li><p>It would be hard to teach, as instead of being able to teach a simple rule,
+There would be a rule with exceptions.</p></li>
+<li><p>There would be a risk of loss of precision and or overflow.</p></li>
+<li><p>It opens the door to other exceptions, such as not upcasting <code class="docutils literal notranslate"><span class="pre">'int8'</span></code> to <code class="docutils literal notranslate"><span class="pre">'int16'</span></code>.</p></li>
+</ul>
+<p>Option <code class="docutils literal notranslate"><span class="pre">1</span></code> is the maximally safe one in terms of protecting users from bugs, being
+consistent with the current behaviour of nullable dtypes, and in being simple to teach.
+Therefore, the option chosen by this PDEP is option 1.</p>
+</section>
+</section>
+<section id="usage-and-impact">
+<h2>Usage and Impact<a class="headerlink" href="#usage-and-impact" title="Link to this heading">#</a></h2>
+<p>This would make pandas stricter, so there should not be any risk of introducing bugs. If anything, this would help prevent bugs.</p>
+<p>Unfortunately, it would also risk annoying users who might have been intentionally upcasting.</p>
+<p>Given that users could still get the current behaviour by first explicitly casting the Series
+to float, it would be more beneficial to the community at large to err on the side
+of strictness.</p>
+</section>
+<section id="out-of-scope">
+<h2>Out of scope<a class="headerlink" href="#out-of-scope" title="Link to this heading">#</a></h2>
+<p>Enlargement. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">ser</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">ser</span><span class="p">)]</span> <span class="o">=</span> <span class="mf">4.5</span>
+</pre></div>
+</div>
+<p>There is arguably a larger conversation to be had about whether that should be allowed
+at all. To keep this proposal focused, it is intentionally excluded from the scope.</p>
+</section>
+<section id="f-a-q">
+<span id="faq"></span><h2>F.A.Q.<a class="headerlink" href="#f-a-q" title="Link to this heading">#</a></h2>
+<p><strong>Q: What happens if setting <code class="docutils literal notranslate"><span class="pre">1.0</span></code> in an <code class="docutils literal notranslate"><span class="pre">int8</span></code> Series?</strong></p>
+<p><strong>A</strong>: The current behavior would be to insert <code class="docutils literal notranslate"><span class="pre">1.0</span></code> as <code class="docutils literal notranslate"><span class="pre">1</span></code> and keep the dtype
+as <code class="docutils literal notranslate"><span class="pre">int8</span></code>. So, this would not change.</p>
+<p><strong>Q: What happens if setting <code class="docutils literal notranslate"><span class="pre">1_000_000.0</span></code> in an <code class="docutils literal notranslate"><span class="pre">int8</span></code> Series?</strong></p>
+<p><strong>A</strong>: The current behavior would be to upcast to <code class="docutils literal notranslate"><span class="pre">int32</span></code>. So under this PDEP,
+it would instead raise.</p>
+<p><strong>Q: What happens in setting <code class="docutils literal notranslate"><span class="pre">16.000000000000001</span></code> in an <code class="docutils literal notranslate"><span class="pre">int8</span></code> Series?</strong></p>
+<p><strong>A</strong>: As far as Python is concerned, <code class="docutils literal notranslate"><span class="pre">16.000000000000001</span></code> and <code class="docutils literal notranslate"><span class="pre">16.0</span></code> are the
+same number. So, it would be inserted as <code class="docutils literal notranslate"><span class="pre">16</span></code> and the dtype would not change
+(just like what happens now, there would be no change here).</p>
+<p><strong>Q: What if I want <code class="docutils literal notranslate"><span class="pre">1.0000000001</span></code> to be inserted as <code class="docutils literal notranslate"><span class="pre">1.0</span></code> in an <code class="docutils literal notranslate"><span class="pre">int8</span></code> Series?</strong></p>
+<p><strong>A</strong>: You may want to define your own helper function, such as:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">maybe_convert_to_int</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">float</span><span class="p">,</span> <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">tolerance</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">round</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span>
+</pre></div>
+</div>
+<p>which you could adapt according to your needs.</p>
+</section>
+<section id="timeline">
+<h2>Timeline<a class="headerlink" href="#timeline" title="Link to this heading">#</a></h2>
+<p>Deprecate sometime in the 2.x releases (after 2.0.0 has already been released), and enforce in 3.0.0.</p>
+<section id="pdep-history">
+<h3>PDEP History<a class="headerlink" href="#pdep-history" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>23 December 2022: Initial draft</p></li>
+<li><p>4 July 2024: Change status to “implemented”</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="0005-no-default-index-mode.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PDEP-5: NoRowIndex</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0007-copy-on-write.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation-and-scope">Motivation and Scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-description">Detailed description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ban-upcasting-altogether-or-just-upcasting-to-object">Ban upcasting altogether, or just upcasting to <code class="docutils literal notranslate"><span class="pre">object</span></code>?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-and-impact">Usage and Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#out-of-scope">Out of scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#f-a-q">F.A.Q.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeline">Timeline</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-history">PDEP History</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

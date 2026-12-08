@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-5: NoRowIndex &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0005-no-default-index-mode';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-6: Ban upcasting in setitem-like operations" href="0006-ban-upcasting.html" />
+    <link rel="prev" title="PDEP-4: Consistent datetime parsing" href="0004-consistent-to-datetime-parsing.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0001-purpose-and-guidelines.html">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0006-ban-upcasting.html">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0008-inplace-methods-in-pandas.html">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0012-compact-and-reversible-JSON-interface.html">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0014-string-dtype.html">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-5: NoRowIndex</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-5-norowindex">
+<h1>PDEP-5: NoRowIndex<a class="headerlink" href="#pdep-5-norowindex" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: 14 November 2022</p></li>
+<li><p>Status: Withdrawn</p></li>
+<li><p>Discussion: <a class="reference external" href="https://github.com/pandas-dev/pandas/pull/49693">#49693</a></p></li>
+<li><p>Author: <a class="reference external" href="https://github.com/MarcoGorelli">Marco Gorelli</a></p></li>
+<li><p>Revision: 2</p></li>
+</ul>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>The suggestion is to add a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> class. Internally, it would act a bit like
+a <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>, but some methods would be stricter. This would be one
+step towards enabling users who do not want to think about indices to not need to.</p>
+</section>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<p>The Index can be a source of confusion and frustration for pandas users. For example, let’s consider the inputs</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span><span class="p">[</span><span class="mi">37</span><span class="p">]:</span> <span class="n">ser1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+
+<span class="n">In</span><span class="p">[</span><span class="mi">38</span><span class="p">]:</span> <span class="n">ser2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">25</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Then:</p>
+<ul>
+<li><p>it can be unexpected that adding <code class="docutils literal notranslate"><span class="pre">Series</span></code> with the same length (but different indices) produces <code class="docutils literal notranslate"><span class="pre">NaN</span></code>s in the result (https://stackoverflow.com/q/66094702/4451315):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">41</span><span class="p">]:</span> <span class="n">ser1</span> <span class="o">+</span> <span class="n">ser2</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">41</span><span class="p">]:</span>
+<span class="mi">1</span>    <span class="mf">20.0</span>
+<span class="mi">2</span>    <span class="mf">30.0</span>
+<span class="mi">3</span>    <span class="mf">40.0</span>
+<span class="mi">4</span>     <span class="n">NaN</span>
+<span class="mi">5</span>     <span class="n">NaN</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">float64</span>
+</pre></div>
+</div>
+</li>
+<li><p>concatenation, even with <code class="docutils literal notranslate"><span class="pre">ignore_index=True</span></code>, still aligns on the index (https://github.com/pandas-dev/pandas/issues/25349):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">42</span><span class="p">]:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">ser1</span><span class="p">,</span> <span class="n">ser2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">42</span><span class="p">]:</span>
+      <span class="mi">0</span>     <span class="mi">1</span>
+<span class="mi">1</span>  <span class="mf">10.0</span>  <span class="mf">10.0</span>
+<span class="mi">2</span>  <span class="mf">15.0</span>  <span class="mf">15.0</span>
+<span class="mi">3</span>  <span class="mf">20.0</span>  <span class="mf">20.0</span>
+<span class="mi">5</span>  <span class="mf">25.0</span>   <span class="n">NaN</span>
+<span class="mi">4</span>   <span class="n">NaN</span>  <span class="mf">25.0</span>
+</pre></div>
+</div>
+</li>
+<li><p>it can be frustrating to have to repeatedly call <code class="docutils literal notranslate"><span class="pre">.reset_index()</span></code> (https://twitter.com/chowthedog/status/1559946277315641345):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">ser1</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">+</span> <span class="n">ser2</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+<span class="mi">0</span>    <span class="mi">20</span>
+<span class="mi">1</span>    <span class="mi">30</span>
+<span class="mi">2</span>    <span class="mi">40</span>
+<span class="mi">3</span>    <span class="mi">50</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">int64</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>If a user did not want to think about row labels (which they may have ended up after slicing / concatenating operations),
+then <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> would enable the above to work in a more intuitive
+manner (details and examples to follow below).</p>
+</section>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading">#</a></h2>
+<p>This proposal deals exclusively with the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> class. To allow users to fully “opt-out” of having to think
+about row labels, the following could also be useful:</p>
+<ul class="simple">
+<li><p>a <code class="docutils literal notranslate"><span class="pre">pd.set_option('mode.no_row_index',</span> <span class="pre">True)</span></code> mode which would default to creating new <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>s and
+<code class="docutils literal notranslate"><span class="pre">Series</span></code> with <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> instead of <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>;</p></li>
+<li><p>giving <code class="docutils literal notranslate"><span class="pre">as_index</span></code> options to methods which currently create an index
+(e.g. <code class="docutils literal notranslate"><span class="pre">value_counts</span></code>, <code class="docutils literal notranslate"><span class="pre">.sum()</span></code>, <code class="docutils literal notranslate"><span class="pre">.pivot_table</span></code>) to just insert a new column instead of creating an
+<code class="docutils literal notranslate"><span class="pre">Index</span></code>.</p></li>
+</ul>
+<p>However, neither of the above will be discussed here.</p>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading">#</a></h2>
+<p>The core pandas code would change as little as possible. The additional complexity should be handled
+within the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> object. It would act just like <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>, but would be a bit stricter
+in some cases:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> could only be <code class="docutils literal notranslate"><span class="pre">None</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start</span></code> could only be <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code> <code class="docutils literal notranslate"><span class="pre">1</span></code>;</p></li>
+<li><p>when appending one <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> to another <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, the result would still be <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>.
+Appending a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> to any other index (or vice-versa) would raise;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> class would be preserved under slicing;</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> could only be aligned with another <code class="docutils literal notranslate"><span class="pre">Index</span></code> if it’s also <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> and if it’s of the same length;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> columns cannot be <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> (so <code class="docutils literal notranslate"><span class="pre">transpose</span></code> would need some adjustments when called on a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">insert</span></code> and <code class="docutils literal notranslate"><span class="pre">delete</span></code> should raise. As a consequence, if <code class="docutils literal notranslate"><span class="pre">df</span></code> is a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with a
+<code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, then <code class="docutils literal notranslate"><span class="pre">df.drop</span></code> with <code class="docutils literal notranslate"><span class="pre">axis=0</span></code> would always raise;</p></li>
+<li><p>arithmetic operations (e.g. <code class="docutils literal notranslate"><span class="pre">NoRowIndex(3)</span> <span class="pre">+</span> <span class="pre">2</span></code>) would always raise;</p></li>
+<li><p>when printing a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>/<code class="docutils literal notranslate"><span class="pre">Series</span></code> with a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, then the row labels would not be printed;</p></li>
+<li><p>a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> could not be created with a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> as one of its levels.</p></li>
+</ul>
+<p>Let’s go into more detail for some of these. In the examples that follow, the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> will be passed explicitly,
+but this is not how users would be expected to use it (see “Usage and Impact” section for details).</p>
+<section id="norowindex-append">
+<span id="norowindexappend"></span><h3>NoRowIndex.append<a class="headerlink" href="#norowindex-append" title="Link to this heading">#</a></h3>
+<p>If one has two <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>s with <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, then one would expect that concatenating them would
+result in a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> which still has <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>. To do this, the following rule could be introduced:</p>
+<blockquote>
+<div><p>If appending a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of length <code class="docutils literal notranslate"><span class="pre">y</span></code> to a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of length <code class="docutils literal notranslate"><span class="pre">x</span></code>, the result will be a
+<code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of length <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span></code>.</p>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">6</span><span class="p">]:</span> <span class="n">df1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">],</span> <span class="s1">'b'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">7</span><span class="p">]:</span> <span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="s1">'b'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">8</span><span class="p">]:</span> <span class="n">df1</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">8</span><span class="p">]:</span>
+ <span class="n">a</span>  <span class="n">b</span>
+ <span class="mi">1</span>  <span class="mi">4</span>
+ <span class="mi">2</span>  <span class="mi">5</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">9</span><span class="p">]:</span> <span class="n">df2</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">9</span><span class="p">]:</span>
+ <span class="n">a</span>  <span class="n">b</span>
+ <span class="mi">4</span>  <span class="mi">0</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">10</span><span class="p">]:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">])</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">10</span><span class="p">]:</span>
+ <span class="n">a</span>  <span class="n">b</span>
+ <span class="mi">1</span>  <span class="mi">4</span>
+ <span class="mi">2</span>  <span class="mi">5</span>
+ <span class="mi">4</span>  <span class="mi">0</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">11</span><span class="p">]:</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">])</span><span class="o">.</span><span class="n">index</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">11</span><span class="p">]:</span> <span class="n">NoRowIndex</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Appending anything other than another <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> would raise.</p>
+</section>
+<section id="slicing-a-norowindex">
+<h3>Slicing a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code><a class="headerlink" href="#slicing-a-norowindex" title="Link to this heading">#</a></h3>
+<p>If one has a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, then one would expect that a slice of it would still have
+a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>. This could be accomplished with:</p>
+<blockquote>
+<div><p>If a slice of length <code class="docutils literal notranslate"><span class="pre">x</span></code> is taken from a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of length <code class="docutils literal notranslate"><span class="pre">y</span></code>, then one gets a
+<code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of length <code class="docutils literal notranslate"><span class="pre">x</span></code>. Label-based slicing would not be allowed.</p>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">12</span><span class="p">]:</span> <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s1">'b'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">13</span><span class="p">]:</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'a'</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">]</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">13</span><span class="p">]:</span>
+<span class="mi">5</span>
+<span class="mi">6</span>
+<span class="n">Name</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">int64</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">14</span><span class="p">]:</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'a'</span><span class="p">]</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">14</span><span class="p">]:</span> <span class="n">NoRowIndex</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Slicing by label, however, would be disallowed:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [15]: </span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">]</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">IndexError</span>: Cannot use label-based indexing on NoRowIndex!
+</pre></div>
+</div>
+<p>Note too that:</p>
+<ul class="simple">
+<li><p>other uses of <code class="docutils literal notranslate"><span class="pre">.loc</span></code>, such as boolean masks, would still be allowed (see F.A.Q);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.iloc</span></code> and <code class="docutils literal notranslate"><span class="pre">.iat</span></code> would keep working as before;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.at</span></code> would raise.</p></li>
+</ul>
+</section>
+<section id="aligning-norowindexs">
+<h3>Aligning <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>s<a class="headerlink" href="#aligning-norowindexs" title="Link to this heading">#</a></h3>
+<p>To minimise surprises, the rule would be:</p>
+<blockquote>
+<div><p>A <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> can only be aligned with another <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> of the same length.
+Attempting to align it with anything else would raise.</p>
+</div></blockquote>
+<p>Example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">ser1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">ser1</span> <span class="o">+</span> <span class="n">ser2</span>  <span class="c1"># works!</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span>
+<span class="mi">5</span>
+<span class="mi">7</span>
+<span class="mi">9</span>
+<span class="n">dtype</span><span class="p">:</span> <span class="n">int64</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">ser1</span> <span class="o">+</span> <span class="n">ser2</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>  <span class="c1"># errors!</span>
+<span class="o">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="n">Cannot</span> <span class="n">join</span> <span class="n">NoRowIndex</span> <span class="n">of</span> <span class="n">different</span> <span class="n">lengths</span>
+</pre></div>
+</div>
+</section>
+<section id="columns-cannot-be-norowindex">
+<h3>Columns cannot be NoRowIndex<a class="headerlink" href="#columns-cannot-be-norowindex" title="Link to this heading">#</a></h3>
+<p>This proposal deals exclusively with allowing users to not need to think about
+row labels. There’s no suggestion to remove the column labels.</p>
+<p>In particular, calling <code class="docutils literal notranslate"><span class="pre">transpose</span></code> on a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>
+would error. The error would come with a helpful error message, informing
+users that they should first set an index. E.g.:</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s1">'b'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="gp">In [5]: </span><span class="n">df</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span>
+<span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ValueError</span>: Columns cannot be NoRowIndex.
+<span class="n">If</span> <span class="n">you</span> <span class="n">got</span> <span class="n">here</span> <span class="n">via</span> <span class="err">`</span><span class="n">transpose</span><span class="err">`</span> <span class="ow">or</span> <span class="n">an</span> <span class="err">`</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="err">`</span> <span class="n">operation</span><span class="p">,</span> <span class="n">then</span> <span class="n">you</span> <span class="n">should</span> <span class="n">first</span> <span class="nb">set</span> <span class="n">an</span> <span class="n">index</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">g</span><span class="o">.</span><span class="p">:</span> <span class="err">`</span><span class="n">df</span><span class="o">.</span><span class="n">pipe</span><span class="p">(</span><span class="k">lambda</span> <span class="n">_df</span><span class="p">:</span> <span class="n">_df</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">_df</span><span class="p">))))</span><span class="err">`</span>
+</pre></div>
+</div>
+</section>
+<section id="dataframeformatter-and-seriesformatter-changes">
+<h3>DataFrameFormatter and SeriesFormatter changes<a class="headerlink" href="#dataframeformatter-and-seriesformatter-changes" title="Link to this heading">#</a></h3>
+<p>When printing an object with a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>, then the row labels would not be shown:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">15</span><span class="p">]:</span> <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span>  <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="s1">'b'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="n">NoRowIndex</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">16</span><span class="p">]:</span> <span class="n">df</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">16</span><span class="p">]:</span>
+ <span class="n">a</span>  <span class="n">b</span>
+ <span class="mi">1</span>  <span class="mi">4</span>
+ <span class="mi">2</span>  <span class="mi">5</span>
+ <span class="mi">3</span>  <span class="mi">6</span>
+</pre></div>
+</div>
+<p>Of the above changes, this may be the only one that would need implementing within
+<code class="docutils literal notranslate"><span class="pre">DataFrameFormatter</span></code> / <code class="docutils literal notranslate"><span class="pre">SerieFormatter</span></code>, as opposed to within <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>.</p>
+</section>
+</section>
+<section id="usage-and-impact">
+<h2>Usage and Impact<a class="headerlink" href="#usage-and-impact" title="Link to this heading">#</a></h2>
+<p>Users would not be expected to work with the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> class itself directly.
+Usage would probably involve a mode which would change how the <code class="docutils literal notranslate"><span class="pre">default_index</span></code>
+function to return a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> rather than a <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>.
+Then, if a <code class="docutils literal notranslate"><span class="pre">mode.no_row_index</span></code> option was introduced and a user opted in to it with</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"mode.no_row_index"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>then the following would all create a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> (as they
+all call <code class="docutils literal notranslate"><span class="pre">default_index</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">df.reset_index()</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pd.concat([df1,</span> <span class="pre">df2],</span> <span class="pre">ignore_index=True)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df1.merge(df2,</span> <span class="pre">on=col)</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">pd.DataFrame({'col_1':</span> <span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3]})</span></code></p></li>
+</ul>
+<p>Further discussion of such a mode is out-of-scope for this proposal. A <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> would
+just be a first step towards getting there.</p>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">#</a></h2>
+<p>Draft pull request showing proof of concept: https://github.com/pandas-dev/pandas/pull/49693.</p>
+<p>Note that implementation details could well change even if this PDEP were
+accepted. For example, <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> would not necessarily need to subclass
+<code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>, and it would not necessarily need to be accessible to the user
+(<code class="docutils literal notranslate"><span class="pre">df.index</span></code> could well return <code class="docutils literal notranslate"><span class="pre">None</span></code>)</p>
+</section>
+<section id="likely-faq">
+<h2>Likely FAQ<a class="headerlink" href="#likely-faq" title="Link to this heading">#</a></h2>
+<p><strong>Q: Could not users just use <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>? Why do we need a new class?</strong></p>
+<p><strong>A</strong>: <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code> is not preserved under slicing and appending, e.g.:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+
+<span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser</span><span class="p">[</span><span class="n">ser</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">index</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">Int64Index</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"int64"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If someone does not want to think about row labels and starts off
+with a <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code>, they’ll very quickly lose it.</p>
+<p><strong>Q: Are indices not really powerful?</strong></p>
+<p><strong>A:</strong> Yes! And they’re also confusing to many users, even experienced developers.
+Often users are using <code class="docutils literal notranslate"><span class="pre">.reset_index</span></code> to avoid issues with indices and alignment.
+Such users would benefit from being able to not think about indices
+and alignment. Indices would be here to stay, and <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> would not be the
+default.</p>
+<p><strong>Q: How could one switch a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> back to one with an index?</strong></p>
+<p><strong>A:</strong> The simplest way would probably be:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">set_axis</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>There’s probably no need to introduce a new method for this.</p>
+<p>Conversely, to get rid of the index, then if the <code class="docutils literal notranslate"><span class="pre">mode.no_row_index</span></code> option was introduced, then
+one could simply do <code class="docutils literal notranslate"><span class="pre">df.reset_index(drop=True)</span></code>.</p>
+<p><strong>Q: How would <code class="docutils literal notranslate"><span class="pre">tz_localize</span></code> and other methods which operate on the index work on a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>?</strong></p>
+<p><strong>A:</strong> Same way they work on other <code class="docutils literal notranslate"><span class="pre">NumericIndex</span></code>s, which would typically be to raise:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">ser</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'UTC'</span><span class="p">)</span>
+<span class="o">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="p">:</span> <span class="n">index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">a</span> <span class="n">valid</span> <span class="n">DatetimeIndex</span> <span class="ow">or</span> <span class="n">PeriodIndex</span>
+</pre></div>
+</div>
+<p><strong>Q: Why not let transpose switch <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> to <code class="docutils literal notranslate"><span class="pre">RangeIndex</span></code> under the hood before swapping index and columns?</strong></p>
+<p><strong>A:</strong> This is the kind of magic that can lead to surprising behaviour that’s
+difficult to debug. For example, <code class="docutils literal notranslate"><span class="pre">df.transpose().transpose()</span></code> would not
+round-trip. It’s easy enough to set an index after all, better to “force” users
+to be intentional about what they want and end up with fewer surprises later
+on.</p>
+<p><strong>Q: What would df.sum(), and other methods which introduce an index, return?</strong></p>
+<p><strong>A:</strong> Such methods would still set an index and would work the same way they
+do now. There may be some way to change that (e.g. introducing <code class="docutils literal notranslate"><span class="pre">as_index</span></code>
+arguments and introducing a mode to set its default) but that’s out of scope
+for this particular PDEP.</p>
+<p><strong>Q: How would a user opt-in to a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> DataFrame?</strong></p>
+<p><strong>A:</strong> This PDEP would only allow it via the constructor, passing
+<code class="docutils literal notranslate"><span class="pre">index=NoRowIndex(len(df))</span></code>. A mode could be introduced to toggle
+making that the default, but would be out-of-scope for the current PDEP.</p>
+<p><strong>Q: Would <code class="docutils literal notranslate"><span class="pre">.loc</span></code> stop working?</strong></p>
+<p><strong>A:</strong> No. It would only raise if used for label-based selection. Other uses
+of <code class="docutils literal notranslate"><span class="pre">.loc</span></code>, such as <code class="docutils literal notranslate"><span class="pre">df.loc[:,</span> <span class="pre">col_1]</span></code> or <code class="docutils literal notranslate"><span class="pre">df.loc[boolean_mask,</span> <span class="pre">col_1]</span></code>, would
+continue working.</p>
+<p><strong>Q: What’s unintuitive about <code class="docutils literal notranslate"><span class="pre">Series</span></code> aligning indices when summing?</strong></p>
+<p><strong>A:</strong> Not sure, but I once asked a group of experienced developers what the
+output of</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ser1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="n">ser2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ser1</span> <span class="o">+</span> <span class="n">ser2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>would be, and <em>nobody</em> got it right.</p>
+</section>
+<section id="reasons-for-withdrawal">
+<h2>Reasons for withdrawal<a class="headerlink" href="#reasons-for-withdrawal" title="Link to this heading">#</a></h2>
+<p>After some discussions, it has become clear there is not enough for support for the proposal in its current state.
+In short, it would add too much complexity to justify the potential benefits. It would unacceptably increase
+the maintenance burden, the testing requirements, and the benefits would be minimal.</p>
+<p>Concretely:</p>
+<ul class="simple">
+<li><p>maintenance burden: it would not be possible to handle all the complexity within the <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code> class itself, some
+extra logic would need to go into the pandas core codebase, which is already very complex and hard to maintain;</p></li>
+<li><p>the testing burden would be too high. Properly testing this would mean almost doubling the size of the test suite.
+Coverage for options already is not great: for example <a class="reference external" href="https://github.com/pandas-dev/pandas/issues/49732">this issue</a>
+was caused by a PR which passed CI, but CI did not (and still does not) cover that option (plotting backends);</p></li>
+<li><p>it will not benefit most users, as users do not tend to use nor discover options which are not the default;</p></li>
+<li><p>it would be difficult to reconcile with some existing behaviours: for example, <code class="docutils literal notranslate"><span class="pre">df.sum()</span></code> returns a Series with the
+column names in the index.</p></li>
+</ul>
+<p>In order to make no-index the pandas default and have a chance of benefiting users, a more comprehensive set of changes
+would need to made at the same time. This would require a proposal much larger in scope, and would be a much more radical change.
+It may be that this proposal will be revisited in the future, but in its current state (as an option) it cannot be accepted.</p>
+<p>This has still been a useful exercise, though, as it has resulted in two related proposals (see below).</p>
+</section>
+<section id="related-proposals">
+<h2>Related proposals<a class="headerlink" href="#related-proposals" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Deprecate automatic alignment, at least in some cases: https://github.com/pandas-dev/pandas/issues/49939;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.value_counts</span></code> behaviour change: https://github.com/pandas-dev/pandas/issues/49497</p></li>
+</ul>
+</section>
+<section id="pdep-history">
+<h2>PDEP History<a class="headerlink" href="#pdep-history" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>14 November 2022: Initial draft</p></li>
+<li><p>18 November 2022: First revision (limited the proposal to a new class, leaving a <code class="docutils literal notranslate"><span class="pre">mode</span></code> to a separate proposal)</p></li>
+<li><p>14 December 2022: Withdrawal (difficulty reconciling with some existing methods, lack of strong support,
+maintenance burden increasing unjustifiably)</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="0004-consistent-to-datetime-parsing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PDEP-4: Consistent datetime parsing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0006-ban-upcasting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-6: Ban upcasting in setitem-like operations</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope">Scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-description">Detailed Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#norowindex-append">NoRowIndex.append</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-a-norowindex">Slicing a <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#aligning-norowindexs">Aligning <code class="docutils literal notranslate"><span class="pre">NoRowIndex</span></code>s</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#columns-cannot-be-norowindex">Columns cannot be NoRowIndex</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dataframeformatter-and-seriesformatter-changes">DataFrameFormatter and SeriesFormatter changes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-and-impact">Usage and Impact</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation">Implementation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#likely-faq">Likely FAQ</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reasons-for-withdrawal">Reasons for withdrawal</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-proposals">Related proposals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-history">PDEP History</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

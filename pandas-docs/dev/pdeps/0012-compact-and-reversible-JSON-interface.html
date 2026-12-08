@@ -1,0 +1,1242 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-12: Compact and reversible JSON interface &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0012-compact-and-reversible-JSON-interface';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-14: Dedicated string data type for pandas 3.0" href="0014-string-dtype.html" />
+    <link rel="prev" title="PDEP-10: PyArrow as a required dependency for default string inference implementation" href="0010-required-pyarrow-dependency.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0001-purpose-and-guidelines.html">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0005-no-default-index-mode.html">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0006-ban-upcasting.html">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0008-inplace-methods-in-pandas.html">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0014-string-dtype.html">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-12: Compact and reversible JSON interface</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-12-compact-and-reversible-json-interface">
+<h1>PDEP-12: Compact and reversible JSON interface<a class="headerlink" href="#pdep-12-compact-and-reversible-json-interface" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: 16 June 2023</p></li>
+<li><p>Status: Rejected</p></li>
+<li><p>Discussion:
+<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/53252">#53252</a>
+<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/55038">#55038</a></p></li>
+<li><p>Author: <a class="reference external" href="https://github.com/loco-philippe">Philippe THOMY</a></p></li>
+<li><p>Revision: 3</p></li>
+</ul>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<section id="problem-description">
+<h3>Problem description<a class="headerlink" href="#problem-description" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">dtype</span></code> and “Python type” are not explicitly taken into account in the current JSON interface.</p>
+<p>So, the JSON interface is not always reversible and has inconsistencies related to the consideration of the <code class="docutils literal notranslate"><span class="pre">dtype</span></code>.</p>
+<p>Another consequence is the partial application of the Table Schema specification in the <code class="docutils literal notranslate"><span class="pre">orient=&quot;table&quot;</span></code> option (6 Table Schema data types are taken into account out of the 24 defined).</p>
+<p>Some JSON-interface problems are detailed in the <a class="reference external" href="https://nbviewer.org/github/loco-philippe/ntv-pandas/blob/main/example/example_json_pandas.ipynb#Current-Json-interface">linked NoteBook</a></p>
+</section>
+<section id="feature-description">
+<h3>Feature Description<a class="headerlink" href="#feature-description" title="Link to this heading">#</a></h3>
+<p>To have a simple, compact and reversible solution, I propose to use the <a class="reference external" href="https://github.com/loco-philippe/NTV#readme">JSON-NTV format (Named and Typed Value)</a> - which integrates the notion of type - and its JSON-TAB variation for tabular data (the JSON-NTV format is defined in an <a class="reference external" href="https://datatracker.ietf.org/doc/draft-thomy-json-ntv/">IETF Internet-Draft</a> (not yet an RFC !!) ).</p>
+<p>This solution allows to include a large number of types (not necessarily pandas <code class="docutils literal notranslate"><span class="pre">dtype</span></code>) which allows to have:</p>
+<ul class="simple">
+<li><p>a Table Schema JSON interface (<code class="docutils literal notranslate"><span class="pre">orient=&quot;table&quot;</span></code>) which respects the Table Schema specification (going from 6 types to 20 types),</p></li>
+<li><p>a global JSON interface for all pandas data formats.</p></li>
+</ul>
+<section id="global-json-interface-example">
+<h4>Global JSON interface example<a class="headerlink" href="#global-json-interface-example" title="Link to this heading">#</a></h4>
+<p>In the example below, a DataFrame with several data types is converted to JSON.</p>
+<p>The DataFrame resulting from this JSON is identical to the initial DataFrame (reversibility).</p>
+<p>With the existing JSON interface, this conversion is not possible.</p>
+<p>This example uses <code class="docutils literal notranslate"><span class="pre">ntv_pandas</span></code> module defined in the <a class="reference external" href="https://github.com/loco-philippe/ntv-pandas#readme">ntv-pandas repository</a>.</p>
+<p>Data example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">ntv_pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npd</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'index'</span><span class="p">:</span>           <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">600</span><span class="p">],</span>
+                <span class="s1">'dates::date'</span><span class="p">:</span>     <span class="p">[</span><span class="n">date</span><span class="p">(</span><span class="mi">1964</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">1985</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">21</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">1964</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">1985</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">21</span><span class="p">)],</span>
+                <span class="s1">'value'</span><span class="p">:</span>           <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+                <span class="s1">'value32'</span><span class="p">:</span>         <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'int32'</span><span class="p">),</span>
+                <span class="s1">'res'</span><span class="p">:</span>             <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+                <span class="s1">'coord::point'</span><span class="p">:</span>    <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="mi">8</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">),</span> <span class="n">Point</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="mi">6</span><span class="p">)],</span>
+                <span class="s1">'names'</span><span class="p">:</span>           <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s1">'john'</span><span class="p">,</span> <span class="s1">'eric'</span><span class="p">,</span> <span class="s1">'judith'</span><span class="p">,</span> <span class="s1">'mila'</span><span class="p">,</span> <span class="s1">'hector'</span><span class="p">,</span> <span class="s1">'maria'</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s1">'string'</span><span class="p">),</span>
+                <span class="s1">'unique'</span><span class="p">:</span>          <span class="kc">True</span> <span class="p">}</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'index'</span><span class="p">)</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">df</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span>       <span class="n">dates</span><span class="p">::</span><span class="n">date</span>  <span class="n">value</span>  <span class="n">value32</span>  <span class="n">res</span> <span class="n">coord</span><span class="p">::</span><span class="n">point</span>   <span class="n">names</span>  <span class="n">unique</span>
+        <span class="n">index</span>
+        <span class="mi">100</span>    <span class="mi">1964</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">01</span>     <span class="mi">10</span>       <span class="mi">12</span>   <span class="mi">10</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">1</span> <span class="mi">2</span><span class="p">)</span>    <span class="n">john</span>    <span class="kc">True</span>
+        <span class="mi">200</span>    <span class="mi">1985</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">05</span>     <span class="mi">10</span>       <span class="mi">12</span>   <span class="mi">20</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">3</span> <span class="mi">4</span><span class="p">)</span>    <span class="n">eric</span>    <span class="kc">True</span>
+        <span class="mi">300</span>    <span class="mi">2022</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">21</span>     <span class="mi">20</span>       <span class="mi">22</span>   <span class="mi">30</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">5</span> <span class="mi">6</span><span class="p">)</span>  <span class="n">judith</span>    <span class="kc">True</span>
+        <span class="mi">400</span>    <span class="mi">1964</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">01</span>     <span class="mi">20</span>       <span class="mi">22</span>   <span class="mi">10</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">7</span> <span class="mi">8</span><span class="p">)</span>    <span class="n">mila</span>    <span class="kc">True</span>
+        <span class="mi">500</span>    <span class="mi">1985</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">05</span>     <span class="mi">30</span>       <span class="mi">32</span>   <span class="mi">20</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">3</span> <span class="mi">4</span><span class="p">)</span>  <span class="n">hector</span>    <span class="kc">True</span>
+        <span class="mi">600</span>    <span class="mi">2022</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">21</span>     <span class="mi">30</span>       <span class="mi">32</span>   <span class="mi">30</span>  <span class="n">POINT</span> <span class="p">(</span><span class="mi">5</span> <span class="mi">6</span><span class="p">)</span>   <span class="n">maria</span>    <span class="kc">True</span>
+</pre></div>
+</div>
+<p>JSON representation</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="n">df_to_json</span> <span class="o">=</span> <span class="n">npd</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+        <span class="n">pprint</span><span class="p">(</span><span class="n">df_to_json</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="p">{</span><span class="s1">':tab'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'coord::point'</span><span class="p">:</span> <span class="p">[[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]],</span>
+                  <span class="s1">'dates::date'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'1964-01-01'</span><span class="p">,</span> <span class="s1">'1985-02-05'</span><span class="p">,</span> <span class="s1">'2022-01-21'</span><span class="p">,</span> <span class="s1">'1964-01-01'</span><span class="p">,</span> <span class="s1">'1985-02-05'</span><span class="p">,</span> <span class="s1">'2022-01-21'</span><span class="p">],</span>
+                  <span class="s1">'index'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">600</span><span class="p">],</span>
+                  <span class="s1">'names::string'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'john'</span><span class="p">,</span> <span class="s1">'eric'</span><span class="p">,</span> <span class="s1">'judith'</span><span class="p">,</span> <span class="s1">'mila'</span><span class="p">,</span> <span class="s1">'hector'</span><span class="p">,</span> <span class="s1">'maria'</span><span class="p">],</span>
+                  <span class="s1">'res'</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+                  <span class="s1">'unique'</span><span class="p">:</span> <span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+                  <span class="s1">'value'</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">],</span>
+                  <span class="s1">'value32::int32'</span><span class="p">:</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">]}}</span>
+</pre></div>
+</div>
+<p>Reversibility</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">df_from_json</span> <span class="o">=</span> <span class="n">npd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">df_to_json</span><span class="p">)</span>
+<span class="go">        print('df created from JSON is equal to initial df ? ', df_from_json.equals(df))</span>
+<span class="gh">Out[5]: </span><span class="go">df created from JSON is equal to initial df ?  True</span>
+</pre></div>
+</div>
+<p>Several other examples are provided in the <a class="reference external" href="https://nbviewer.org/github/loco-philippe/ntv-pandas/blob/main/example/example_ntv_pandas.ipynb">linked NoteBook</a></p>
+</section>
+<section id="table-schema-json-interface-example">
+<h4>Table Schema JSON interface example<a class="headerlink" href="#table-schema-json-interface-example" title="Link to this heading">#</a></h4>
+<p>In the example below, a DataFrame with several Table Schema data types is converted to JSON.</p>
+<p>The DataFrame resulting from this JSON is identical to the initial DataFrame (reversibility).</p>
+<p>With the existing Table Schema JSON interface, this conversion is not possible.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+            <span class="s1">'end february::date'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'date(2023,2,28)'</span><span class="p">,</span> <span class="s1">'date(2024,2,29)'</span><span class="p">,</span> <span class="s1">'date(2025,2,28)'</span><span class="p">],</span>
+            <span class="s1">'coordinates::point'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Point([2.3, 48.9])'</span><span class="p">,</span> <span class="s1">'Point([5.4, 43.3])'</span><span class="p">,</span> <span class="s1">'Point([4.9, 45.8])'</span><span class="p">],</span>
+            <span class="s1">'contact::email'</span><span class="p">:</span>     <span class="p">[</span><span class="s1">'john.doe@table.com'</span><span class="p">,</span> <span class="s1">'lisa.minelli@schema.com'</span><span class="p">,</span> <span class="s1">'walter.white@breaking.com'</span><span class="p">]</span>
+            <span class="p">})</span>
+
+<span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">df</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">end</span> <span class="n">february</span><span class="p">::</span><span class="n">date</span> <span class="n">coordinates</span><span class="p">::</span><span class="n">point</span>             <span class="n">contact</span><span class="p">::</span><span class="n">email</span>
+        <span class="mi">0</span>         <span class="mi">2023</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">28</span>   <span class="n">POINT</span> <span class="p">(</span><span class="mf">2.3</span> <span class="mf">48.9</span><span class="p">)</span>         <span class="n">john</span><span class="o">.</span><span class="n">doe</span><span class="nd">@table</span><span class="o">.</span><span class="n">com</span>
+        <span class="mi">1</span>         <span class="mi">2024</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">29</span>   <span class="n">POINT</span> <span class="p">(</span><span class="mf">5.4</span> <span class="mf">43.3</span><span class="p">)</span>    <span class="n">lisa</span><span class="o">.</span><span class="n">minelli</span><span class="nd">@schema</span><span class="o">.</span><span class="n">com</span>
+        <span class="mi">2</span>         <span class="mi">2025</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">28</span>   <span class="n">POINT</span> <span class="p">(</span><span class="mf">4.9</span> <span class="mf">45.8</span><span class="p">)</span>  <span class="n">walter</span><span class="o">.</span><span class="n">white</span><span class="nd">@breaking</span><span class="o">.</span><span class="n">com</span>
+</pre></div>
+</div>
+<p>JSON representation</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="n">df_to_table</span> <span class="o">=</span> <span class="n">npd</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">pprint</span><span class="p">(</span><span class="n">df_to_table</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">140</span><span class="p">,</span> <span class="n">sort_dicts</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">Out</span><span class="p">[</span><span class="mi">4</span><span class="p">]:</span> <span class="p">{</span><span class="s1">'schema'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'fields'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'index'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'integer'</span><span class="p">},</span>
+                               <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'end february'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'date'</span><span class="p">},</span>
+                               <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'coordinates'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'geopoint'</span><span class="p">,</span> <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'array'</span><span class="p">},</span>
+                               <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'contact'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'string'</span><span class="p">,</span> <span class="s1">'format'</span><span class="p">:</span> <span class="s1">'email'</span><span class="p">}],</span>
+                    <span class="s1">'primaryKey'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'index'</span><span class="p">],</span>
+                    <span class="s1">'pandas_version'</span><span class="p">:</span> <span class="s1">'1.4.0'</span><span class="p">},</span>
+         <span class="s1">'data'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'index'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'end february'</span><span class="p">:</span> <span class="s1">'2023-02-28'</span><span class="p">,</span> <span class="s1">'coordinates'</span><span class="p">:</span> <span class="p">[</span><span class="mf">2.3</span><span class="p">,</span> <span class="mf">48.9</span><span class="p">],</span> <span class="s1">'contact'</span><span class="p">:</span> <span class="s1">'john.doe@table.com'</span><span class="p">},</span>
+                  <span class="p">{</span><span class="s1">'index'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'end february'</span><span class="p">:</span> <span class="s1">'2024-02-29'</span><span class="p">,</span> <span class="s1">'coordinates'</span><span class="p">:</span> <span class="p">[</span><span class="mf">5.4</span><span class="p">,</span> <span class="mf">43.3</span><span class="p">],</span> <span class="s1">'contact'</span><span class="p">:</span> <span class="s1">'lisa.minelli@schema.com'</span><span class="p">},</span>
+                  <span class="p">{</span><span class="s1">'index'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'end february'</span><span class="p">:</span> <span class="s1">'2025-02-28'</span><span class="p">,</span> <span class="s1">'coordinates'</span><span class="p">:</span> <span class="p">[</span><span class="mf">4.9</span><span class="p">,</span> <span class="mf">45.8</span><span class="p">],</span> <span class="s1">'contact'</span><span class="p">:</span> <span class="s1">'walter.white@breaking.com'</span><span class="p">}]}</span>
+</pre></div>
+</div>
+<p>Reversibility</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">df_from_table</span> <span class="o">=</span> <span class="n">npd</span><span class="o">.</span><span class="n">read_json</span><span class="p">(</span><span class="n">df_to_table</span><span class="p">)</span>
+<span class="go">        print('df created from JSON is equal to initial df ? ', df_from_table.equals(df))</span>
+<span class="gh">Out[5]: </span><span class="go">df created from JSON is equal to initial df ?  True</span>
+</pre></div>
+</div>
+<p>Several other examples are provided in the <a class="reference external" href="https://nbviewer.org/github/loco-philippe/ntv-pandas/blob/main/example/example_table_pandas.ipynb">linked NoteBook</a></p>
+</section>
+</section>
+</section>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading">#</a></h2>
+<p>The objective is to make available the proposed JSON interface for any type of data and for <code class="docutils literal notranslate"><span class="pre">orient=&quot;table&quot;</span></code> option or a new option <code class="docutils literal notranslate"><span class="pre">orient=&quot;ntv&quot;</span></code>.</p>
+<p>The proposed interface is compatible with existing data.</p>
+</section>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<section id="why-extend-the-orient-table-option-to-other-data-types">
+<span id="why-extend-the-orienttable-option-to-other-data-types"></span><h3>Why extend the <code class="docutils literal notranslate"><span class="pre">orient=table</span></code> option to other data types?<a class="headerlink" href="#why-extend-the-orient-table-option-to-other-data-types" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The Table Schema specification defines 24 data types, 6 are taken into account in the pandas interface</p></li>
+</ul>
+</section>
+<section id="why-is-it-important-to-have-a-compact-and-reversible-json-interface">
+<span id="why-is-it-important-to-have-a-compact-and-reversible-json-interface-"></span><h3>Why is it important to have a compact and reversible JSON interface ?<a class="headerlink" href="#why-is-it-important-to-have-a-compact-and-reversible-json-interface" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>a reversible interface provides an exchange format.</p></li>
+<li><p>a textual exchange format facilitates exchanges between platforms (e.g. OpenData)</p></li>
+<li><p>a JSON exchange format can be used at API level</p></li>
+</ul>
+</section>
+<section id="is-it-relevant-to-take-an-extended-type-into-account">
+<span id="is-it-relevant-to-take-an-extended-type-into-account-"></span><h3>Is it relevant to take an extended type into account ?<a class="headerlink" href="#is-it-relevant-to-take-an-extended-type-into-account" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>it avoids the addition of an additional data schema</p></li>
+<li><p>it increases the semantic scope of the data processed by pandas</p></li>
+<li><p>it is an answer to several issues (e.g.  #12997, #14358, #16492, #35420, #35464, #36211, #39537, #49585, #50782, #51375, #52595, #53252)</p></li>
+<li><p>the use of a complementary type avoids having to modify the pandas data model</p></li>
+</ul>
+</section>
+<section id="is-this-only-useful-for-pandas">
+<span id="is-this-only-useful-for-pandas-"></span><h3>Is this only useful for pandas ?<a class="headerlink" href="#is-this-only-useful-for-pandas" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>the JSON-TAB format is applicable to tabular data and multi-dimensional data.</p></li>
+<li><p>this JSON interface can therefore be used for any application using tabular or multi-dimensional data. This would allow for example reversible data exchanges between pandas - DataFrame and Xarray - DataArray (Xarray issue under construction) <a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb#Multidimensional-data">see example DataFrame / DataArray</a>.</p></li>
+</ul>
+</section>
+</section>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
+<p>The proposed solution is based on several key points:</p>
+<ul class="simple">
+<li><p>data typing</p></li>
+<li><p>correspondence between TableSchema and pandas</p></li>
+<li><p>JSON format for tabular data</p></li>
+<li><p>conversion to and from JSON format</p></li>
+</ul>
+<section id="data-typing">
+<h3>Data typing<a class="headerlink" href="#data-typing" title="Link to this heading">#</a></h3>
+<p>Data types are defined and managed in the NTV project (name, JSON encoder and decoder).</p>
+<p>Pandas <code class="docutils literal notranslate"><span class="pre">dtype</span></code> are compatible with NTV types :</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>pandas  dtype</strong></p></th>
+<th class="head"><p><strong>NTV type</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>intxx</p></td>
+<td><p>intxx</p></td>
+</tr>
+<tr class="row-odd"><td><p>uintxx</p></td>
+<td><p>uintxx</p></td>
+</tr>
+<tr class="row-even"><td><p>floatxx</p></td>
+<td><p>floatxx</p></td>
+</tr>
+<tr class="row-odd"><td><p>datetime[ns]</p></td>
+<td><p>datetime</p></td>
+</tr>
+<tr class="row-even"><td><p>datetime[ns, <tz>]</p></td>
+<td><p>datetimetz</p></td>
+</tr>
+<tr class="row-odd"><td><p>timedelta[ns]</p></td>
+<td><p>durationiso</p></td>
+</tr>
+<tr class="row-even"><td><p>string</p></td>
+<td><p>string</p></td>
+</tr>
+<tr class="row-odd"><td><p>boolean</p></td>
+<td><p>boolean</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note:</p>
+<ul class="simple">
+<li><p>datetime with timezone is a single NTV type (string ISO8601)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CategoricalDtype</span></code> and <code class="docutils literal notranslate"><span class="pre">SparseDtype</span></code> are included in the tabular JSON format</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">object</span></code> <code class="docutils literal notranslate"><span class="pre">dtype</span></code> is depending on the context (see below)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PeriodDtype</span></code> and <code class="docutils literal notranslate"><span class="pre">IntervalDtype</span></code> are to be defined</p></li>
+</ul>
+<p>JSON types (implicit or explicit) are converted in <code class="docutils literal notranslate"><span class="pre">dtype</span></code> following pandas JSON interface:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>JSON type</strong></p></th>
+<th class="head"><p><strong>pandas  dtype</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>number</p></td>
+<td><p>int64 / float64</p></td>
+</tr>
+<tr class="row-odd"><td><p>string</p></td>
+<td><p>string / object</p></td>
+</tr>
+<tr class="row-even"><td><p>array</p></td>
+<td><p>object</p></td>
+</tr>
+<tr class="row-odd"><td><p>object</p></td>
+<td><p>object</p></td>
+</tr>
+<tr class="row-even"><td><p>true, false</p></td>
+<td><p>boolean</p></td>
+</tr>
+<tr class="row-odd"><td><p>null</p></td>
+<td><p>NaT / NaN / None</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note:</p>
+<ul class="simple">
+<li><p>if an NTV type is defined, the <code class="docutils literal notranslate"><span class="pre">dtype</span></code> is adjusted accordingly</p></li>
+<li><p>the consideration of null type data needs to be clarified</p></li>
+</ul>
+<p>The other NTV types are associated with <code class="docutils literal notranslate"><span class="pre">object</span></code> <code class="docutils literal notranslate"><span class="pre">dtype</span></code>.</p>
+</section>
+<section id="correspondence-between-tableschema-and-pandas">
+<h3>Correspondence between TableSchema and pandas<a class="headerlink" href="#correspondence-between-tableschema-and-pandas" title="Link to this heading">#</a></h3>
+<p>The TableSchema typing is carried by two attributes <code class="docutils literal notranslate"><span class="pre">format</span></code> and <code class="docutils literal notranslate"><span class="pre">type</span></code>.</p>
+<p>The table below shows the correspondence between TableSchema format / type and pandas NTVtype / dtype:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>format / type</strong></p></th>
+<th class="head"><p><strong>NTV type / dtype</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>default / datetime</p></td>
+<td><p>/ datetime64[ns]</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / number</p></td>
+<td><p>/ float64</p></td>
+</tr>
+<tr class="row-even"><td><p>default / integer</p></td>
+<td><p>/ int64</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / boolean</p></td>
+<td><p>/ bool</p></td>
+</tr>
+<tr class="row-even"><td><p>default / string</p></td>
+<td><p>/ object</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / duration</p></td>
+<td><p>/ timedelta64[ns]</p></td>
+</tr>
+<tr class="row-even"><td><p>email   / string</p></td>
+<td><p>email   / string</p></td>
+</tr>
+<tr class="row-odd"><td><p>uri     / string</p></td>
+<td><p>uri     / string</p></td>
+</tr>
+<tr class="row-even"><td><p>default / object</p></td>
+<td><p>object  / object</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / array</p></td>
+<td><p>array   / object</p></td>
+</tr>
+<tr class="row-even"><td><p>default / date</p></td>
+<td><p>date    / object</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / time</p></td>
+<td><p>time    / object</p></td>
+</tr>
+<tr class="row-even"><td><p>default / year</p></td>
+<td><p>year    / int64</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / yearmonth</p></td>
+<td><p>month   / int64</p></td>
+</tr>
+<tr class="row-even"><td><p>array   / geopoint</p></td>
+<td><p>point   / object</p></td>
+</tr>
+<tr class="row-odd"><td><p>default / geojson</p></td>
+<td><p>geojson / object</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note:</p>
+<ul class="simple">
+<li><p>other TableSchema format are defined and are to be studied (uuid, binary, topojson, specific format for geopoint and datation)</p></li>
+<li><p>the first six lines correspond to the existing</p></li>
+</ul>
+</section>
+<section id="json-format">
+<h3>JSON format<a class="headerlink" href="#json-format" title="Link to this heading">#</a></h3>
+<p>The JSON format for the TableSchema interface is the existing.</p>
+<p>The JSON format for the Global interface is defined in <a class="reference external" href="https://github.com/loco-philippe/NTV/blob/v1.1.0/documentation/JSON-TAB-standard.pdf">JSON-TAB</a> specification.
+It includes the naming rules originally defined in the <a class="reference external" href="https://github.com/glenkleidon/JSON-ND">JSON-ND project</a> and support for categorical data.
+The specification have to be updated to include sparse data.</p>
+</section>
+<section id="conversion">
+<h3>Conversion<a class="headerlink" href="#conversion" title="Link to this heading">#</a></h3>
+<p>When data is associated with a non-<code class="docutils literal notranslate"><span class="pre">object</span></code> <code class="docutils literal notranslate"><span class="pre">dtype</span></code>, pandas conversion methods are used.
+Otherwise, NTV conversion is used.</p>
+<section id="pandas-json">
+<h4>pandas -&gt; JSON<a class="headerlink" href="#pandas-json" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NTV</span> <span class="pre">type</span></code> is not defined : use <code class="docutils literal notranslate"><span class="pre">to_json()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NTV</span> <span class="pre">type</span></code> is defined and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> is not <code class="docutils literal notranslate"><span class="pre">object</span></code> : use <code class="docutils literal notranslate"><span class="pre">to_json()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NTV</span> <span class="pre">type</span></code> is defined and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> is <code class="docutils literal notranslate"><span class="pre">object</span></code> : use NTV conversion (if pandas conversion does not exist)</p></li>
+</ul>
+</section>
+<section id="json-pandas">
+<h4>JSON -&gt; pandas<a class="headerlink" href="#json-pandas" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NTV</span> <span class="pre">type</span></code> is compatible with a <code class="docutils literal notranslate"><span class="pre">dtype</span></code> : use <code class="docutils literal notranslate"><span class="pre">read_json()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NTV</span> <span class="pre">type</span></code> is not compatible with a <code class="docutils literal notranslate"><span class="pre">dtype</span></code> : use NTV conversion (if pandas conversion does not exist)</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="usage-and-impact">
+<h2>Usage and Impact<a class="headerlink" href="#usage-and-impact" title="Link to this heading">#</a></h2>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h3>
+<p>It seems to me that this proposal responds to important issues:</p>
+<ul>
+<li><p>having an efficient text format for data exchange</p>
+<p>The alternative CSV format is not reversible and obsolete (last revision in 2005). Current CSV tools do not comply with the standard.</p>
+</li>
+<li><p>taking into account “semantic” data in pandas objects</p></li>
+<li><p>having a complete Table Schema interface</p></li>
+</ul>
+</section>
+<section id="compatibility">
+<h3>Compatibility<a class="headerlink" href="#compatibility" title="Link to this heading">#</a></h3>
+<p>Interface can be used without NTV type (compatibility with existing data - <a class="reference external" href="https://nbviewer.org/github/loco-philippe/ntv-pandas/blob/main/example/example_ntv_pandas.ipynb#Appendix-:-Series-tests">see examples</a>)</p>
+<p>If the interface is available, throw a new <code class="docutils literal notranslate"><span class="pre">orient</span></code> option in the JSON interface, the use of the feature is decoupled from the other features.</p>
+</section>
+<section id="impacts-on-the-pandas-framework">
+<h3>Impacts on the pandas framework<a class="headerlink" href="#impacts-on-the-pandas-framework" title="Link to this heading">#</a></h3>
+<p>Initially, the impacts are very limited:</p>
+<ul class="simple">
+<li><p>modification of the <code class="docutils literal notranslate"><span class="pre">name</span></code> of <code class="docutils literal notranslate"><span class="pre">Series</span></code> or <code class="docutils literal notranslate"><span class="pre">DataFrame</span> <span class="pre">columns</span></code> (no functional impact),</p></li>
+<li><p>added an option in the Json interface (e.g. <code class="docutils literal notranslate"><span class="pre">orient='ntv'</span></code>) and added associated methods (no functional interference with the other methods)</p></li>
+</ul>
+<p>In later stages, several developments could be considered:</p>
+<ul class="simple">
+<li><p>validation of the <code class="docutils literal notranslate"><span class="pre">name</span></code> of <code class="docutils literal notranslate"><span class="pre">Series</span></code> or <code class="docutils literal notranslate"><span class="pre">DataFrame</span> <span class="pre">columns</span></code> ,</p></li>
+<li><p>management of the NTV type as a “complementary-object-dtype”</p></li>
+<li><p>functional extensions depending on the NTV type</p></li>
+</ul>
+</section>
+<section id="risk-to-do-risk-not-to-do">
+<span id="risk-to-do--risk-not-to-do"></span><h3>Risk to do / risk not to do<a class="headerlink" href="#risk-to-do-risk-not-to-do" title="Link to this heading">#</a></h3>
+<p>The JSON-NTV format and the JSON-TAB format are not (yet) recognized and used formats. The risk for pandas is that this function is not used (no functional impacts).</p>
+<p>On the other hand, the early use by pandas will allow a better consideration of the expectations and needs of pandas as well as a reflection on the evolution of the types supported by pandas.</p>
+</section>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading">#</a></h2>
+<section id="modules">
+<h3>Modules<a class="headerlink" href="#modules" title="Link to this heading">#</a></h3>
+<p>Two modules are defined for NTV:</p>
+<ul>
+<li><p>json-ntv</p>
+<p>this module manages NTV data without dependency to another module</p>
+</li>
+<li><p>ntvconnector</p>
+<p>those modules manage the conversion between objects and JSON data. They have dependency with objects modules (e.g. connectors with shapely location have dependency with shapely).</p>
+</li>
+</ul>
+<p>The pandas integration of the JSON interface requires importing only the json-ntv module.</p>
+</section>
+<section id="implementation-options">
+<h3>Implementation options<a class="headerlink" href="#implementation-options" title="Link to this heading">#</a></h3>
+<p>The interface can be implemented as NTV connector (<code class="docutils literal notranslate"><span class="pre">SeriesConnector</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrameConnector</span></code>) and as a new pandas JSON interface <code class="docutils literal notranslate"><span class="pre">orient</span></code> option.</p>
+<p>Several pandas implementations are possible:</p>
+<ol class="arabic">
+<li><p>External:</p>
+<p>In this implementation, the interface is available only in the NTV side.
+This option means that this evolution of the JSON interface is not useful or strategic for pandas.</p>
+</li>
+<li><p>NTV side:</p>
+<p>In this implementation, the interface is available in the both sides and the conversion is located inside NTV.
+This option is the one that minimizes the impacts on the pandas side</p>
+</li>
+<li><p>pandas side:</p>
+<p>In this implementation, the interface is available in the both sides and the conversion is located inside pandas.
+This option allows pandas to keep control of this evolution</p>
+</li>
+<li><p>pandas restricted:</p>
+<p>In this implementation, the pandas interface and the conversion are located inside pandas and only for non-object <code class="docutils literal notranslate"><span class="pre">dtype</span></code>.
+This option makes it possible to offer a compact and reversible interface while prohibiting the introduction of types incompatible with the existing <code class="docutils literal notranslate"><span class="pre">dtype</span></code></p>
+</li>
+</ol>
+</section>
+</section>
+<section id="f-a-q">
+<span id="faq"></span><h2>F.A.Q.<a class="headerlink" href="#f-a-q" title="Link to this heading">#</a></h2>
+<p><strong>Q: Does <code class="docutils literal notranslate"><span class="pre">orient=&quot;table&quot;</span></code> not do what you are proposing already?</strong></p>
+<p><strong>A</strong>: In principle, yes, this option takes into account the notion of type.</p>
+<p>But this is very limited (see examples added in the <a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb">Notebook</a>) :</p>
+<ul class="simple">
+<li><p><strong>Types and Json interface</strong></p>
+<ul>
+<li><p>the only way to keep the types in the json interface is to use the <code class="docutils literal notranslate"><span class="pre">orient='table'</span></code> option</p></li>
+<li><p>few dtypes are not allowed in json-table interface : period, timedelta64, interval</p></li>
+<li><p>allowed types are not always kept in json-table interface</p></li>
+<li><p>data with ‘object’ dtype is kept only id data is string</p></li>
+<li><p>with categorical dtype, the underlying dtype is not included in json interface</p></li>
+</ul>
+</li>
+<li><p><strong>Data compactness</strong></p>
+<ul>
+<li><p>json-table interface is not compact (in the example in the <a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb#data-compactness">Notebook</a>)the size is triple or quadruple the size of the compact format</p></li>
+</ul>
+</li>
+<li><p><strong>Reversibility</strong></p>
+<ul>
+<li><p>Interface is reversible only with few dtypes : int64, float64, bool, string, datetime64 and partially categorical</p></li>
+</ul>
+</li>
+<li><p><strong>External types</strong></p>
+<ul>
+<li><p>the interface does not accept external types</p></li>
+<li><p>Table-schema defines 20 data types but the <code class="docutils literal notranslate"><span class="pre">orient=&quot;table&quot;</span></code> interface takes into account 5 data types (see <a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb#Converting-table-schema-type-to-pandas-dtype">table</a>)</p></li>
+<li><p>to integrate external types, it is necessary to first create ExtensionArray and ExtensionDtype objects</p></li>
+</ul>
+</li>
+</ul>
+<p>The current interface is not compatible with the data structure defined by table-schema. For this to be possible, it is necessary to integrate a “type extension” like the one proposed (this has moreover been partially achieved with the notion of <code class="docutils literal notranslate"><span class="pre">extDtype</span></code> found in the interface for several formats).</p>
+<p><strong>Q: In general, we should only have 1 <code class="docutils literal notranslate"><span class="pre">&quot;table&quot;</span></code> format for pandas in read_json/to_json. There is also the issue of backwards compatibility if we do change the format. The fact that the table interface is buggy is not a reason to add a new interface (I’d rather fix those bugs). Can the existing format be adapted in a way that fixes the type issues/issues with roundtripping?</strong></p>
+<p><strong>A</strong>: I will add two additional remarks:</p>
+<ul class="simple">
+<li><p>the types defined in Tableschema are partially taken into account (examples of types not taken into account in the interface: string-uri, array, date, time, year, geopoint, string-email):</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">read_json()</span></code> interface works too with the following data: <code class="docutils literal notranslate"><span class="pre">{'simple':</span> <span class="pre">[1,2,3]</span> <span class="pre">}</span></code> (contrary to what is indicated in the documentation) but it is impossible with <code class="docutils literal notranslate"><span class="pre">to_json()</span></code> to recreate this simple json.</p></li>
+</ul>
+<p>I think that the problem cannot be limited to bug fixes and that a clear strategy must be defined for the Json interface in particular with the gradual abandonment in open-data solutions of the obsolete CSV format in favor of a Json format.</p>
+<p>As stated, the proposed solution addresses several shortcomings of the current interface and could simply fit into the pandas environment (the other option would be to consider that the Json interface is a peripheral function of pandas and can remain external to pandas) regardless of the <code class="docutils literal notranslate"><span class="pre">orient='table'</span></code> option.</p>
+<p>It is nevertheless possible to merge the proposed format and the <code class="docutils literal notranslate"><span class="pre">orient='table'</span></code> format in order to have an explicit management of the notion of <code class="docutils literal notranslate"><span class="pre">extDtype</span></code></p>
+<p><strong>Q: As far as I can tell, JSON NTV is not in any form a standardised JSON format. I believe that pandas (and geopandas, which is where I came from to this issue) should try to follow either de facto or de jure standards and do not opt in for a file format that does not have any community support at this moment. This can obviously change in the future and that is where this PR should be revised. Why would pandas use this standard?</strong></p>
+<p><strong>A</strong>: As indicated in the issue (and detailed in <a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb">the attached Notebook</a>), the json interface is not reversible (<code class="docutils literal notranslate"><span class="pre">to_json</span></code> then <code class="docutils literal notranslate"><span class="pre">read_json</span></code> does not always return the initial object) and several shortcomings and bugs are present. The main cause of this problem is that the data type is not taken into account in the JSON format (or very partially with the <code class="docutils literal notranslate"><span class="pre">orient='table'</span></code> option).</p>
+<p>The proposal made answers this problem (<a class="reference external" href="https://nbviewer.org/github/loco-philippe/NTV/blob/main/example/example_pandas.ipynb#0---Simple-example">the example at the beginning of Notebook</a> simply and clearly illustrates the interest of the proposal).</p>
+<p>Regarding the underlying JSON-NTV format, its impact is quite low for tabular data (it is limited to adding the type in the field name).
+Nevertheless, the question is relevant: The JSON-NTV format (<a class="reference external" href="https://datatracker.ietf.org/doc/draft-thomy-json-ntv/">IETF Internet-Draft</a>) is a shared, documented, supported and implemented format, but indeed the community support is for the moment reduced but it only asks to expand !!</p>
+</section>
+<section id="synthesis">
+<h2>Synthesis<a class="headerlink" href="#synthesis" title="Link to this heading">#</a></h2>
+<p>To conclude,</p>
+<ul class="simple">
+<li><p>if it is important (or strategic) to have a reversible JSON interface for any type of data, the proposal can be allowed,</p></li>
+<li><p>if not, a third-party package listed in the <a class="reference external" href="https://pandas.pydata.org/community/ecosystem.html">ecosystem</a> that reads/writes this format to/from pandas DataFrames should be considered</p></li>
+</ul>
+</section>
+<section id="core-team-decision">
+<h2>Core team decision<a class="headerlink" href="#core-team-decision" title="Link to this heading">#</a></h2>
+<p>Vote was open from september-11 to september-26:</p>
+<ul class="simple">
+<li><p>Final tally is 0 approvals, 5 abstentions, 7 disapprove. The quorum has been met. The PDEP fails.</p></li>
+</ul>
+<p><strong>Disapprove comments</strong> :</p>
+<ul class="simple">
+<li><p>1 Given the newness of the proposed JSON NTV format, I would support (as described in the PDEP): “if not, a third-party package listed in the ecosystem that reads/writes this format to/from pandas DataFrames should be considered”</p></li>
+<li><p>2 Same reason as -1-, this should be a third party package for now</p></li>
+<li><p>3 Not mature enough, and not clear what the market size would be.</p></li>
+<li><p>4 for the same reason I left in the PDEP: “I think this (JSON-NTV format) does not meet the bar of being a commonly used format for implementation within pandas”</p></li>
+<li><p>5 agree with -4-</p></li>
+<li><p>6 agree with the other core-dev responders. I think work in the existing json interface is extremely valuable. A number of the original issues raised are just bug fixes / extensions of already existing functionality. Trying to start anew is likely not worth the migration effort. That said if a format is well supported in the community we can reconsider in the future (obviously json is well supported but the actual specification detailed here is too new / not accepted as a standard)</p></li>
+<li><p>7 while I do think having a more comprehensive JSON format would be worthwhile, making a new format part of pandas means an implicit endorsement of a standard that is still being reviewed by the broader community.</p></li>
+</ul>
+<p><strong>Decision</strong>:</p>
+<ul class="simple">
+<li><p>add the <code class="docutils literal notranslate"><span class="pre">ntv-pandas</span></code> package in the <a class="reference external" href="https://pandas.pydata.org/community/ecosystem.html">ecosystem</a></p></li>
+<li><p>revisit again this PDEP at a later stage, for example in 1/2 to 1 year (based on the evolution of the Internet draft <a class="reference external" href="https://www.ietf.org/archive/id/draft-thomy-json-ntv-01.html">JSON semantic format (JSON-NTV)</a> and the usage of the <a class="reference external" href="https://github.com/loco-philippe/ntv-pandas#readme">ntv-pandas</a>)</p></li>
+</ul>
+</section>
+<section id="timeline">
+<h2>Timeline<a class="headerlink" href="#timeline" title="Link to this heading">#</a></h2>
+<p>Not applicable</p>
+</section>
+<section id="pdep-history">
+<h2>PDEP History<a class="headerlink" href="#pdep-history" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>16 June 2023: Initial draft</p></li>
+<li><p>22 July 2023: Add F.A.Q.</p></li>
+<li><p>06 September 2023: Add Table Schema extension</p></li>
+<li><p>01 Octobre: Add Core team decision</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="0010-required-pyarrow-dependency.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PDEP-10: PyArrow as a required dependency for default string inference implementation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0014-string-dtype.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-14: Dedicated string data type for pandas 3.0</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#problem-description">Problem description</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-description">Feature Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#global-json-interface-example">Global JSON interface example</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#table-schema-json-interface-example">Table Schema JSON interface example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scope">Scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-extend-the-orient-table-option-to-other-data-types">Why extend the <code class="docutils literal notranslate"><span class="pre">orient=table</span></code> option to other data types?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-is-it-important-to-have-a-compact-and-reversible-json-interface">Why is it important to have a compact and reversible JSON interface ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#is-it-relevant-to-take-an-extended-type-into-account">Is it relevant to take an extended type into account ?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#is-this-only-useful-for-pandas">Is this only useful for pandas ?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#description">Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-typing">Data typing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#correspondence-between-tableschema-and-pandas">Correspondence between TableSchema and pandas</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#json-format">JSON format</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conversion">Conversion</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#pandas-json">pandas -&gt; JSON</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#json-pandas">JSON -&gt; pandas</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage-and-impact">Usage and Impact</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility">Compatibility</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#impacts-on-the-pandas-framework">Impacts on the pandas framework</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#risk-to-do-risk-not-to-do">Risk to do / risk not to do</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation">Implementation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modules">Modules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-options">Implementation options</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#f-a-q">F.A.Q.</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#synthesis">Synthesis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-team-decision">Core team decision</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeline">Timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-history">PDEP History</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-8: In-place methods in pandas &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0008-inplace-methods-in-pandas';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-9: Allow third-party projects to register pandas connectors with a standard API" href="0009-io-extensions.html" />
+    <link rel="prev" title="PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write" href="0007-copy-on-write.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0001-purpose-and-guidelines.html">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0005-no-default-index-mode.html">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0006-ban-upcasting.html">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0012-compact-and-reversible-JSON-interface.html">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0014-string-dtype.html">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-8: In-place methods in pandas</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-8-in-place-methods-in-pandas">
+<h1>PDEP-8: In-place methods in pandas<a class="headerlink" href="#pdep-8-in-place-methods-in-pandas" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: 16 February 2023</p></li>
+<li><p>Status: Accepted</p></li>
+<li><p>Discussion: <a class="reference external" href="https://github.com/pandas-dev/pandas/pull/51466">PR 51466</a></p></li>
+<li><p>Authors: <a class="reference external" href="https://github.com/lithomas1">Thomas Li</a>,
+<a class="reference external" href="https://github.com/phofl">Patrick Hoefler</a>,
+<a class="reference external" href="https://github.com/jorisvandenbossche">Joris Van den Bossche</a></p></li>
+<li><p>Revision: 1</p></li>
+</ul>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>This PDEP proposes that:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">inplace</span></code> parameter will be removed from any method which can never update the
+underlying values of a pandas object inplace or which alters the shape of the object,
+and where the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option is only syntactic sugar for reassigning the result
+to the calling DataFrame/Series.</p></li>
+<li><p>As a consequence, the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> parameter is only kept for those methods that can
+modify the underlying values of a pandas object inplace, such as <code class="docutils literal notranslate"><span class="pre">fillna</span></code> or <code class="docutils literal notranslate"><span class="pre">replace</span></code>.</p></li>
+<li><p>With the introduction of Copy-on-Write (<a class="reference external" href="0007-copy-on-write.html">PDEP-7</a>), users don’t need the <code class="docutils literal notranslate"><span class="pre">inplace</span></code>
+keyword to avoid a copy of the data.</p></li>
+<li><p>For those methods that will keep the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option:</p>
+<ul>
+<li><p>the method will do an attempt to do the operation inplace but still silently copy
+when needed (for Copy-on-Write), i.e. there is no guarantee it is actually done inplace.</p></li>
+<li><p>the method will return the calling object (<code class="docutils literal notranslate"><span class="pre">self</span></code>), instead of the current <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="motivation-and-scope">
+<h2>Motivation and Scope<a class="headerlink" href="#motivation-and-scope" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> keyword has been a controversial topic for many years. It is generally seen (at least by several
+pandas maintainers and educators) as bad practice and often unnecessary, but at the same time it is also widely used,
+partly because of confusion around the impact of the keyword.</p>
+<p>Generally, we assume that people use the keyword for the following reasons:</p>
+<ol class="arabic simple">
+<li><p>Because they think it is more efficient (it is faster and/or can save memory)</p></li>
+<li><p>To save the result to the same variable / update the original variable (avoid the pattern of reassigning to the same
+variable name)</p></li>
+</ol>
+<p>For the first reason: efficiency is an important aspect. However, in practice it is not always the case
+that <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> improves anything. Some of the methods with an <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword can actually work inplace, but
+others still make a copy under the hood anyway. In addition, with the introduction of Copy-on-Write (<a class="reference external" href="0007-copy-on-write.html">PDEP-7</a>), there are now other
+ways to avoid making unnecessary copies by default (without needing to specify a keyword). The next section gives a
+detailed overview of those different cases.</p>
+<p>For the second reason: we are convinced that this is not worth it. While it might save some keystrokes (if you have a
+long variable name), this code style also has sufficient disadvantages that we think it is not worth providing “two
+ways” to achieve the same result:</p>
+<ul class="simple">
+<li><p>You can’t use method chaining with <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code></p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword complicates type annotations (because the return value depends on the value of <code class="docutils literal notranslate"><span class="pre">inplace</span></code>)</p></li>
+<li><p>Using <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> gives code that mutates the state of an object and thus has side-effects. That can introduce
+subtle bugs and is harder to debug.</p></li>
+</ul>
+<p>Finally, there are also methods that have a <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword instead of an <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword (which also avoids copying
+the data when <code class="docutils literal notranslate"><span class="pre">copy=False</span></code>, but returns a new object referencing the same data instead of updating the calling object),
+adding to the inconsistencies. This keyword is also redundant now with the introduction of Copy-on-Write.</p>
+<p>Given the above reasons, we are convinced that there is no need for neither the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> nor the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword, except
+for a small subset of methods that can actually update data inplace. Removing those keywords will give a more
+consistent and less confusing API. Removing the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword is covered by PDEP-7 about Copy-on-Write,
+and this PDEP will focus on the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword.</p>
+<p>Thus, in this PDEP, we aim to standardize behavior across methods to make control of inplace-ness of methods
+consistent, and compatible with Copy-on-Write.</p>
+<p>Note: there are also operations (not methods) that work inplace in pandas, such as indexing (
+e.g. <code class="docutils literal notranslate"><span class="pre">df.loc[0,</span> <span class="pre">&quot;col&quot;]</span> <span class="pre">=</span> <span class="pre">val</span></code>) or inplace operators (e.g. <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">+=</span> <span class="pre">1</span></code>). This is out of scope for this PDEP, as we focus on
+the inplace behaviour of DataFrame and Series <em>methods</em>.</p>
+</section>
+<section id="detailed-description">
+<h2>Detailed description<a class="headerlink" href="#detailed-description" title="Link to this heading">#</a></h2>
+<section id="status-quo">
+<h3>Status Quo<a class="headerlink" href="#status-quo" title="Link to this heading">#</a></h3>
+<p>Many methods in pandas currently have the ability to perform an operation inplace. For example, some methods such
+as <code class="docutils literal notranslate"><span class="pre">DataFrame.insert</span></code> only support inplace operations, while other methods use the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword to control
+whether an operation is done inplace or not.</p>
+<p>While we generally speak about “inplace” operations, this term is used in various context. Broadly speaking,
+for this PDEP, we can distinguish two kinds of “inplace” operations:</p>
+<ul>
+<li><p><strong>“values-inplace”</strong>: an operation that updates the underlying values of a Series or DataFrame columns inplace
+(without making a copy of the array).</p>
+<p>As illustration, an example of such a values-inplace operation without using a method:</p>
+<p>:::python</p>
+<p class="rubric" id="if-the-dtype-is-compatible-this-setitem-operation-updates-the-underlying-array-inplace">if the dtype is compatible, this setitem operation updates the underlying array inplace</p>
+<p>df.loc[0, “col”] = val</p>
+</li>
+<li><p><strong>“object-inplace”</strong>: an operation that updates a pandas DataFrame or Series <em>object</em> inplace, but without
+updating existing column values inplace.</p>
+<p>As illustration, an example of such an object-inplace operation without using a method:</p>
+<p>:::python</p>
+<p class="rubric" id="we-replace-the-index-on-df-inplace-but-without-actually">we replace the Index on <code class="docutils literal notranslate"><span class="pre">df</span></code> inplace, but without actually</p>
+<p class="rubric" id="updating-any-existing-array">updating any existing array</p>
+<p>df.index = pd.Index(…)</p>
+<p class="rubric" id="we-update-the-dataframe-inplace-but-by-completely-replacing-a-column">we update the DataFrame inplace, but by completely replacing a column,</p>
+<p class="rubric" id="not-by-mutating-the-existing-column-s-underlying-array"><span id="not-by-mutating-the-existing-columns-underlying-array"></span>not by mutating the existing column’s underlying array</p>
+<p>df[“col”] = new_values</p>
+<p>Object-inplace operations, while not actually modifying existing column values, keep
+(a subset of) those columns and thus can avoid copying the data of those existing columns.</p>
+</li>
+</ul>
+<p>In addition, several methods supporting the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword cannot actually be done inplace (in either meaning)
+because they make a copy as a
+consequence of the operations they perform, regardless of whether <code class="docutils literal notranslate"><span class="pre">inplace</span></code> is <code class="docutils literal notranslate"><span class="pre">True</span></code> or not. This, coupled with the
+fact that the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> changes the return type of a method from a pandas object to <code class="docutils literal notranslate"><span class="pre">None</span></code>, makes usage of
+the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword confusing and non-intuitive.</p>
+<p>To summarize the status quo of inplace behavior of methods, we have divided methods that can operate inplace or have
+an <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword into 4 groups:</p>
+<p><strong>Group 1: Methods that always operate inplace (no user-control with <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">insert</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pop</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">update</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">isetitem</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This group encompasses both kinds of inplace: <code class="docutils literal notranslate"><span class="pre">update</span></code> can be values-inplace, while the others are object-inplace
+(for example, although <code class="docutils literal notranslate"><span class="pre">isetitem</span></code> operates on the original pandas object inplace,
+it will not change any existing values inplace; rather it will remove the values of the column being set, and insert new values).</p>
+<p><strong>Group 2: Methods that can modify the underlying data of the DataFrame/Series object (“values-inplace”)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">where</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fillna</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">replace</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">mask</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">interpolate</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">ffill</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bfill</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">clip</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These methods don’t operate inplace by default, but can be done inplace with <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> <em>if</em> the dtypes are compatible
+(e.g. the values replacing the old values can be stored in the original array without an astype). All those methods leave
+the structure of the DataFrame or Series intact (shape, row/column labels), but can mutate some elements of the data of
+the DataFrame or Series.</p>
+<p><strong>Group 3: Methods that can modify the DataFrame/Series object, but not the pre-existing values (“object-inplace”)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">drop</span></code> (dropping columns)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">rename</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">rename_axis</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">reset_index</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">set_index</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These methods can change the structure of the DataFrame or Series, such as changing the shape by adding or removing
+columns, or changing the row/column labels (changing the index/columns attributes), but don’t modify the existing
+underlying column data of the object.</p>
+<p>All those methods make a copy of the full data by default, but can be performed object-inplace with
+avoiding copying all data (currently enabled with specifying <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>).</p>
+<p>Note: there are also methods that have a <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword instead of an <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword (e.g. <code class="docutils literal notranslate"><span class="pre">set_axis</span></code>). This serves
+a similar purpose (avoid copying all data), but those methods don’t update the original object inplace and instead
+return a new object referencing the same data.</p>
+<p><strong>Group 4: Methods that can never operate inplace</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">drop</span></code> (dropping rows)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dropna</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">drop_duplicates</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sort_values</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sort_index</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">eval</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">query</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Although these methods have the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword, they can never operate inplace, in either meaning, because the nature of the
+operation requires copying (such as reordering or dropping rows). For those methods, <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> is essentially just
+syntactic sugar for reassigning the new result to the calling DataFrame/Series.</p>
+<p>Note: in the case of a “no-op” (for example when sorting an already sorted DataFrame), some of those methods might not
+need to perform a copy and could be considered as “object-inplace” in that case.
+This currently happens with Copy-on-Write (regardless of <code class="docutils literal notranslate"><span class="pre">inplace</span></code>), but this is considered an
+implementation detail for the purpose of this PDEP.</p>
+</section>
+<section id="proposed-changes-and-reasoning">
+<h3>Proposed changes and reasoning<a class="headerlink" href="#proposed-changes-and-reasoning" title="Link to this heading">#</a></h3>
+<p>The methods from <strong>group 1 (always inplace, no keyword)</strong> won’t change behavior, and will remain always inplace.</p>
+<p>For methods from <strong>group 4 (never inplace)</strong>, the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword has no actual effect
+(except for re-assigning to the calling variable) and is effectively syntactic sugar for
+manually re-assigning. For this group, we propose to remove the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword.</p>
+<p>For methods from <strong>group 3 (object-inplace)</strong>, the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> keyword can currently be
+used to avoid a copy. However, with the introduction of Copy-on-Write, every operation
+will potentially return a shallow copy of the input object by default (if the performed
+operation does not require a copy of the data). This future default is therefore
+equivalent to the behavior with <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> for those methods (minus the return
+value).</p>
+<p>For the above reasoning, we think there is no benefit of keeping the keyword around for
+these methods. To emulate behavior of the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword, we can reassign the result
+of an operation to the same variable:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::python
+df = pd.DataFrame({"foo": [1, 2, 3]})
+df = df.reset_index()
+df.iloc[0, 1] = ...
+</pre></div>
+</div>
+<p>All references to the original object will go out of scope when the result of the <code class="docutils literal notranslate"><span class="pre">reset_index</span></code> operation is re-assigned
+to <code class="docutils literal notranslate"><span class="pre">df</span></code>. As a consequence, <code class="docutils literal notranslate"><span class="pre">iloc</span></code> will continue to operate inplace, and the underlying data will not be copied (with Copy-on-Write).</p>
+<p><strong>Group 2 (values-inplace)</strong> methods differ, though, since they modify the underlying
+data, and therefore can actually happen inplace:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::python
+df = pd.DataFrame({"foo": [1, 2, 3]})
+df.replace(to_replace=1, value=100, inplace=True)
+</pre></div>
+</div>
+<p>Currently, the above updates <code class="docutils literal notranslate"><span class="pre">df</span></code> values-inplace, without requiring a copy of the data.
+For this type of method, however, we can <em>not</em> emulate the above usage of <code class="docutils literal notranslate"><span class="pre">inplace</span></code> by
+re-assigning:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::python
+df = pd.DataFrame({"foo": [1, 2, 3]})
+df = df.replace(to_replace=1, value=100)
+</pre></div>
+</div>
+<p>If we follow the rules of Copy-on-Write<a class="footnote-reference brackets" href="#id7" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> where “any subset or returned
+series/dataframe always behaves as a copy of the original, and thus never modifies the
+original”, then there is no way of doing this operation inplace by default, because the
+original object <code class="docutils literal notranslate"><span class="pre">df</span></code> would be modified before the reference goes out of scope (pandas
+does not know whether you will re-assign it to <code class="docutils literal notranslate"><span class="pre">df</span></code> or assign it to another variable).
+That would violate the Copy-on-Write rules, and therefore the <code class="docutils literal notranslate"><span class="pre">replace()</span></code> method in the
+example always needs to make a copy of the underlying data by default</p>
+<p>For this case, an <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option can have an actual benefit, i.e. allowing to
+avoid a data copy. Therefore, we propose to keep the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> argument for this
+group of methods.</p>
+<p>Summarizing for the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword, we propose to:</p>
+<ul class="simple">
+<li><p>Keep the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword for this subset of methods (group 2) that can update the
+underlying values inplace (“values-inplace”)</p></li>
+<li><p>Remove the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword from all other methods that either can never work inplace
+(group 4) or only update the object (group 3, “object-inplace”, which can be emulated
+with reassigning).</p></li>
+</ul>
+</section>
+<section id="other-design-questions">
+<h3>Other design questions<a class="headerlink" href="#other-design-questions" title="Link to this heading">#</a></h3>
+<section id="with-inplace-true-should-we-silently-copy-or-raise-an-error-if-the-data-has-references">
+<span id="with-inplacetrue-should-we-silently-copy-or-raise-an-error-if-the-data-has-references"></span><h4>With <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, should we silently copy or raise an error if the data has references?<a class="headerlink" href="#with-inplace-true-should-we-silently-copy-or-raise-an-error-if-the-data-has-references" title="Link to this heading">#</a></h4>
+<p>For those methods where we would keep the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option (group 2), there is a complication that actually operating inplace
+is not always possible.</p>
+<p>For example,</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::python
+df = pd.DataFrame({"foo": [1, 2, 3]})
+df.replace(to_replace=1, value=100, inplace=True)
+</pre></div>
+</div>
+<p>can be performed inplace.</p>
+<p>This is only true if <code class="docutils literal notranslate"><span class="pre">df</span></code> does not share the values it stores with another pandas object. For example, the following
+operations</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::python
+df = pd.DataFrame({"foo": [1, 2, 3]})
+view = df[:]
+# We can't operate inplace, because view would also be modified!
+df.replace(to_replace=1, value=100, inplace=True)
+</pre></div>
+</div>
+<p>would be incompatible with the Copy-on-Write rules when actually done inplace. In this case we can either</p>
+<ul class="simple">
+<li><p>copy the shared values before performing the operation to avoid modifying another object (i.e. follow the standard
+Copy-on-Write procedure),</p></li>
+<li><p>raise an error to indicate that more than one object would be changed and the inplace operation is not possible.</p></li>
+</ul>
+<p>Raising an error here is problematic since oftentimes users do not have control over whether a method would cause a “
+lazy copy” to be triggered under Copy-on-Write. It is also hard to fix, adding a <code class="docutils literal notranslate"><span class="pre">copy()</span></code> before calling a method
+with <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> might actually be worse than triggering the copy under the hood. We would only copy columns that
+share data with another object, not the whole object like <code class="docutils literal notranslate"><span class="pre">.copy()</span></code> would.</p>
+<p><strong>Therefore, we propose to silently copy when needed.</strong> The <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option would thus mean “try inplace whenever possible”, and not guarantee it is actually done inplace.</p>
+<p>In the future, if there is demand for it, it could still be possible to add to option to raise a warning whenever this happens.
+This would be useful in an IPython shell/Jupyter Notebook setting, where the user would have the opportunity to delete
+unused references that are causing the copying to be triggered.</p>
+<p>For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>:::ipython
+In [1]: import pandas as pd
+
+In [2]: pd.set_option("mode.copy_on_write", True)
+
+In [3]: ser = pd.Series([1,2,3])
+
+In [4]: ser_vals = ser.values # Save values to check inplace-ness
+
+In [5]: ser
+Out[5]:
+0    1
+1    2
+2    3
+dtype: int64
+
+In [6]: ser = ser[:] # Original series should go out of scope
+
+In [7]: ser.iloc[0] = -1 # This should be inplace
+
+In [8]: ser
+Out[8]:
+0   -1
+1    2
+2    3
+dtype: int64
+
+In [9]: ser_vals
+Out[9]: array([1, 2, 3]) # It's not modified!
+
+In [10]: Out[5] # IPython kept our series alive since we displayed it!
+</pre></div>
+</div>
+<p>While there are ways to mitigate this<a class="footnote-reference brackets" href="#id11" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>, it may be helpful to let the user know that an operation that they performed
+was not inplace, since it is possible to go out of memory because of this.</p>
+</section>
+<section id="return-the-calling-object-self-also-when-using-inplace-true">
+<span id="return-the-calling-object-self-also-when-using-inplacetrue"></span><h4>Return the calling object (<code class="docutils literal notranslate"><span class="pre">self</span></code>) also when using <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>?<a class="headerlink" href="#return-the-calling-object-self-also-when-using-inplace-true" title="Link to this heading">#</a></h4>
+<p>One of the downsides of the <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option is that the return type of those methods
+depends on the value of <code class="docutils literal notranslate"><span class="pre">inplace</span></code>, and that method chaining does not work.
+Those downsides are still relevant for the cases where we keep <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>.
+To address this, we can have those methods return the object that was operated on
+inplace when <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>.</p>
+<p>Advantages:</p>
+<ul class="simple">
+<li><p>It enables to use inplace operations in a method chain</p></li>
+<li><p>It simplifies type annotations</p></li>
+</ul>
+<p>Disadvantages:</p>
+<ul class="simple">
+<li><p>In general, when a pandas method returns an object, this is a <em>new</em> object, and thus following the Copy-on-Write rules
+of behaving as a copy. This would introduce a special case where an <em>identical</em> object would be
+returned (<code class="docutils literal notranslate"><span class="pre">df2</span> <span class="pre">=</span> <span class="pre">df.method(inplace=True);</span> <span class="pre">assert</span> <span class="pre">df2</span> <span class="pre">is</span> <span class="pre">df</span></code>)</p></li>
+<li><p>It would change the behaviour of the current <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code></p></li>
+</ul>
+<p>We generally assume that changing to return <code class="docutils literal notranslate"><span class="pre">self</span></code> should not give much problems for
+existing usage (typically, the current return value of <code class="docutils literal notranslate"><span class="pre">None</span></code> is not actively used).
+Further, we think the advantages of simplifying return types and enabling methods chains
+outweighs the special case of returning an identical object.
+<strong>Therefore, we propose that for those methods with an <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code> option, the calling object (<code class="docutils literal notranslate"><span class="pre">self</span></code>) gets returned.</strong></p>
+</section>
+</section>
+</section>
+<section id="backward-compatibility">
+<h2>Backward compatibility<a class="headerlink" href="#backward-compatibility" title="Link to this heading">#</a></h2>
+<p>Removing the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword is a breaking change, but since the affected behaviour is <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, the default
+behaviour when not specifying the keyword (i.e. <code class="docutils literal notranslate"><span class="pre">inplace=False</span></code>) will not change and the keyword itself can first be
+deprecated before it is removed.</p>
+</section>
+<section id="rejected-alternatives">
+<h2>Rejected alternatives<a class="headerlink" href="#rejected-alternatives" title="Link to this heading">#</a></h2>
+<section id="remove-the-inplace-keyword-altogether">
+<h3>Remove the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword altogether<a class="headerlink" href="#remove-the-inplace-keyword-altogether" title="Link to this heading">#</a></h3>
+<p>In the past, it was considered to remove the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword entirely. This was because many methods with
+the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword did not actually operate inplace, but made a copy and re-assigned the underlying values under
+the hood, causing confusion and providing no real benefit to users.</p>
+<p>Because a majority of the methods supporting <code class="docutils literal notranslate"><span class="pre">inplace</span></code> did not operate inplace, it was considered at the time to
+deprecate and remove inplace from all methods, and add back the keyword as necessary.<a class="footnote-reference brackets" href="#id9" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p>
+<p>For methods where the operation actually <em>can</em> be done inplace (group 2), however, removing the <code class="docutils literal notranslate"><span class="pre">inplace</span></code>
+keyword could give a significant performance regression when currently using this keyword with large
+DataFrames. Therefore, we decided to keep the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword for this small subset of methods.</p>
+</section>
+<section id="standardize-on-the-copy-keyword-instead-of-inplace">
+<h3>Standardize on the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword instead of <code class="docutils literal notranslate"><span class="pre">inplace</span></code><a class="headerlink" href="#standardize-on-the-copy-keyword-instead-of-inplace" title="Link to this heading">#</a></h3>
+<p>It may seem more natural to standardize on the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword instead of the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword, since the <code class="docutils literal notranslate"><span class="pre">copy</span></code>
+keyword already returns a new object instead of None (enabling method chaining) and avoids a copy when it is set to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p>
+<p>However, the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword is not supported in any of the values-mutating methods listed in Group 2 above
+unlike <code class="docutils literal notranslate"><span class="pre">inplace</span></code>, so semantics of future inplace mutation of values align better with the current behavior of
+the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword, than with the current behavior of the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword.</p>
+<p>Furthermore, with the approved Copy-on-Write proposal, the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword also has become superfluous. With Copy-on-Write
+enabled, methods that return a new pandas object will always try to avoid a copy whenever possible, regardless of
+a <code class="docutils literal notranslate"><span class="pre">copy=False</span></code> keyword. Thus, the Copy-on-Write PDEP proposes to actually remove the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword from the methods
+where it is currently used (so it would be strange to add this as a new keyword to the Group 2 methods).</p>
+<p>Currently, when using <code class="docutils literal notranslate"><span class="pre">copy=False</span></code> in methods where it is supported, a new pandas object is returned as the result
+of a method call (same as with <code class="docutils literal notranslate"><span class="pre">copy=True</span></code>), but with the values backing this object being shared with the calling
+object when possible (but the calling object is never modified). With the proposed inplace behavior for Group 2 methods,
+a potential <code class="docutils literal notranslate"><span class="pre">copy=False</span></code> option would return a new pandas object with identical values as the original object (that
+was modified inplace, in contrast to current usage of <code class="docutils literal notranslate"><span class="pre">copy=False</span></code>), which may be confusing for users, and lead to
+ambiguity with Copy on Write rules.</p>
+</section>
+</section>
+<section id="history">
+<h2>History<a class="headerlink" href="#history" title="Link to this heading">#</a></h2>
+<p>The future of the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword is something that has been debated a lot over the years.</p>
+<p>It may be helpful to review those discussions (see links) <a class="footnote-reference brackets" href="#id8" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id9" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a> <a class="footnote-reference brackets" href="#id10" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> to better understand this PDEP.</p>
+</section>
+<section id="timeline">
+<h2>Timeline<a class="headerlink" href="#timeline" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword is widely used, and thus we need to take considerable time to
+deprecate and remove this feature.</p>
+<ul class="simple">
+<li><p>For those methods where the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword will be removed, we add a
+DeprecationWarning in the first release after acceptance (2.2 if possible, otherwise
+3.0)</p></li>
+<li><p>Together with enabling Copy-on-Write in the pandas 3.0 major release, we already
+update those methods that will keep the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword with the new behaviour
+(returning <code class="docutils literal notranslate"><span class="pre">self</span></code>, working inplace when possible)</p></li>
+<li><p>Somewhere during the 3.x release cycle (e.g. in 3.1, depending on when the deprecation
+was started), we change the DeprecationWarning to a more visible FutureWarning.</p></li>
+<li><p>The deprecated keyword is removed in pandas 4.0.</p></li>
+</ul>
+<p>When introducing the warning in 2.2 (or 3.0), users will already have the ability to
+enable Copy-on-Write so they can rewrite their code in a way that avoids the deprecation
+warning (remove the usage of <code class="docutils literal notranslate"><span class="pre">inplace</span></code>) while keeping the no-copy behaviour (which will
+be the default with Copy-on-Write).</p>
+</section>
+<section id="pdep-history">
+<h2>PDEP History<a class="headerlink" href="#pdep-history" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>16 February 2023: Initial draft</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+</section>
+</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="id7" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://pandas.pydata.org/pdeps/0007-copy-on-write.html">Copy on Write Specification</a></p>
+</aside>
+<aside class="footnote brackets" id="id8" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">2</a><span class="fn-bracket">]</span></span>
+<p><a class="github reference external" href="https://github.com/pandas-dev/pandas/issues/48141">pandas-dev/pandas#48141</a></p>
+</aside>
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p><a class="github reference external" href="https://github.com/pandas-dev/pandas/issues/16529">pandas-dev/pandas#16529</a></p>
+</aside>
+<aside class="footnote brackets" id="id10" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">4</a><span class="fn-bracket">]</span></span>
+<p><a class="github reference external" href="https://github.com/pandas-dev/pandas/issues/50535">pandas-dev/pandas#50535</a></p>
+</aside>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">5</a><span class="fn-bracket">]</span></span>
+<p><a class="reference external" href="https://stackoverflow.com/questions/37808904/prevent-ipython-from-storing-outputs-in-out-variable">https://stackoverflow.com/questions/37808904/prevent-ipython-from-storing-outputs-in-out-variable</a></p>
+</aside>
+</aside>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="0007-copy-on-write.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0009-io-extensions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation-and-scope">Motivation and Scope</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-description">Detailed description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#status-quo">Status Quo</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#proposed-changes-and-reasoning">Proposed changes and reasoning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-design-questions">Other design questions</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#with-inplace-true-should-we-silently-copy-or-raise-an-error-if-the-data-has-references">With <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>, should we silently copy or raise an error if the data has references?</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#return-the-calling-object-self-also-when-using-inplace-true">Return the calling object (<code class="docutils literal notranslate"><span class="pre">self</span></code>) also when using <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>?</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-compatibility">Backward compatibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rejected-alternatives">Rejected alternatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#remove-the-inplace-keyword-altogether">Remove the <code class="docutils literal notranslate"><span class="pre">inplace</span></code> keyword altogether</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#standardize-on-the-copy-keyword-instead-of-inplace">Standardize on the <code class="docutils literal notranslate"><span class="pre">copy</span></code> keyword instead of <code class="docutils literal notranslate"><span class="pre">inplace</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#history">History</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeline">Timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-history">PDEP History</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

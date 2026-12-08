@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PDEP-14: Dedicated string data type for pandas 3.0 &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pdeps/0014-string-dtype';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="PDEP-17: Backwards compatibility and deprecation policy" href="0017-backwards-compatibility-and-deprecation-policy.html" />
+    <link rel="prev" title="PDEP-12: Compact and reversible JSON interface" href="0012-compact-and-reversible-JSON-interface.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../community/index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../about/roadmap.html">Project roadmap</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="0001-purpose-and-guidelines.html">PDEP-1: Purpose and guidelines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0004-consistent-to-datetime-parsing.html">PDEP-4: Consistent datetime parsing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0005-no-default-index-mode.html">PDEP-5: NoRowIndex</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0006-ban-upcasting.html">PDEP-6: Ban upcasting in setitem-like operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0007-copy-on-write.html">PDEP-7: Consistent copy/view semantics in pandas with Copy-on-Write</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0008-inplace-methods-in-pandas.html">PDEP-8: In-place methods in pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0009-io-extensions.html">PDEP-9: Allow third-party projects to register pandas connectors with a standard API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0010-required-pyarrow-dependency.html">PDEP-10: PyArrow as a required dependency for default string inference implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0012-compact-and-reversible-JSON-interface.html">PDEP-12: Compact and reversible JSON interface</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">PDEP-14: Dedicated string data type for pandas 3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="0017-backwards-compatibility-and-deprecation-policy.html">PDEP-17: Backwards compatibility and deprecation policy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/governance.html">Governance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/team.html">Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/sponsors.html">Sponsors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../about/citing.html">Citing and logo</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../about/index.html" class="nav-link">About pandas</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../about/roadmap.html" class="nav-link">Roadmap</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PDEP-14: Dedicated string data type for pandas 3.0</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pdep-14-dedicated-string-data-type-for-pandas-3-0">
+<span id="pdep-14-dedicated-string-data-type-for-pandas-30"></span><h1>PDEP-14: Dedicated string data type for pandas 3.0<a class="headerlink" href="#pdep-14-dedicated-string-data-type-for-pandas-3-0" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p>Created: May 3, 2024</p></li>
+<li><p>Status: Accepted</p></li>
+<li><p>Discussion: https://github.com/pandas-dev/pandas/pull/58551</p></li>
+<li><p>Author: <a class="reference external" href="https://github.com/jorisvandenbossche">Joris Van den Bossche</a></p></li>
+<li><p>Revision: 1</p></li>
+</ul>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>This PDEP proposes to introduce a dedicated string dtype that will be used by
+default in pandas 3.0:</p>
+<ul class="simple">
+<li><p>In pandas 3.0, enable a string dtype (<code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code>) by default, using PyArrow if available
+or otherwise a string dtype using numpy object-dtype under the hood as fallback.</p></li>
+<li><p>The default string dtype will use missing value semantics (using NaN) consistent
+with the other default data types.</p></li>
+</ul>
+<p>This will give users a long-awaited proper string dtype for 3.0, while 1) not
+(yet) making PyArrow a <em>hard</em> dependency, but only a dependency used by default,
+and 2) leaving room for future improvements (different missing value semantics,
+using NumPy 2.0 strings, etc).</p>
+</section>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading">#</a></h2>
+<p>Currently, pandas by default stores text data in an <code class="docutils literal notranslate"><span class="pre">object</span></code>-dtype NumPy array.
+The current implementation has two primary drawbacks. First, <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype is
+not specific to strings: any Python object can be stored in an <code class="docutils literal notranslate"><span class="pre">object</span></code>-dtype
+array, not just strings, and seeing <code class="docutils literal notranslate"><span class="pre">object</span></code> as the dtype for a column with
+strings is confusing for users. Second: this is not efficient (all string
+methods on a Series are eventually calling Python methods on the individual
+string objects).</p>
+<p>To solve the first issue, a dedicated extension dtype for string data has
+already been
+<a class="reference external" href="https://pandas.pydata.org/docs/whatsnew/v1.0.0.html#dedicated-string-data-type">added in pandas 1.0</a>.
+This has always been opt-in for now, requiring users to explicitly request the
+dtype (with <code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">dtype=pd.StringDtype()</span></code>). The array backing
+this string dtype was initially almost the same as the default implementation,
+i.e. an <code class="docutils literal notranslate"><span class="pre">object</span></code>-dtype NumPy array of Python strings.</p>
+<p>To solve the second issue (performance), pandas contributed to the development
+of string kernels in the PyArrow package, and a variant of the string dtype
+backed by PyArrow was
+<a class="reference external" href="https://pandas.pydata.org/docs/whatsnew/v1.3.0.html#pyarrow-backed-string-data-type">added in pandas 1.3</a>.
+This could be specified with the <code class="docutils literal notranslate"><span class="pre">storage</span></code> keyword in the opt-in string dtype
+(<code class="docutils literal notranslate"><span class="pre">pd.StringDtype(storage=&quot;pyarrow&quot;)</span></code>).</p>
+<p>Since its introduction, the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> has always been opt-in, and has used
+the experimental <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> sentinel for missing values (which was also <a class="reference external" href="https://pandas.pydata.org/docs/whatsnew/v1.0.0.html#experimental-na-scalar-to-denote-missing-values">introduced
+in pandas 1.0</a>).
+However, up to this date, pandas has not yet taken the step to use <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> for
+for any default dtype, and thus the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> deviates in missing value
+behaviour compared to the default data types.</p>
+<p>In 2023, <a class="reference external" href="https://pandas.pydata.org/pdeps/0010-required-pyarrow-dependency.html">PDEP-10</a>
+proposed to start using a PyArrow-backed string dtype by default in pandas 3.0
+(i.e. infer this type for string data instead of object dtype). To ensure we
+could use the variant of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> backed by PyArrow instead of Python
+objects (for better performance), it proposed to make <code class="docutils literal notranslate"><span class="pre">pyarrow</span></code> a new required
+runtime dependency of pandas.</p>
+<p>In the meantime, NumPy has also been working on a native variable-width string
+data type, which was made available <a class="reference external" href="https://numpy.org/devdocs/release/2.0.0-notes.html#stringdtype-has-been-added-to-numpy">starting with NumPy
+2.0</a>.
+This can provide a potential alternative to PyArrow for implementing a string
+data type in pandas that is not backed by Python objects.</p>
+<p>After acceptance of PDEP-10, two aspects of the proposal have been under
+reconsideration:</p>
+<ul class="simple">
+<li><p>Based on feedback from users and maintainers from other packages (mostly
+around installation complexity and size), it has been considered to relax the
+new <code class="docutils literal notranslate"><span class="pre">pyarrow</span></code> requirement to not be a <em>hard</em> runtime dependency. In addition,
+NumPy 2.0 could in the future potentially reduce the need to make PyArrow a
+required dependency specifically for a dedicated pandas string dtype.</p></li>
+<li><p>PDEP-10 did not consider the usage of the experimental <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> as a
+consequence of adopting one of the existing implementations of the
+<code class="docutils literal notranslate"><span class="pre">StringDtype</span></code>.</p></li>
+</ul>
+<p>For the second aspect, another variant of the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> was
+<a class="reference external" href="https://pandas.pydata.org/docs/whatsnew/v2.1.0.html#whatsnew-210-enhancements-infer-strings">introduced in pandas 2.1</a>
+that is still backed by PyArrow but follows the default missing values semantics
+pandas uses for all other default data types (and using <code class="docutils literal notranslate"><span class="pre">NaN</span></code> as the missing
+value sentinel) (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/54792">GH-54792</a>).
+At the time, the <code class="docutils literal notranslate"><span class="pre">storage</span></code> option for this new variant was called
+<code class="docutils literal notranslate"><span class="pre">&quot;pyarrow_numpy&quot;</span></code> to disambiguate from the existing <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow&quot;</span></code> option using
+<code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> (but this PDEP proposes a better naming scheme, see the “Naming”
+subsection below).</p>
+<p>This last dtype variant is what users currently (pandas 2.2) get for string data
+when enabling the <code class="docutils literal notranslate"><span class="pre">future.infer_string</span></code> option (to enable the behaviour which
+is intended to become the default in pandas 3.0).</p>
+</section>
+<section id="proposal">
+<h2>Proposal<a class="headerlink" href="#proposal" title="Link to this heading">#</a></h2>
+<p>To be able to move forward with a string data type in pandas 3.0, this PDEP proposes:</p>
+<ol class="arabic simple">
+<li><p>For pandas 3.0, a <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> string dtype is enabled by default, i.e. this
+string dtype will be used as the default dtype for text data when creating
+pandas objects (e.g. inference in constructors, I/O functions).</p></li>
+<li><p>This default string dtype will follow the same behaviour for missing values
+as other default data types, and use <code class="docutils literal notranslate"><span class="pre">NaN</span></code> as the missing value sentinel.</p></li>
+<li><p>The string dtype will use PyArrow if installed, and otherwise falls back to
+an in-house functionally-equivalent (but slower) version. This fallback can
+reuse (with minor code additions) the existing numpy object-dtype backed
+StringArray for its implementation.</p></li>
+<li><p>Installation guidelines are updated to clearly encourage users to install
+pyarrow for the default user experience.</p></li>
+</ol>
+<p>Those string dtypes enabled by default will then no longer be considered as
+experimental.</p>
+<section id="default-inference-of-a-string-dtype">
+<h3>Default inference of a string dtype<a class="headerlink" href="#default-inference-of-a-string-dtype" title="Link to this heading">#</a></h3>
+<p>By default, pandas will infer this new string dtype instead of object dtype for
+string data (when creating pandas objects, such as in constructors or IO
+functions).</p>
+<p>In pandas 2.2, the existing <code class="docutils literal notranslate"><span class="pre">future.infer_string</span></code> option can be used to opt-in to the future
+default behaviour:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">future</span><span class="o">.</span><span class="n">infer_string</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span>
+<span class="go">0      a</span>
+<span class="go">1      b</span>
+<span class="go">2    NaN</span>
+<span class="go">dtype: string</span>
+</pre></div>
+</div>
+<p>Right now (pandas 2.2), the existing option only enables the PyArrow-based
+future dtype. For the remaining 2.x releases, this option will be expanded to
+also work when PyArrow is not installed to enable the object-dtype fallback in
+that case.</p>
+</section>
+<section id="missing-value-semantics">
+<h3>Missing value semantics<a class="headerlink" href="#missing-value-semantics" title="Link to this heading">#</a></h3>
+<p>As mentioned in the background section, the original <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> has always
+used the experimental <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> sentinel for missing values. In addition to using
+<code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> as the scalar for a missing value, this essentially means that:</p>
+<ul class="simple">
+<li><p>String columns follow <a class="reference external" href="https://pandas.pydata.org/docs/user_guide/missing_data.html#na-semantics">“NA-semantics”</a>
+for missing values, where <code class="docutils literal notranslate"><span class="pre">NA</span></code> propagates in boolean operations such as
+comparisons or predicates.</p></li>
+<li><p>Operations on the string column that give a numeric or boolean result use the
+nullable Integer/Float/Boolean data types (e.g. <code class="docutils literal notranslate"><span class="pre">ser.str.len()</span></code> returns the
+nullable <code class="docutils literal notranslate"><span class="pre">&quot;Int64&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">pd.Int64Dtype()</span></code> dtype instead of the numpy <code class="docutils literal notranslate"><span class="pre">int64</span></code>
+dtype (or <code class="docutils literal notranslate"><span class="pre">float64</span></code> in case of missing values)).</p></li>
+</ul>
+<p>However, up to this date, all other default data types still use <code class="docutils literal notranslate"><span class="pre">NaN</span></code> semantics
+for missing values. Therefore, this proposal says that a new default string
+dtype should also still use the same default missing value semantics and return
+default data types when doing operations on the string column, to be consistent
+with the other default dtypes at this point.</p>
+<p>In practice, this means that the default string dtype will use <code class="docutils literal notranslate"><span class="pre">NaN</span></code> as
+the missing value sentinel, and:</p>
+<ul class="simple">
+<li><p>String columns will follow NaN-semantics for missing values, where <code class="docutils literal notranslate"><span class="pre">NaN</span></code> gives
+False in boolean operations such as comparisons or predicates.</p></li>
+<li><p>Operations on the string column that give a numeric or boolean result will use
+the default data types (i.e. numpy <code class="docutils literal notranslate"><span class="pre">int64</span></code>/<code class="docutils literal notranslate"><span class="pre">float64</span></code>/<code class="docutils literal notranslate"><span class="pre">bool</span></code>).</p></li>
+</ul>
+<p>Because the original <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> implementations already use <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> and
+return masked integer and boolean arrays in operations, a new variant of the
+existing dtypes that uses <code class="docutils literal notranslate"><span class="pre">NaN</span></code> and default data types was needed. The original
+variant of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> will continue to be available for those
+who were already using it.</p>
+</section>
+<section id="object-dtype-fallback-implementation">
+<h3>Object-dtype “fallback” implementation<a class="headerlink" href="#object-dtype-fallback-implementation" title="Link to this heading">#</a></h3>
+<p>To avoid a hard dependency on PyArrow for pandas 3.0, this PDEP proposes to keep
+a “fallback” option in case PyArrow is not installed. The original <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code>
+backed by a numpy object-dtype array of Python strings can be mostly reused for
+this (adding a new variant of the dtype) and a new <code class="docutils literal notranslate"><span class="pre">StringArray</span></code> subclass only
+needs minor changes to follow the above-mentioned missing value semantics
+(<a class="reference external" href="https://github.com/pandas-dev/pandas/pull/58451">GH-58451</a>).</p>
+<p>For pandas 3.0, this is the most realistic option given this implementation has
+already been available for a long time. Beyond 3.0, further improvements such as
+using NumPy 2.0 (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/58503">GH-58503</a>)
+or nanoarrow (<a class="reference external" href="https://github.com/pandas-dev/pandas/issues/58552">GH-58552</a>) can
+still be explored, but at that point that is an implementation detail that
+should not have a direct impact on users (except for performance).</p>
+<p>For the original variant of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>, currently the default
+storage is <code class="docutils literal notranslate"><span class="pre">&quot;python&quot;</span></code> (the object-dtype based implementation). Also for this
+variant, it is proposed to follow the same logic for determining the default
+storage, i.e. default to <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow&quot;</span></code> if available, and otherwise
+fall back to <code class="docutils literal notranslate"><span class="pre">&quot;python&quot;</span></code>.</p>
+</section>
+<section id="naming">
+<h3>Naming<a class="headerlink" href="#naming" title="Link to this heading">#</a></h3>
+<p>Given the long history of this topic, the naming of the dtypes is a difficult
+topic.</p>
+<p>In the first place, it should be acknowledged that most users should not need to
+use storage-specific options. Users are expected to specify a generic name (such
+as <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;string&quot;</span></code>), and that will give them their default string dtype
+(which depends on whether PyArrow is installed or not).</p>
+<p>For the generic string alias to specify the dtype, <code class="docutils literal notranslate"><span class="pre">&quot;string&quot;</span></code> is already used
+for the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>. This PDEP proposes to use <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> for the
+new default <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> using <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. This ensures backwards compatibility for
+code using <code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code>, and was also chosen because <code class="docutils literal notranslate"><span class="pre">dtype=&quot;str&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">dtype=str</span></code> currently already works to ensure your data is converted to
+strings (only using object dtype for the result).</p>
+<p>But for testing purposes and advanced use cases that want control over the exact
+variant of the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code>, we need some way to specify this and distinguish
+them from the other string dtypes.</p>
+<p>Currently (pandas 2.2), <code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow_numpy&quot;)</span></code> is used for the new variant using <code class="docutils literal notranslate"><span class="pre">NaN</span></code>,
+where the <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow_numpy&quot;</span></code> storage was used to disambiguate from the existing
+<code class="docutils literal notranslate"><span class="pre">&quot;pyarrow&quot;</span></code> option using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>. However, <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow_numpy&quot;</span></code> is a rather confusing
+option and doesn’t generalize well. Therefore, this PDEP proposes a new naming
+scheme as outlined below, and <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow_numpy&quot;</span></code> will be deprecated as an alias
+in pandas 2.3 and removed in pandas 3.0.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">storage</span></code> keyword of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> is kept to disambiguate the underlying
+storage of the string data (using pyarrow or python objects), but an additional
+<code class="docutils literal notranslate"><span class="pre">na_value</span></code> is introduced to disambiguate the variants using NA semantics and
+NaN semantics.</p>
+<p>Overview of the different ways to specify a dtype and the resulting concrete
+dtype of the data:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>User specification</p></th>
+<th class="head"><p>Concrete dtype</p></th>
+<th class="head"><p>String alias</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Unspecified (inference)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;|&quot;python&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p>“str”</p></td>
+<td><p>(1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">StringDtype(na_value=np.nan)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;|&quot;python&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p>“str”</p></td>
+<td><p>(1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(&quot;pyarrow&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p>“str”</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(&quot;python&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;python&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p>“str”</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(&quot;pyarrow&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;,</span> <span class="pre">na_value=pd.NA)</span></code></p></td>
+<td><p>“string[pyarrow]”</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(&quot;python&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;python&quot;,</span> <span class="pre">na_value=pd.NA)</span></code></p></td>
+<td><p>“string[python]”</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;string&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">StringDtype()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;|&quot;python&quot;,</span> <span class="pre">na_value=pd.NA)</span></code></p></td>
+<td><p>“string[pyarrow]” or “string[python]”</p></td>
+<td><p>(1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(&quot;pyarrow_numpy&quot;)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">StringDtype(storage=&quot;pyarrow&quot;,</span> <span class="pre">na_value=np.nan)</span></code></p></td>
+<td><p>“string[pyarrow_numpy]”</p></td>
+<td><p>(2)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notes:</p>
+<ul class="simple">
+<li><p>(1) You get “pyarrow” or “python” depending on pyarrow being installed.</p></li>
+<li><p>(2) “pyarrow_numpy” is kept temporarily because this is already in a released
+version, but it will be deprecated in 2.x and removed for 3.0.</p></li>
+</ul>
+<p>For the new default string dtype, only the <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> alias can be used to
+specify the dtype as a string, i.e. pandas would not provide a way to make the
+underlying storage (pyarrow or python) explicit through the string alias. This
+string alias is only a convenience shortcut and for most users <code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code> is
+sufficient (they don’t need to specify the storage), and the explicit
+<code class="docutils literal notranslate"><span class="pre">pd.StringDtype(storage=...,</span> <span class="pre">na_value=np.nan)</span></code> is still available for more
+fine-grained control.</p>
+<p>Also for the existing variant using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>, specifying the storage through the
+string alias could be deprecated, but that is left for a separate decision.</p>
+</section>
+</section>
+<section id="alternatives">
+<h2>Alternatives<a class="headerlink" href="#alternatives" title="Link to this heading">#</a></h2>
+<section id="why-not-delay-introducing-a-default-string-dtype">
+<h3>Why not delay introducing a default string dtype?<a class="headerlink" href="#why-not-delay-introducing-a-default-string-dtype" title="Link to this heading">#</a></h3>
+<p>To avoid introducing a new string dtype while other discussions and changes are
+in flux (eventually making pyarrow a required dependency? adopting <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> as
+the default missing value sentinel? using the new NumPy 2.0 capabilities?
+overhauling all our dtypes to use a logical data type system?), introducing a
+default string dtype could also be delayed until there is more clarity in those
+other discussions. Specifically, it would avoid temporarily switching to use
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code> for the string dtype, while in a future version we might switch back
+to <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> by default.</p>
+<p>However:</p>
+<ol class="arabic simple">
+<li><p>Delaying has a cost: it further postpones introducing a dedicated string
+dtype that has significant benefits for users, both in usability as (for the
+part of the user base that has PyArrow installed) in performance.</p></li>
+<li><p>In case pandas eventually transitions to use <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> as the default missing value
+sentinel, a migration path for <em>all</em> pandas data types will be needed, and thus
+the challenges around this will not be unique to the string dtype and
+therefore not a reason to delay this.</p></li>
+</ol>
+<p>Making this change now for 3.0 will benefit the majority of users, and the PDEP
+author believes this is worth the cost of the added complexity around “yet
+another dtype” (also for other data types we already have multiple variants).</p>
+</section>
+<section id="why-not-use-the-existing-stringdtype-with-pd-na">
+<span id="why-not-use-the-existing-stringdtype-with-pdna"></span><h3>Why not use the existing StringDtype with <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>?<a class="headerlink" href="#why-not-use-the-existing-stringdtype-with-pd-na" title="Link to this heading">#</a></h3>
+<p>Wouldn’t adding even more variants of the string dtype make things only more
+confusing? Indeed, this proposal unfortunately introduces more variants of the
+string dtype. However, the reason for this is to ensure the actual default user
+experience is <em>less</em> confusing, and the new string dtype fits better with the
+other default data types.</p>
+<p>If the new default string data type would use <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>, then after some
+operations, a user can easily end up with a DataFrame that mixes columns using
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code> semantics and columns using <code class="docutils literal notranslate"><span class="pre">NA</span></code> semantics (and thus a DataFrame that
+could have columns with two different int64, two different float64, two different
+bool, etc dtypes). This would lead to a very confusing default experience.</p>
+<p>With the proposed new variant of the StringDtype, this will ensure that for the
+<em>default</em> experience, a user will only see only 1 kind of integer dtype, only
+kind of 1 bool dtype, etc. For now, a user should only get columns using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>
+when explicitly opting into this.</p>
+</section>
+<section id="naming-alternatives">
+<h3>Naming alternatives<a class="headerlink" href="#naming-alternatives" title="Link to this heading">#</a></h3>
+<p>An initial version of this PDEP proposed to use the <code class="docutils literal notranslate"><span class="pre">&quot;string&quot;</span></code> alias and the
+default <code class="docutils literal notranslate"><span class="pre">pd.StringDtype()</span></code> class constructor for the new default dtype.
+However, that caused a lot of discussion around backwards compatibility for
+existing users of <code class="docutils literal notranslate"><span class="pre">dtype=pd.StringDtype()</span></code> and <code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code>, that uses
+<code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> to represent missing values.</p>
+<p>During the discussion, several alternatives have been brought up. Both
+alternative keyword names as using a different constructor. In the end,
+this PDEP proposes to use a different string alias (<code class="docutils literal notranslate"><span class="pre">&quot;str&quot;</span></code>) but to keep
+using the existing <code class="docutils literal notranslate"><span class="pre">pd.StringDtype</span></code> (with the existing <code class="docutils literal notranslate"><span class="pre">storage</span></code> keyword but
+with an additional <code class="docutils literal notranslate"><span class="pre">na_value</span></code> keyword) for now to keep the changes as
+minimal as possible, leaving a larger overhaul of the dtype system (potentially
+including different constructor functions or namespace) for a future discussion.
+See <a class="reference external" href="https://github.com/pandas-dev/pandas/issues/58613">GH-58613</a> for the full
+discussion.</p>
+<p>One consequence is that when using the class constructor for the default dtype,
+it has to be used with non-default arguments, i.e. a user needs to specify
+<code class="docutils literal notranslate"><span class="pre">pd.StringDtype(na_value=np.nan)</span></code> to get the default dtype using <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.
+Therefore, the pandas documentation will focus on the usage of <code class="docutils literal notranslate"><span class="pre">dtype=&quot;str&quot;</span></code>.</p>
+</section>
+</section>
+<section id="backward-compatibility">
+<h2>Backward compatibility<a class="headerlink" href="#backward-compatibility" title="Link to this heading">#</a></h2>
+<p>The most visible backwards incompatible change will be that columns with string
+data will no longer have an <code class="docutils literal notranslate"><span class="pre">object</span></code> dtype. Therefore, code that assumes
+<code class="docutils literal notranslate"><span class="pre">object</span></code> dtype (such as <code class="docutils literal notranslate"><span class="pre">ser.dtype</span> <span class="pre">==</span> <span class="pre">object</span></code>) will need to be updated. This
+change is done as a hard break in a major release, as warning in advance for the
+changed inference is deemed too noisy.</p>
+<p>To allow testing code in advance, the
+<code class="docutils literal notranslate"><span class="pre">pd.options.future.infer_string</span> <span class="pre">=</span> <span class="pre">True</span></code> option is available for users.</p>
+<p>Otherwise, the actual string-specific functionality (such as the <code class="docutils literal notranslate"><span class="pre">.str</span></code> accessor
+methods) should generally all keep working as is.</p>
+<p>By preserving the current missing value semantics, this proposal is also mostly
+backwards compatible on this aspect. When storing strings in object dtype, pandas
+however did allow using <code class="docutils literal notranslate"><span class="pre">None</span></code> as the missing value indicator as well (and in
+certain cases such as the <code class="docutils literal notranslate"><span class="pre">shift</span></code> method, pandas even introduced this itself).
+For all the cases where currently <code class="docutils literal notranslate"><span class="pre">None</span></code> was used as the missing value sentinel,
+this will change to consistently use <code class="docutils literal notranslate"><span class="pre">NaN</span></code>.</p>
+<section id="for-existing-users-of-stringdtype">
+<h3>For existing users of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code><a class="headerlink" href="#for-existing-users-of-stringdtype" title="Link to this heading">#</a></h3>
+<p>Existing code that already opted in to use the <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code> using <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>
+should generally keep working as is. The latest version of this PDEP preserves
+the behaviour of <code class="docutils literal notranslate"><span class="pre">dtype=&quot;string&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">dtype=pd.StringDtype()</span></code> to mean the
+<code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> variant of the dtype.</p>
+<p>It does propose the change the default storage to <code class="docutils literal notranslate"><span class="pre">&quot;pyarrow&quot;</span></code> (if available) for
+the opt-in <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code> variant as well, but this should have limited, if any,
+user-visible impact.</p>
+</section>
+</section>
+<section id="timeline">
+<h2>Timeline<a class="headerlink" href="#timeline" title="Link to this heading">#</a></h2>
+<p>The future PyArrow-backed string dtype was already made available behind a feature
+flag in pandas 2.1 (enabled by <code class="docutils literal notranslate"><span class="pre">pd.options.future.infer_string</span> <span class="pre">=</span> <span class="pre">True</span></code>).</p>
+<p>The variant using numpy object-dtype can also be backported to the 2.2.x branch
+to allow easier testing. It is proposed to release this as 2.3.0 (created from
+the 2.2.x branch, given that the main branch already includes many other changes
+targeted for 3.0), together with the changes to the naming scheme.</p>
+<p>The 2.3.0 release would then have all future string functionality available
+(both the pyarrow and object-dtype based variants of the default string dtype).</p>
+<p>For pandas 3.0, this <code class="docutils literal notranslate"><span class="pre">future.infer_string</span></code> flag becomes enabled by default.</p>
+</section>
+<section id="pdep-14-history">
+<h2>PDEP-14 History<a class="headerlink" href="#pdep-14-history" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>3 May 2024: Initial version</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="0012-compact-and-reversible-JSON-interface.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PDEP-12: Compact and reversible JSON interface</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="0017-backwards-compatibility-and-deprecation-policy.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PDEP-17: Backwards compatibility and deprecation policy</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proposal">Proposal</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#default-inference-of-a-string-dtype">Default inference of a string dtype</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#missing-value-semantics">Missing value semantics</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#object-dtype-fallback-implementation">Object-dtype “fallback” implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naming">Naming</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternatives">Alternatives</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-not-delay-introducing-a-default-string-dtype">Why not delay introducing a default string dtype?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-not-use-the-existing-stringdtype-with-pd-na">Why not use the existing StringDtype with <code class="docutils literal notranslate"><span class="pre">pd.NA</span></code>?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#naming-alternatives">Naming alternatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backward-compatibility">Backward compatibility</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#for-existing-users-of-stringdtype">For existing users of <code class="docutils literal notranslate"><span class="pre">StringDtype</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timeline">Timeline</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pdep-14-history">PDEP-14 History</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

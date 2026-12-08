@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Blog &#8212; pandas 3.2.0.dev0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/getting_started.css?v=1445d9b0" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/pandas.css?v=f2ce7e07" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=5c97c8f8"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=c56f9ae3"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script data-domain="pandas.pydata.org" defer="defer" src="https://views.scientific-python.org/js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'community/blog/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.20.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://pandas.pydata.org/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2019 pandas user survey" href="2019-user-survey.html" />
+    <link rel="prev" title="Community" href="../index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.2" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+  <aside class="bd-header-announcement d-print-none d-none" aria-label="Announcement" data-pst-announcement-url="https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/_templates/docs-announcement-banner.html"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/pandas.svg" class="logo__image only-light" alt="pandas 3.2.0.dev0 documentation - Home"/>
+    <img src="https://pandas.pydata.org/static/img/pandas_white.svg" class="logo__image only-dark pst-js-only" alt="pandas 3.2.0.dev0 documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../user_guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../whatsnew/index.html">
+    Release notes
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../about/index.html">
+    About us
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Community
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/pandas-dev/pandas" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/pandas_dev" title="X" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-x-twitter fa-lg" aria-hidden="true"></i><span class="visually-hidden">X</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://fosstodon.org/@pandas_dev" title="Mastodon" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-mastodon fa-lg" aria-hidden="true"></i><span class="visually-hidden">Mastodon</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" id="bd-docs-nav" aria-label="Main navigation">
+  <div class="bd-toc-item navbar-nav">
+    
+    <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Blog</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="2019-user-survey.html">2019 pandas user survey</a></li>
+<li class="toctree-l2"><a class="reference internal" href="asv-pandas-grant.html">Write up of the NumFOCUS grant to improve pandas benchmarks and diversity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="extension-arrays.html">pandas extension arrays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas-1.0.html">pandas 1.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas-3.0.html">pandas 3.0 released!</a></li>
+<li class="toctree-l2"><a class="reference internal" href="pandas-3.0-release-candidate.html">pandas 3.0.0 release candidate ready for testing!</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference external" href="https://stackoverflow.com/questions/tagged/pandas">Ask a question (StackOverflow)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../coc.html">Code of conduct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ecosystem.html">Ecosystem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks.html">Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contribute.html">Contribute</a></li>
+</ul>
+
+    
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Community</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Blog</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="blog">
+<h1>Blog<a class="headerlink" href="#blog" title="Link to this heading">#</a></h1>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/whats-new-in-pandas-3.html" target="_blank">What's new in pandas 3</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Jan 25, 2026</h6>
+        <div class="card-text mb-2">pandas 3.0 has just been released. This article uses a real‑world example to
+explain the most important differences between pandas 2 and the new pandas 3
+release, focusing on performance, syntax, and user experience.
+<p>A note on pandas versioning
+Before diving into the technical details of pandas 3 …</div>
+<a class="card-link small" href="https://datapythonista.me/blog/whats-new-in-pandas-3.html" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/pandas-3.0.html" target="_blank">pandas 3.0 released!</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Jan 21, 2026</h6>
+        <div class="card-text mb-2">
+We're excited to announce the release of pandas 3.0.0. This major
+long-awaited release brings significant improvements to pandas, but also
+features some potentially breaking changes.
+Highlights of pandas 3.0
+pandas 3.0 introduces several major</div>
+        <a class="card-link small" href="../../community/blog/pandas-3.0.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/pandas-3.0-release-candidate.html" target="_blank">pandas 3.0.0 release candidate ready for testing!</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Dec 12, 2025</h6>
+        <div class="card-text mb-2">
+We're excited to announce the release candidate for pandas 3.0. This major
+release brings significant improvements to pandas, but also features some
+potentially breaking changes.
+To ensure a smooth pandas 3.0 release, we</div>
+        <a class="card-link small" href="../../community/blog/pandas-3.0-release-candidate.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/how-fast-can-we-process-a-csv-file.html" target="_blank">How fast can we process a CSV file</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Feb 22, 2024</h6>
+        <div class="card-text mb-2">Introduction
+Comma-separated values (CSV) are an extremely popular format to store tabular
+data because of their simplicity and how easy is to write them. The file can be
+directly read by a human, as opposed to more efficient binary formats like parquet,
+for example:
+name,age
+Maryam,23
+Mèng yáo …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/how-fast-can-we-process-a-csv-file.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pandas-whatsnew-22.html" target="_blank">What's new in pandas 2.2</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Jan 25, 2024</h6>
+        <div class="card-text mb-2">The most interesting things about the new release
+pandas 2.2 was released on January 22nd 2024. Let’s take a look at the things this release introduces 
+and how it will help us to improve our pandas workloads. It includes a bunch of improvements that will
+improve the user …</div>
+        <a class="card-link small" href="https://phofl.github.io/pandas-whatsnew-22.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/cow-adaptions.html" target="_blank">Deep dive into pandas Copy-on-Write mode - part III</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Sep 28, 2023</h6>
+        <div class="card-text mb-2">Explaining the migration path for Copy-on-Write
+Introduction
+The introduction of Copy-on-Write (CoW) is a breaking change that will have some impact on existing
+pandas-code. We will investigate how we can adapt our code to avoid errors when CoW will be
+enabled by default. This is currently planned for the pandas …</div>
+        <a class="card-link small" href="https://phofl.github.io/cow-adaptions.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pandas-whatsnew-21.html" target="_blank">What's new in pandas 2.1</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Sep 06, 2023</h6>
+        <div class="card-text mb-2">The most interesting things about the new release
+pandas 2.1 was released on August 30th 2023. Let’s take a look at the things this release introduces 
+and how it will help us improving our pandas workloads. It includes a bunch of improvements and also a set of new …</div>
+        <a class="card-link small" href="https://phofl.github.io/pandas-whatsnew-21.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/cow-deep-dive-optimizations.html" target="_blank">Deep Dive into pandas Copy-on-Write Mode - Part II</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Aug 16, 2023</h6>
+        <div class="card-text mb-2">Explaining how Copy-on-Write optimizes performance
+Introduction
+The first post 
+explained how the Copy-on-Write mechanism works. It highlights some ares where copies are introduced
+into the workflow. This post will focus
+on optimizations that ensure that this won't slow the average workflow down.
+We utilize a technique that pandas internals use …</div>
+        <a class="card-link small" href="https://phofl.github.io/cow-deep-dive-optimizations.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/cow-deep-dive.html" target="_blank">Deep Dive into pandas Copy-on-Write Mode - Part I</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Aug 08, 2023</h6>
+        <div class="card-text mb-2">Explaining how Copy-on-Write works internally
+Introduction
+pandas 2.0 was released in 
+early April and brought many improvements to the new Copy-on-Write (CoW)
+mode. The feature is expected to become the default in pandas 3.0, which is scheduled for
+April 2024 at the moment. There are no plans for …</div>
+        <a class="card-link small" href="https://phofl.github.io/cow-deep-dive.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pandas-internals.html" target="_blank">pandas Internals Explained</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Jul 20, 2023</h6>
+        <div class="card-text mb-2">Explaining the pandas data model and its advantages
+Introduction
+pandas enables you to choose between different types of arrays to represent the data of your
+DataFrame. Historically, most DataFrames are backed by NumPy arrays. pandas 2.0 introduced the 
+option to use PyArrow arrays as a storage format. 
+There exists …</div>
+        <a class="card-link small" href="https://phofl.github.io/pandas-internals.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/dask-performance-benchmarking-put-to-the-test-fixing-a-pandas-bottleneck.html" target="_blank">Dask performance benchmarking put to the test: Fixing a pandas bottleneck</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Jun 27, 2023</h6>
+        <div class="card-text mb-2">Getting notified of a significant performance regression the day before release sucks, but quickly identifying and resolving it feels great!
+We were getting set up at our booth at JupyterCon 2023 when we received a notification:
+An engineer on our team had spotted a significant performance regression in Dask.
+With …</div>
+        <a class="card-link small" href="https://phofl.github.io/dask-performance-benchmarking-put-to-the-test-fixing-a-pandas-bottleneck.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pandas-benchmarks.html" target="_blank">Benchmarking pandas against Polars from a pandas PoV</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Jun 14, 2023</h6>
+        <div class="card-text mb-2">Or: How writing efficient pandas code matters
+<p>Introduction
+I’ve regularly seen benchmarks that show how much faster Polars is compared to pandas.
+The fact that Polars is faster than pandas is not too surprising since it is multithreaded while
+pandas is mostly single-core. The big difference surprises me though. That’s …</div>
+<a class="card-link small" href="https://phofl.github.io/pandas-benchmarks.html" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pyarrow-pandas-dask.html" target="_blank">Utilizing PyArrow to improve pandas and Dask workflows</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Jun 04, 2023</h6>
+        <div class="card-text mb-2">Get the most out of PyArrow support in pandas and Dask right now
+<p>Introduction
+This post investigates where we can use PyArrow to improve our pandas and Dask workflows right now.
+General support for PyArrow dtypes was added with pandas 2.0 to pandas
+and Dask. This solves a
+bunch …</div>
+<a class="card-link small" href="https://phofl.github.io/pyarrow-pandas-dask.html" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/pandas-20.html" target="_blank">Welcoming pandas 2.0</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Mar 22, 2023</h6>
+        <div class="card-text mb-2">How the API is changing and how to leverage new functionalities
+Introduction
+After 3 years of development, the second pandas 2.0 release candidate was released on the 16th of 
+March. There are many new features in pandas 2.0, including improved extension array
+support, pyarrow support for DataFrames and …</div>
+        <a class="card-link small" href="https://phofl.github.io/pandas-20.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/pandas-20-and-the-arrow-revolution-part-i.html" target="_blank">pandas 2.0 and the Arrow revolution (part I)</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Feb 17, 2023</h6>
+        <div class="card-text mb-2">Introduction
+At the time of writing this post, we are in the process of releasing pandas 2.0.
+The project has a large number of users, and it's used in production quite widely by
+personal and corporate users. This large use based forces us to be conservative and
+make us …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/pandas-20-and-the-arrow-revolution-part-i.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/indexing-copy-view.html" target="_blank">A guide to efficient data selection in pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Feb 09, 2023</h6>
+        <div class="card-text mb-2">Improve performance when selecting data from a pandas object
+Introduction
+There exist different ways of selecting a subset of data from a pandas object. Depending
+on the specific operation, the result will either be a view pointing to the original
+data or a copy of the original data. This ties …</div>
+        <a class="card-link small" href="https://phofl.github.io/indexing-copy-view.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://phofl.github.io/cow-introduction.html" target="_blank">A solution for inconsistencies in indexing operations in pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Patrick Hoefler - pandas | Author: Patrick Hoefler | Published: Dec 22, 2022</h6>
+        <div class="card-text mb-2">Get rid of annoying SettingWithCopyWarning messages
+Introduction
+Indexing operations in pandas are quite flexible and thus, have many cases that can behave quite 
+different and therefore produce unexpected results. Additionally, it is hard to predict when a 
+SettingWithCopyWarningis raised and what this means exactly. I’ll show a couple of …</div>
+        <a class="card-link small" href="https://phofl.github.io/cow-introduction.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/pandas-with-hundreds-of-millions-of-rows.html" target="_blank">pandas with hundreds of millions of rows</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Sep 21, 2022</h6>
+        <div class="card-text mb-2">The problem
+We want to find out which are the top #5 American airports with the largest average (mean)
+delay on domestic flights.
+<p>Data
+We will be using the Data Expo 2009: Airline on time data
+dataset from the Harvard Dataverse. The data consists
+of flight arrival and departure details …</div>
+<a class="card-link small" href="https://datapythonista.me/blog/pandas-with-hundreds-of-millions-of-rows.html" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://jorisvandenbossche.github.io/blog/2022/04/07/pandas-copy-views/" target="_blank">On copies and views: getting rid of the SettingWithCopyWarning</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Joris Van den Bossche - pandas | Author: Joris Van den Bossche | Published: Apr 07, 2022</h6>
+        <div class="card-text mb-2">Pandas' current behavior on whether indexing returns a view or copy is confusing, even for experienced users. But it doesn’t have to be this way. We can make this aspect of pandas easier to grasp by simplifying the copy/view rules, and at the same time make pandas more memory-efficient. And get rid of the SettingWithCopyWarning.</div>
+        <a class="card-link small" href="https://jorisvandenbossche.github.io/blog/2022/04/07/pandas-copy-views/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/asv-pandas-grant.html" target="_blank">Write up of the NumFOCUS grant to improve pandas benchmarks and diversity</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Apr 01, 2022</h6>
+        <div class="card-text mb-2">
+By Lucy Jiménez and Dorothy Kabarozi B.
+We want to share our experience working on Improvements to the
+ASV benchmarking framework and diversity efforts sponsored by
+NumFOCUS to the pandas
+project.
+This grant focused on</div>
+        <a class="card-link small" href="../../community/blog/asv-pandas-grant.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/performance-regressions/" target="_blank">Maintaining Performance</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 01, 2020</h6>
+        <div class="card-text mb-2">As pandas&rsquo; documentation claims: pandas
+provides high-performance data structures. But how do we verify that the claim
+is correct? And how do we ensure that it stays correct over many releases.
+This post describes
+<p>pandas’ current setup for monitoring performance
+My personal debugging strategy for understanding and fixing performance
+regressions when they occur.</p>
+<p>I hope that the first section topic is useful for library maintainers and the
+second topic is generally useful for people writing performance-sensitive code.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/performance-regressions/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/pandas-1.0.html" target="_blank">pandas 1.0</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Jan 29, 2020</h6>
+        <div class="card-text mb-2">
+Today pandas celebrates its 1.0.0 release. In many ways this is just a normal release with a host of new features, performance improvements, and bug fixes, which are documented in</div>
+        <a class="card-link small" href="../../community/blog/pandas-1.0.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://jorisvandenbossche.github.io/blog/2019/11/30/pandas-consistent-missing-values/" target="_blank">Towards consistent missing value handling in Pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Joris Van den Bossche - pandas | Author: Joris Van den Bossche | Published: Nov 30, 2019</h6>
+        <div class="card-text mb-2">This blogpost gives some background and motivation for my proposal on better
+missing value support in pandas, and the changes that have been merged in the
+development version (to be released in pandas 1.0): a new pd.NA scalar is
+introduced that can be used consistently across all data types..</div>
+        <a class="card-link small" href="https://jorisvandenbossche.github.io/blog/2019/11/30/pandas-consistent-missing-values/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/pandas-documentation-update.html" target="_blank">An update on the pandas documentation</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Nov 28, 2019</h6>
+        <div class="card-text mb-2">Some context
+This post is mainly a technical post on what's the status of the pandas documentation.
+But let me provide a bit of context on where this comes from.
+It's a personal opinion, but I think pandas is one of the clearest examples of how open
+source is transforming …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/pandas-documentation-update.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/new-pandas-workflow.html" target="_blank">New pandas workflow</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Nov 17, 2019</h6>
+        <div class="card-text mb-2">Some exciting news. After some years of organizing sprints,
+and maintaining open source, I've been thinking on a more efficient workflow for projects with
+high volume of activity, like pandas.
+An exaggerated example would be that I want to create 1,600 issues in pandas. One for each
+docstring of …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/new-pandas-workflow.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/blog/2019-numfocus-awards?utm_source=rss&utm_medium=rss&utm_campaign=2019-numfocus-awards" target="_blank">2019 NumFOCUS Awards and New Contributor Recognition</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: Admin | Published: Nov 15, 2019</h6>
+        <div class="card-text mb-2">The post 2019 NumFOCUS Awards and New Contributor Recognition appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/blog/2019-numfocus-awards?utm_source=rss&utm_medium=rss&utm_campaign=2019-numfocus-awards" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/blog/chan-zuckerberg-initiative-funds-numfocus-projects?utm_source=rss&utm_medium=rss&utm_campaign=chan-zuckerberg-initiative-funds-numfocus-projects" target="_blank">Chan Zuckerberg Initiative Funds Maintenance of NumFOCUS Projects</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: Admin | Published: Nov 14, 2019</h6>
+        <div class="card-text mb-2">The post Chan Zuckerberg Initiative Funds Maintenance of NumFOCUS Projects appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/blog/chan-zuckerberg-initiative-funds-numfocus-projects?utm_source=rss&utm_medium=rss&utm_campaign=chan-zuckerberg-initiative-funds-numfocus-projects" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/blog/highlights-from-the-2019-pandas-hack?utm_source=rss&utm_medium=rss&utm_campaign=highlights-from-the-2019-pandas-hack" target="_blank">Highlights From The 2019 Pandas Hack</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: nf-admin | Published: Sep 13, 2019</h6>
+        <div class="card-text mb-2">The post Highlights From The 2019 Pandas Hack appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/blog/highlights-from-the-2019-pandas-hack?utm_source=rss&utm_medium=rss&utm_campaign=highlights-from-the-2019-pandas-hack" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/dataframe-summit-at-euroscipy.html" target="_blank">Dataframe summit @ EuroSciPy write up</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc Garcia | Published: Sep 10, 2019</h6>
+        <div class="card-text mb-2">Last week took place in Bilbao, Spain, EuroSciPy 2019.
+This year we introduced the maintainers track
+a room dedicated to discussions among maintainers. The idea is similar to the 
+birds of a feather or unconference
+sessions of other conferences. But focussed on open source maintainers and contributors. And
+we scheduled …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/dataframe-summit-at-euroscipy.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/2019-user-survey.html" target="_blank">2019 pandas user survey</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Aug 22, 2019</h6>
+        <div class="card-text mb-2">
+Pandas recently conducted a user survey to help guide future development.
+Thanks to everyone who participated! This post presents the high-level results.
+This analysis and the raw data can be found on</div>
+        <a class="card-link small" href="../../community/blog/2019-user-survey.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://jorisvandenbossche.github.io/blog/2019/08/13/geopandas-extension-array-refactor/" target="_blank">GeoPandas now uses the pandas ExtensionArray interface</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Joris Van den Bossche - pandas | Author: Joris Van den Bossche | Published: Aug 13, 2019</h6>
+        <div class="card-text mb-2">
+Short summary: the upcoming 0.6.0 release of GeoPandas will feature a refactor based on the pandas ExtensionArray interface. Although this change should keep the user interface mostly stable, it enables more robust integration with pandas and allows for more upcoming changes in the future. And given the invasive code changes under the hood, testing is very welcome!
+</div>
+        <a class="card-link small" href="https://jorisvandenbossche.github.io/blog/2019/08/13/geopandas-extension-array-refactor/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/pandas-the-two-cultures.html" target="_blank">pandas: The two cultures</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc | Published: Jul 22, 2019</h6>
+        <div class="card-text mb-2">
+Leo Breiman was a distinguished statistician at
+UC Berkeley, known among other things for his major contributions to CART (decision trees),
+and ensemble techniques, mainly bootstrap aggregation. Combining both, he was able to define
+one of the most popular machine learning models even today (18 years after the publication
+of …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/pandas-the-two-cultures.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/pandas-binder/" target="_blank">pandas + binder</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Jul 21, 2019</h6>
+        <div class="card-text mb-2">This post describes the start of a journey to get pandas&rsquo; documentation running
+on Binder. The end result is this nice button:
+<p>For a while now I’ve been jealous of Dask’s examples
+repository. That’s a repository containing a
+collection of Jupyter notebooks demonstrating Dask in action. It stitches
+together some tools to present a set of documentation that is both viewable
+as a static site at examples.dask.org, and as a executable notebooks
+on mybinder.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/pandas-binder/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="../../community/blog/extension-arrays.html" target="_blank">pandas extension arrays</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas blog | Author: pandas team | Published: Jan 04, 2019</h6>
+        <div class="card-text mb-2">
+Extensibility was a major theme in pandas development over the last couple of
+releases. This post introduces the pandas extension array interface: the
+motivation behind it and how it might affect you</div>
+        <a class="card-link small" href="../../community/blog/extension-arrays.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/blog/inaugural-numfocus-awards-and-new-contributor-recognition?utm_source=rss&utm_medium=rss&utm_campaign=inaugural-numfocus-awards-and-new-contributor-recognition" target="_blank">Inaugural NumFOCUS Awards and New Contributor Recognition</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: Admin | Published: Sep 27, 2018</h6>
+        <div class="card-text mb-2">The post Inaugural NumFOCUS Awards and New Contributor Recognition appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/blog/inaugural-numfocus-awards-and-new-contributor-recognition?utm_source=rss&utm_medium=rss&utm_campaign=inaugural-numfocus-awards-and-new-contributor-recognition" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/pandas-moral-philosophy/" target="_blank">Moral Philosophy for pandas or: What is `.values`?</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Aug 14, 2018</h6>
+        <div class="card-text mb-2">The other day, I put up a Twitter poll asking a simple question: What&rsquo;s the type of series.values?
+Pop Quiz! What are the possible results for the following:&gt;&gt;&gt; type(pandas.Series.values)&mdash; Tom Augspurger (@TomAugspurger) August 6, 2018 
+I was a bit limited for space, so I&rsquo;ll expand on the options here. Choose as many as you want.
+<p>NumPy ndarray
+pandas Categorical (or all of the above)
+An Index or any of it’s subclasses (DatetimeIndex, CategoricalIndex, RangeIndex, etc.) (or all of the above)
+None or all of the above</p>
+<p>I was prompted to write this post because a.) this is an (unfortunately) confusing topic and b.) it’s undergoing a lot of change right now (and, c.) I had this awesome title in my head).</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/pandas-moral-philosophy/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-8-scaling/" target="_blank">Modern Pandas (Part 8): Scaling</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 23, 2018</h6>
+        <div class="card-text mb-2">
+This is part 1 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>As I sit down to write this, the third-most popular pandas question on StackOverflow covers how to use pandas for large datasets. This is in tension with the fact that a pandas DataFrame is an in memory container. You can’t have a DataFrame larger than your machine’s RAM. In practice, your available RAM should be several times the size of your dataset, as you or pandas will have to make intermediate copies as part of the analysis.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-8-scaling/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/blog/worldwide-pandas-sprint?utm_source=rss&utm_medium=rss&utm_campaign=worldwide-pandas-sprint" target="_blank">The Worldwide Pandas Documentation Sprint: A Closer Look</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: Admin | Published: Mar 27, 2018</h6>
+        <div class="card-text mb-2">The post The Worldwide Pandas Documentation Sprint: A Closer Look appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/blog/worldwide-pandas-sprint?utm_source=rss&utm_medium=rss&utm_campaign=worldwide-pandas-sprint" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://datapythonista.me/blog/pandassprint-write-up.html" target="_blank">#pandasSprint write-up</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: datapythonista blog - pandas | Author: Marc | Published: Mar 22, 2018</h6>
+        <div class="card-text mb-2">The past 10th of March took place #pandasSprint.
+To the best of my knowledge, an unprecedented kind of event, where around 500 people worked
+together in improving the documentation of the popular pandas library.
+As one of the people involved in the organization of the event, I wanted to write …</div>
+        <a class="card-link small" href="https://datapythonista.me/blog/pandassprint-write-up.html" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://jorisvandenbossche.github.io/blog/2018/03/13/pandas-sprint-activity/" target="_blank">Activity on the pandas github repo during the March 10 documentation sprint</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Joris Van den Bossche - pandas | Author: Joris Van den Bossche | Published: Mar 13, 2018</h6>
+        <div class="card-text mb-2">
+Last weekend, Marc Garcia and many others organised a world-wide pandas documentation sprint (https://python-sprints.github.io/pandas/). The goal was to improve the pandas API documentation, and I have to say, it was a great success!
+</div>
+        <a class="card-link small" href="https://jorisvandenbossche.github.io/blog/2018/03/13/pandas-sprint-activity/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/pandas-extension-arrays/" target="_blank">Extension Arrays for Pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Feb 12, 2018</h6>
+        <div class="card-text mb-2">This is a status update on some enhancements for pandas. The goal of the work
+is to store things that are sufficiently array-like in a pandas DataFrame,
+even if they aren&rsquo;t a regular NumPy array. Pandas already does this in a few
+places for some blessed types (like Categorical); we&rsquo;d like to open that up to
+anybody.
+A couple months ago, a client came to Anaconda with a problem: they
+have a bunch of IP Address data that they&rsquo;d like to work with in pandas. They
+didn&rsquo;t just want to make a NumPy array of IP addresses for a few reasons:</div>
+        <a class="card-link small" href="https://tomaugspurger.net/posts/pandas-extension-arrays/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-7-timeseries/" target="_blank">Modern Pandas (Part 7): Timeseries</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: May 13, 2016</h6>
+        <div class="card-text mb-2">
+This is part 7 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Timeseries
+Pandas started out in the financial world, so naturally it has strong timeseries support.
+The first half of this post will look at pandas’ capabilities for manipulating time series data.
+The second half will discuss modelling time series data with statsmodels.</p>
+<p>import os
+import numpy as np
+import pandas as pd
+import pandas_datareader.data as web
+import seaborn as sns
+import matplotlib.pyplot as plt
+sns.set(style=’ticks’, context=’talk’)</p>
+<p>if int(os.environ.get(“MODERN_PANDAS_EPUB”, 0)):
+import prep # noqa
+Let’s grab some stock data for Goldman Sachs using the pandas-datareader package, which spun off of pandas:</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-7-timeseries/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-6-visualization/" target="_blank">Modern Pandas (Part 6): Visualization</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 28, 2016</h6>
+        <div class="card-text mb-2">
+This is part 6 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Visualization and Exploratory Analysis
+A few weeks ago, the R community went through some hand-wringing about plotting packages.
+For outsiders (like me) the details aren’t that important, but some brief background might be useful so we can transfer the takeaways to Python.
+The competing systems are “base R”, which is the plotting system built into the language, and ggplot2, Hadley Wickham’s implementation of the grammar of graphics.
+For those interested in more details, start with</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-6-visualization/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-5-tidy/" target="_blank">Modern Pandas (Part 5): Tidy Data</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 22, 2016</h6>
+        <div class="card-text mb-2">
+This is part 5 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Reshaping &amp; Tidy Data</p>
+<p>Structuring datasets to facilitate analysis (Wickham 2014)
+So, you’ve sat down to analyze a new dataset.
+What do you do first?
+In episode 11 of Not So Standard Deviations, Hilary and Roger discussed their typical approaches.
+I’m with Hilary on this one, you should make sure your data is tidy.
+Before you do any plots, filtering, transformations, summary statistics, regressions…
+Without a tidy dataset, you’ll be fighting your tools to get the result you need.
+With a tidy dataset, it’s relatively easy to do all of those.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-5-tidy/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-3-indexes/" target="_blank">Modern Panadas (Part 3): Indexes</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 11, 2016</h6>
+        <div class="card-text mb-2">
+This is part 3 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Indexes can be a difficult concept to grasp at first.
+I suspect this is partly becuase they’re somewhat peculiar to pandas.
+These aren’t like the indexes put on relational database tables for performance optimizations.
+Rather, they’re more like the row_labels of an R DataFrame, but much more capable.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-3-indexes/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-4-performance/" target="_blank">Modern Pandas (Part 4): Performance</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 08, 2016</h6>
+        <div class="card-text mb-2">
+This is part 4 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Wes McKinney, the creator of pandas, is kind of obsessed with performance. From micro-optimizations for element access, to embedding a fast hash table inside pandas, we all benefit from his and others’ hard work.
+This post will focus mainly on making efficient use of pandas and NumPy.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-4-performance/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/method-chaining/" target="_blank">Modern Pandas (Part 2): Method Chaining</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Apr 04, 2016</h6>
+        <div class="card-text mb-2">
+This is part 2 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Method Chaining
+Method chaining, where you call methods on an object one after another, is in vogue at the moment.
+It’s always been a style of programming that’s been possible with pandas,
+and over the past several releases, we’ve added methods that enable even more chaining.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/method-chaining/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/modern-1-intro/" target="_blank">Modern Pandas (Part 1)</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Mar 21, 2016</h6>
+        <div class="card-text mb-2">
+This is part 1 in my series on writing modern idiomatic pandas.
+<p>Modern Pandas
+Method Chaining
+Indexes
+Fast Pandas
+Tidy Data
+Visualization
+Time Series
+Scaling</p>
+<p>Effective Pandas
+Introduction
+This series is about how to make effective use of pandas, a data analysis library for the Python programming language.
+It’s targeted at an intermediate level: people who have some experience with pandas, but are looking to improve.
+Prior Art
+There are many great resources for learning pandas; this is not one of them.
+For beginners, I typically recommend Greg Reda’s 3-part introduction, especially if they’re familiar with SQL. Of course, there’s the pandas documentation itself. I gave a talk at PyData Seattle targeted as an introduction if you prefer video form. Wes McKinney’s Python for Data Analysis is still the goto book (and is also a really good introduction to NumPy as well). Jake VanderPlas’s Python Data Science Handbook, in early release, is great too.
+Kevin Markham has a video series for beginners learning pandas.</div>
+<a class="card-link small" href="https://tomaugspurger.net/posts/modern-1-intro/" target="_blank">Read more</a>
+</div></p>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://numfocus.org/uncategorized/numfocus-announces-new-fiscally-sponsored-project-pandas?utm_source=rss&utm_medium=rss&utm_campaign=numfocus-announces-new-fiscally-sponsored-project-pandas" target="_blank">NumFOCUS Announces New Fiscally Sponsored Project: pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: pandas Archives - NumFOCUS | Author: nf-admin | Published: Oct 09, 2015</h6>
+        <div class="card-text mb-2">by Gina Helfrich NumFOCUS is pleased to announce pandas as our newest fiscally sponsored project. pandas is an open source, BSD-licensed library providing high-performance, easy-to-use data structures and data analysis tools for the Python programming language. pandas enables users to carry out their entire data analysis workflow in Python without having to switch to a more domain-specific language like [&#8230;]
+The post NumFOCUS Announces New Fiscally Sponsored Project: pandas appeared first on NumFOCUS.</div>
+        <a class="card-link small" href="https://numfocus.org/uncategorized/numfocus-announces-new-fiscally-sponsored-project-pandas?utm_source=rss&utm_medium=rss&utm_campaign=numfocus-announces-new-fiscally-sponsored-project-pandas" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title"><a href="https://tomaugspurger.net/posts/dplyr-pandas/" target="_blank">dplyr and pandas</a></h5>
+        <h6 class="card-subtitle text-muted small mb-4">Source: Pandas on Tom's Blog | Author: None | Published: Oct 16, 2014</h6>
+        <div class="card-text mb-2">This notebook compares pandas
+and dplyr.
+The comparison is just on syntax (verbage), not performance. Whether you&rsquo;re an R user looking to switch to pandas (or the other way around), I hope this guide will help ease the transition.
+We&rsquo;ll work through the introductory dplyr vignette to analyze some flight data.
+I&rsquo;m working on a better layout to show the two packages side by side.
+But for now I&rsquo;m just putting the dplyr code in a comment above each python call.</div>
+        <a class="card-link small" href="https://tomaugspurger.net/posts/dplyr-pandas/" target="_blank">Read more</a>
+    </div>
+</div>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Community</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="2019-user-survey.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">2019 pandas user survey</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="copyright">
+    &copy 2026, pandas via <a href="https://numfocus.org">NumFOCUS, Inc.</a>
+</p></div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.20.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
