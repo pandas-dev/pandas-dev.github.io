@@ -625,7 +625,8 @@
 <span class="sig-prename descclassname"><span class="pre">Styler.</span></span><span class="sig-name descname"><span class="pre">to_latex</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">buf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>,</dd>
 <dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">column_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
@@ -644,7 +645,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">convert_css</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/formats/style.py#L771-L1342"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.io.formats.style.Styler.to_latex" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/formats/style.py#L781-L1359"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.io.formats.style.Styler.to_latex" title="Link to this definition">#</a></dt>
 <dd><p>Write Styler to a file, buffer or string in LaTeX format.</p>
 <p>Output includes a <code class="docutils literal notranslate"><span class="pre">\\begin{tabular}</span></code> tag or, when using
 <code class="docutils literal notranslate"><span class="pre">environment</span></code> parameter, can include table/longtable tags. Various
@@ -653,9 +654,12 @@ enhanced formatting through the method’s parameters.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>buf</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
+<dt><strong>destination</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
 object implementing a string <code class="docutils literal notranslate"><span class="pre">write()</span></code> function. If None, the result
 is returned as a string.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">buf</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>column_format</strong><span class="classifier">str, optional</span></dt><dd><p>The LaTeX column specification placed in location:</p>
 <p>\begin{tabular}{&lt;column_format&gt;}</p>
@@ -742,7 +746,8 @@ conversion table is dropped. A style can be forced by adding option
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>str or None</dt><dd><p>If <cite>buf</cite> is None, returns the result as a string. Otherwise returns <cite>None</cite>.</p>
+<dt>str or None</dt><dd><p>If <cite>destination</cite> is None, returns the result as a string. Otherwise
+returns <cite>None</cite>.</p>
 </dd>
 </dl>
 </dd>

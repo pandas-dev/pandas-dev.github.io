@@ -652,7 +652,18 @@
 <h1>pandas.DataFrame.to_orc<a class="headerlink" href="#pandas-dataframe-to-orc" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.DataFrame.to_orc">
-<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">to_orc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pyarrow'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L3075-L3176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.to_orc" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">to_orc</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pyarrow'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">engine_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L3117-L3225"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.to_orc" title="Link to this definition">#</a></dt>
 <dd><p>Write a DataFrame to the Optimized Row Columnar (ORC) format.</p>
 <p>ORC is a self-describing, type-aware columnar file format designed
 for Hadoop workloads. It provides efficient compression and encoding
@@ -661,10 +672,10 @@ analytics. This method requires the <code class="docutils literal notranslate"><
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path</strong><span class="classifier">str, file-like object or None, default None</span></dt><dd><p>If a string, it will be used as the root directory path
+<dt><strong>destination</strong><span class="classifier">str, file-like object or None, default None</span></dt><dd><p>If a string, it will be used as the root directory path
 when writing a partitioned dataset. By file-like object,
 we refer to objects with a write() method, such as a file handle
-(e.g. via builtin open function). If path is None,
+(e.g. via builtin open function). If destination is None,
 a bytes object is returned.</p>
 <p>The string could be a URL. Valid URL schemes include http, ftp, s3,
 gs, and file. For file URLs, a host is expected. A local file could be:
@@ -673,6 +684,9 @@ gs, and file. For file URLs, a host is expected. A local file could be:
 <p>Certain URL schemes may require additional packages. For example, S3
 URLs require the <code class="docutils literal notranslate"><span class="pre">s3fs</span></code> library. See
 <a class="reference internal" href="../../getting_started/install.html#install-optional-dependencies"><span class="std std-ref">Optional dependencies</span></a> for a full list.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>engine</strong><span class="classifier">{‘pyarrow’}, default ‘pyarrow’</span></dt><dd><p>ORC library to use.</p>
 </dd>
@@ -690,7 +704,8 @@ be included as columns in the file output.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>bytes if no <code class="docutils literal notranslate"><span class="pre">path</span></code> argument is provided else None</dt><dd><p>Bytes object with DataFrame data if <code class="docutils literal notranslate"><span class="pre">path</span></code> is not specified else None.</p>
+<dt>bytes if no <code class="docutils literal notranslate"><span class="pre">destination</span></code> argument is provided else None</dt><dd><p>Bytes object with DataFrame data if <code class="docutils literal notranslate"><span class="pre">destination</span></code> is not specified
+else None.</p>
 </dd>
 </dl>
 </dd>

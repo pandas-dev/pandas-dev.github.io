@@ -940,7 +940,8 @@
 <span class="sig-prename descclassname"><span class="pre">Series.</span></span><span class="sig-name descname"><span class="pre">to_csv</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">path_or_buf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">'</span></span></em>,</dd>
@@ -966,7 +967,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L3941-L4169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_csv" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L3979-L4213"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_csv" title="Link to this definition">#</a></dt>
 <dd><p>Write object to a comma-separated values (csv) file.</p>
 <p>By default, the resulting file includes row index and column headers.
 Supports customization of delimiter, encoding, compression, and more.
@@ -975,11 +976,14 @@ returned as a string.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path_or_buf</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing os.PathLike[str]), or file-like
+<dt><strong>destination</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing os.PathLike[str]), or file-like
 object implementing a write() function. If None, the result is
 returned as a string. If a non-binary file object is passed, it should
 be opened with <cite>newline=’’</cite>, disabling universal newlines. If a binary
 file object is passed, <cite>mode</cite> might need to contain a <cite>‘b’</cite>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path_or_buf</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>sep</strong><span class="classifier">str, default ‘,’</span></dt><dd><p>String of length 1. Field delimiter for the output file.</p>
 </dd>
@@ -1010,7 +1014,7 @@ the file opening. Typical values include:</p>
 </ul>
 </dd>
 <dt><strong>encoding</strong><span class="classifier">str, optional</span></dt><dd><p>A string representing the encoding to use in the output file,
-defaults to ‘utf-8’. <cite>encoding</cite> is not supported if <cite>path_or_buf</cite>
+defaults to ‘utf-8’. <cite>encoding</cite> is not supported if <cite>destination</cite>
 is a non-binary file object.</p>
 </dd>
 <dt><strong>encoding_errors</strong><span class="classifier">str, default ‘strict’</span></dt><dd><p>Specifies how encoding and decoding errors are to be handled.
@@ -1021,7 +1025,7 @@ of options.</p>
 </div>
 </dd>
 <dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly compression of the output data. If ‘infer’ and
-‘path_or_buf’ is path-like, then detect compression from the following
+‘destination’ is path-like, then detect compression from the following
 extensions: ‘.gz’,
 ‘.bz2’, ‘.zip’, ‘.xz’, ‘.zst’, ‘.tar’, ‘.tar.gz’, ‘.tar.xz’ or ‘.tar.bz2’
 (otherwise no compression).
@@ -1083,7 +1087,7 @@ details, and for more examples on storage options refer <a class="reference exte
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>None or str</dt><dd><p>If path_or_buf is None, returns the resulting csv format as a
+<dt>None or str</dt><dd><p>If destination is None, returns the resulting csv format as a
 string. Otherwise returns None.</p>
 </dd>
 </dl>

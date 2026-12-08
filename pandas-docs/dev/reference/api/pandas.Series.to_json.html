@@ -940,7 +940,8 @@
 <span class="sig-prename descclassname"><span class="pre">Series.</span></span><span class="sig-name descname"><span class="pre">to_json</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">path_or_buf</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>,</dd>
 <dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">orient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">date_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
@@ -956,16 +957,19 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'w'</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L2353-L2720"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_json" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L2362-L2735"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_json" title="Link to this definition">#</a></dt>
 <dd><p>Convert the object to a JSON string.</p>
 <p>Note NaN’s and None will be converted to null and datetime objects
 will be converted to UNIX timestamps.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path_or_buf</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing os.PathLike[str]), or file-like
+<dt><strong>destination</strong><span class="classifier">str, path object, file-like object, or None, default None</span></dt><dd><p>String, path object (implementing os.PathLike[str]), or file-like
 object implementing a write() function. If None, the result is
 returned as a string.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path_or_buf</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>orient</strong><span class="classifier">str</span></dt><dd><p>Indication of expected JSON string format.</p>
 <ul class="simple">
@@ -1034,7 +1038,7 @@ throw ValueError if incorrect ‘orient’ since others are not
 list-like.</p>
 </dd>
 <dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly compression of the output data. If ‘infer’ and
-‘path_or_buf’ is path-like, then detect compression from the following
+‘destination’ is path-like, then detect compression from the following
 extensions: ‘.gz’,
 ‘.bz2’, ‘.zip’, ‘.xz’, ‘.zst’, ‘.tar’, ‘.tar.gz’, ‘.tar.xz’ or ‘.tar.bz2’
 (otherwise no compression).
@@ -1063,7 +1067,7 @@ URLs (e.g. starting with “s3://”, and “gcs://”) the key-value pairs are
 forwarded to <code class="docutils literal notranslate"><span class="pre">fsspec.open</span></code>. Please see <code class="docutils literal notranslate"><span class="pre">fsspec</span></code> and <code class="docutils literal notranslate"><span class="pre">urllib</span></code> for more
 details, and for more examples on storage options refer <a class="reference external" href="https://pandas.pydata.org/docs/user_guide/io.html?highlight=storage_options#reading-writing-remote-files">here</a>.</p>
 </dd>
-<dt><strong>mode</strong><span class="classifier">str, default ‘w’ (writing)</span></dt><dd><p>Specify the IO mode for output when supplying a path_or_buf.
+<dt><strong>mode</strong><span class="classifier">str, default ‘w’ (writing)</span></dt><dd><p>Specify the IO mode for output when supplying a destination.
 Accepted args are ‘w’ (writing) and ‘a’ (append) only.
 mode=’a’ is only supported when lines is True and orient is ‘records’.</p>
 </dd>
@@ -1071,7 +1075,7 @@ mode=’a’ is only supported when lines is True and orient is ‘records’.</
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt>None or str</dt><dd><p>If path_or_buf is None, returns the resulting json format as a
+<dt>None or str</dt><dd><p>If destination is None, returns the resulting json format as a
 string. Otherwise returns None.</p>
 </dd>
 </dl>
