@@ -637,16 +637,18 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">complevel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">min_itemsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
-<dd><em class="sig-param"><span class="n"><span class="pre">nan_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">na_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">expectedrows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">dropna</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">data_columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strict'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nan_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L1567-L1727"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.HDFStore.append" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L1597-L1767"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.HDFStore.append" title="Link to this definition">#</a></dt>
 <dd><p>Append to Table in file.</p>
 <p>Node must already exist and be Table format.</p>
 <dl class="field-list">
@@ -690,12 +692,15 @@ If dict, specific columns reserve ‘min_itemsize’ bytes per stored value.
 Strings are stored as encoded bytes. Since some characters require multiple
 bytes, required size may be larger than string length.</p>
 </dd>
-<dt><strong>nan_rep</strong><span class="classifier">str, optional</span></dt><dd><p>String used on disk to represent missing values in string columns.
+<dt><strong>na_rep</strong><span class="classifier">str, optional</span></dt><dd><p>String used on disk to represent missing values in string columns.
 By default a sentinel that collides with no value in the column is
 used, so a literal <code class="docutils literal notranslate"><span class="pre">&quot;nan&quot;</span></code> round-trips unchanged; when this is
 passed, a value equal to it is read back as a missing value.
 Only used when the table is created; ignored on later appends,
 which reuse whatever the table already stores.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
 </dd>
 <dt><strong>chunksize</strong><span class="classifier">int, default 100000</span></dt><dd><p>Number of rows to write in each chunk.</p>
 </dd>
@@ -720,6 +725,11 @@ The default is ‘strict’ meaning that encoding errors raise a
 UnicodeEncodeError.  Other possible values are ‘ignore’, ‘replace’ and
 ‘xmlcharrefreplace’ as well as any other name registered with
 codecs.register_error that can handle UnicodeEncodeErrors.</p>
+</dd>
+<dt><strong>nan_rep</strong><span class="classifier">str, optional</span></dt><dd><p>Alias of <code class="docutils literal notranslate"><span class="pre">na_rep</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Use <code class="docutils literal notranslate"><span class="pre">na_rep</span></code> instead.</p>
+</div>
 </dd>
 </dl>
 </dd>

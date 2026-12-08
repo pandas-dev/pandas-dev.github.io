@@ -635,15 +635,17 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">complib</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">complevel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">min_itemsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
-<dd><em class="sig-param"><span class="n"><span class="pre">nan_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">na_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">data_columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'strict'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">track_times</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">dropna</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">nan_rep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L1336-L1488"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.HDFStore.put" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L1356-L1518"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.HDFStore.put" title="Link to this definition">#</a></dt>
 <dd><p>Store object in HDFStore.</p>
 <p>This method writes a pandas DataFrame or Series into an HDF5 file using
 either the fixed or table format. The <cite>table</cite> format allows additional
@@ -686,11 +688,14 @@ If dict, specific columns reserve ‘min_itemsize’ bytes per stored value.
 Strings are stored as encoded bytes. Since some characters require multiple
 bytes, required size may be larger than string length.</p>
 </dd>
-<dt><strong>nan_rep</strong><span class="classifier">str, optional</span></dt><dd><p>String used on disk to represent missing values in string columns
+<dt><strong>na_rep</strong><span class="classifier">str, optional</span></dt><dd><p>String used on disk to represent missing values in string columns
 (<code class="docutils literal notranslate"><span class="pre">format=&quot;table&quot;</span></code> only).
 By default a sentinel that collides with no value in the column is
 used, so a literal <code class="docutils literal notranslate"><span class="pre">&quot;nan&quot;</span></code> round-trips unchanged; when this is
 passed, a value equal to it is read back as a missing value.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
 </dd>
 <dt><strong>data_columns</strong><span class="classifier">list of columns or True, default None</span></dt><dd><p>List of columns to create as data columns, or True to use all columns.
 See <a class="reference external" href="https://pandas.pydata.org/docs/user_guide/io.html#query-via-data-columns">here</a>.</p>
@@ -718,6 +723,11 @@ HDF5 files.</p>
 <p><span class="versionmodified deprecated">Deprecated since version 3.1.0: </span>The <code class="docutils literal notranslate"><span class="pre">dropna</span></code> keyword is deprecated and will be removed in a
 future version. Use <a class="reference internal" href="pandas.DataFrame.dropna.html#pandas.DataFrame.dropna" title="pandas.DataFrame.dropna"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.dropna()</span></code></a> before writing
 instead.</p>
+</div>
+</dd>
+<dt><strong>nan_rep</strong><span class="classifier">str, optional</span></dt><dd><p>Alias of <code class="docutils literal notranslate"><span class="pre">na_rep</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Use <code class="docutils literal notranslate"><span class="pre">na_rep</span></code> instead.</p>
 </div>
 </dd>
 </dl>
