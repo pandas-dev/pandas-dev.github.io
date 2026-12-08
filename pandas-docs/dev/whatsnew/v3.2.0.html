@@ -1018,6 +1018,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 <section id="numeric">
 <h3>Numeric<a class="headerlink" href="#numeric" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Bug in <a class="reference internal" href="../reference/api/pandas.DataFrame.clip.html#pandas.DataFrame.clip" title="pandas.DataFrame.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.clip()</span></code></a> raising when a bound was a 0-dimensional NumPy array (e.g. <code class="docutils literal notranslate"><span class="pre">np.array(15)</span></code>); it is now treated as the scalar it holds, as in <a class="reference internal" href="../reference/api/pandas.Series.clip.html#pandas.Series.clip" title="pandas.Series.clip"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.clip()</span></code></a> (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/72489">GH 72489</a>)</p></li>
 <li><p>Bug in <a class="reference internal" href="../reference/api/pandas.DataFrame.corr.html#pandas.DataFrame.corr" title="pandas.DataFrame.corr"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.corr()</span></code></a> silently computing the Pearson correlation when passed a nullable or pyarrow-backed array instead of a <code class="docutils literal notranslate"><span class="pre">method</span></code>; this now raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> pointing to <a class="reference internal" href="../reference/api/pandas.DataFrame.corrwith.html#pandas.DataFrame.corrwith" title="pandas.DataFrame.corrwith"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.corrwith()</span></code></a> (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/11260">GH 11260</a>)</p></li>
 <li><p>Bug in <a class="reference internal" href="../reference/api/pandas.DataFrame.idxmax.html#pandas.DataFrame.idxmax" title="pandas.DataFrame.idxmax"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.idxmax()</span></code></a> with a nullable <code class="docutils literal notranslate"><span class="pre">boolean</span></code> column containing missing values returning the first <code class="docutils literal notranslate"><span class="pre">False</span></code> row instead of the first <code class="docutils literal notranslate"><span class="pre">True</span></code> row (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/71833">GH 71833</a>)</p></li>
 <li><p>Bug in <a class="reference internal" href="../reference/api/pandas.Series.skew.html#pandas.Series.skew" title="pandas.Series.skew"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.skew()</span></code></a> and <a class="reference internal" href="../reference/api/pandas.Series.kurt.html#pandas.Series.kurt" title="pandas.Series.kurt"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.kurt()</span></code></a> (and their <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> counterparts) on <code class="docutils literal notranslate"><span class="pre">complex</span></code> data discarding the imaginary part; these now raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/43770">GH 43770</a>)</p></li>
@@ -1429,7 +1430,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 </section>
 <section id="contributors">
 <span id="whatsnew-320-contributors"></span><h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading">#</a></h2>
-<p>A total of 151 people contributed patches to this release.  People with a
+<p>A total of 152 people contributed patches to this release.  People with a
 “+” by their names contributed a patch for the first time.
 </p>
 <ul class="simple">
@@ -1576,6 +1577,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 <li><p>root</p></li>
 <li><p>sundeep8967 +</p></li>
 <li><p>susmita +</p></li>
+<li><p>swethakommuri +</p></li>
 <li><p>tamaki0575-cloud +</p></li>
 <li><p>tanveer-arch +</p></li>
 <li><p>tyalcin-ucsc +</p></li>
