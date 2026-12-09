@@ -614,7 +614,7 @@ decorate a class, providing the name of attribute to add. The class’s
 </div>
 <p>This can be a convenient way to extend pandas objects without subclassing them.
 If you write a custom accessor, make a pull request adding it to our
-<a class="reference external" href="https://pandas.pydata.org/community/ecosystem.html">ecosystem</a> page.</p>
+<a class="reference internal" href="../community/ecosystem.html"><span class="doc">ecosystem</span></a> page.</p>
 <p>We highly recommend validating the data in your accessor’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.
 In our <code class="docutils literal notranslate"><span class="pre">GeoAccessor</span></code>, we validate that the data contains the expected columns,
 raising an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> when the validation fails.
@@ -667,7 +667,7 @@ objects, they will be handled properly (i.e. not converted to an ndarray of
 objects). Many methods like <a class="reference internal" href="../reference/api/pandas.isna.html#pandas.isna" title="pandas.isna"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.isna()</span></code></a> will dispatch to the extension
 type’s implementation.</p>
 <p>If you’re building a library that implements the interface, please publicize it
-on <a class="reference external" href="https://pandas.pydata.org/community/ecosystem.html">the ecosystem page</a>.</p>
+on <a class="reference internal" href="../community/ecosystem.html"><span class="doc">the ecosystem page</span></a>.</p>
 <p>The interface consists of two classes.</p>
 <section id="extensiondtype">
 <h3><a class="reference internal" href="../reference/api/pandas.api.extensions.ExtensionDtype.html#pandas.api.extensions.ExtensionDtype" title="pandas.api.extensions.ExtensionDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionDtype</span></code></a><a class="headerlink" href="#extensiondtype" title="Link to this heading">#</a></h3>
@@ -778,8 +778,7 @@ pandas unboxes the <code class="docutils literal notranslate"><span class="pre">
 and re-boxes it if necessary.</p>
 <p>If applicable, we highly recommend that you implement <code class="docutils literal notranslate"><span class="pre">__array_ufunc__</span></code> in your
 extension array to avoid coercion to an ndarray. See
-<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.lib.mixins.NDArrayOperatorsMixin.html">the NumPy documentation</a>
-for an example.</p>
+<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.lib.mixins.NDArrayOperatorsMixin.html#numpy.lib.mixins.NDArrayOperatorsMixin" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.lib.mixins.NDArrayOperatorsMixin</span></code></a> for an example.</p>
 <p>As part of your implementation, we require that you defer to pandas when a pandas
 container (<a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>, <a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>) is detected in <code class="docutils literal notranslate"><span class="pre">inputs</span></code>.
 If any of those is present, you should return <code class="docutils literal notranslate"><span class="pre">NotImplemented</span></code>. pandas will take care of
