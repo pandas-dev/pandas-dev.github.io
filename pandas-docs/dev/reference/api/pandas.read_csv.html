@@ -655,7 +655,8 @@
 <span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_csv</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">filepath_or_buffer</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">delimiter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
@@ -702,7 +703,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">dtype_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/parsers/readers.py#L1397-L1973"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_csv" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/parsers/readers.py#L1402-L1984"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_csv" title="Link to this definition">#</a></dt>
 <dd><p>Read a comma-separated values (csv) file into DataFrame.</p>
 <p>Also supports optionally iterating or breaking of the file
 into chunks.</p>
@@ -711,7 +712,7 @@ into chunks.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>filepath_or_buffer</strong><span class="classifier">str, path object or file-like object</span></dt><dd><p>Any valid string path is acceptable. The string could be a URL. Valid
+<dt><strong>source</strong><span class="classifier">str, path object or file-like object</span></dt><dd><p>Any valid string path is acceptable. The string could be a URL. Valid
 URL schemes include http, ftp, s3, gs, and file. For file URLs, a host is
 expected. A local file could be: <a class="reference external" href="file://localhost/path/to/table.csv">file://localhost/path/to/table.csv</a>.</p>
 <p>Certain URL schemes may require additional packages. For example, S3
@@ -721,6 +722,9 @@ URLs require the <code class="docutils literal notranslate"><span class="pre">s3
 <p>By file-like object, we refer to objects with a <code class="docutils literal notranslate"><span class="pre">read()</span></code> method that
 accepts an optional size argument, such as a file handle (e.g. via
 builtin <code class="docutils literal notranslate"><span class="pre">open</span></code> function) or <code class="docutils literal notranslate"><span class="pre">StringIO</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>sep</strong><span class="classifier">str, default ‘,’</span></dt><dd><p>Character or regex pattern to treat as the delimiter. <code class="docutils literal notranslate"><span class="pre">sep=None</span></code> detects
 the separator from the first valid row of the file with Python’s builtin
@@ -938,7 +942,7 @@ See the <a class="reference external" href="https://pandas.pydata.org/docs/user_
 for more information on <code class="docutils literal notranslate"><span class="pre">iterator</span></code> and <code class="docutils literal notranslate"><span class="pre">chunksize</span></code>.</p>
 </dd>
 <dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly decompression of on-disk data.
-If ‘infer’ and ‘filepath_or_buffer’ is
+If ‘infer’ and ‘source’ is
 path-like, then detect compression from the following extensions: ‘.gz’,
 ‘.bz2’, ‘.zip’, ‘.xz’, ‘.zst’, ‘.tar’, ‘.tar.gz’, ‘.tar.xz’ or ‘.tar.bz2’
 (otherwise no compression).
@@ -1047,7 +1051,7 @@ regardless, use the <code class="docutils literal notranslate"><span class="pre"
 parameter to return the data in
 chunks. (Only valid with C parser).</p>
 </dd>
-<dt><strong>memory_map</strong><span class="classifier">bool, default False</span></dt><dd><p>If a filepath is provided for <code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code>, map the file object
+<dt><strong>memory_map</strong><span class="classifier">bool, default False</span></dt><dd><p>If a filepath is provided for <code class="docutils literal notranslate"><span class="pre">source</span></code>, map the file object
 directly onto memory and access the data directly from there. Using this
 option can improve performance because there is no longer any I/O overhead.</p>
 </dd>

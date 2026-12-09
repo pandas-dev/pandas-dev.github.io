@@ -655,7 +655,8 @@
 <span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_html</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">io</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">match</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.+'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">flavor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
@@ -678,7 +679,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/html.py#L1096-L1338"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_html" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/html.py#L1100-L1348"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_html" title="Link to this definition">#</a></dt>
 <dd><p>Read HTML tables into a <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> objects.</p>
 <p>This function requires one of the following libraries:
 <a class="reference external" href="https://lxml.de/">lxml</a>, <a class="reference external" href="https://github.com/html5lib/html5lib-python">html5lib</a>,
@@ -690,11 +691,14 @@ matching text content via a regular expression.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>io</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String path, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
+<dt><strong>source</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String path, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
 object implementing a string <code class="docutils literal notranslate"><span class="pre">read()</span></code> function.
 The string can represent a URL. Note that
 lxml only accepts the http, ftp and file url protocols. If you have a
 URL that starts with <code class="docutils literal notranslate"><span class="pre">'https'</span></code> you might try removing the <code class="docutils literal notranslate"><span class="pre">'s'</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">io</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>match</strong><span class="classifier">str or compiled regular expression, optional</span></dt><dd><p>The set of tables containing text matching this regex or string will be
 returned. Unless the HTML is extremely simple you will probably need to

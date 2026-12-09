@@ -655,7 +655,8 @@
 <span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_json</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">path_or_buf</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">orient</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">typ</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'frame'</span></span></em>,</dd>
@@ -676,7 +677,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'ujson'</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/json/_json.py#L642-L1030"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_json" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/json/_json.py#L649-L1043"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_json" title="Link to this definition">#</a></dt>
 <dd><p>Convert a JSON string to pandas object.</p>
 <p>This method reads JSON files or JSON-like data and converts them into pandas
 objects. It supports a variety of input formats, including line-delimited JSON,
@@ -686,7 +687,7 @@ the entire data into memory.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path_or_buf</strong><span class="classifier">a str path, path object or file-like object</span></dt><dd><p>Any valid string path is acceptable. The string could be a URL. Valid
+<dt><strong>source</strong><span class="classifier">a str path, path object or file-like object</span></dt><dd><p>Any valid string path is acceptable. The string could be a URL. Valid
 URL schemes include http, ftp, s3, and file. For file URLs, a host is
 expected. A local file could be:
 <code class="docutils literal notranslate"><span class="pre">file://localhost/path/to/table.json</span></code>.</p>
@@ -698,6 +699,9 @@ URLs require the <code class="docutils literal notranslate"><span class="pre">s3
 <p>By file-like object, we refer to objects with a <code class="docutils literal notranslate"><span class="pre">read()</span></code> method,
 such as a file handle (e.g. via builtin <code class="docutils literal notranslate"><span class="pre">open</span></code> function)
 or <code class="docutils literal notranslate"><span class="pre">StringIO</span></code>.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path_or_buf</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>orient</strong><span class="classifier">str, optional</span></dt><dd><p>Indication of expected JSON string format.
 Compatible JSON strings can be produced by <code class="docutils literal notranslate"><span class="pre">to_json()</span></code> with a
@@ -803,7 +807,7 @@ for more information on <code class="docutils literal notranslate"><span class="
 This can only be passed if <cite>lines=True</cite>.
 If this is None, the file will be read into memory all at once.</p>
 </dd>
-<dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly decompression of on-disk data. If ‘infer’ and ‘path_or_buf’ is
+<dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly decompression of on-disk data. If ‘infer’ and ‘source’ is
 path-like, then detect compression from the following extensions: ‘.gz’,
 ‘.bz2’, ‘.zip’, ‘.xz’, ‘.zst’, ‘.tar’, ‘.tar.gz’, ‘.tar.xz’ or ‘.tar.bz2’
 (otherwise no compression).

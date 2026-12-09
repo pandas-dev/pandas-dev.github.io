@@ -655,7 +655,8 @@
 <span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_hdf</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">path_or_buf</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'r'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
@@ -668,7 +669,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L382-L565"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_hdf" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/pytables.py#L383-L573"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_hdf" title="Link to this definition">#</a></dt>
 <dd><p>Read from the store, close it if we opened it.</p>
 <p>Retrieve pandas object stored in file, optionally based on where
 criteria. This function requires the
@@ -691,16 +692,19 @@ Loading pickled data received from untrusted sources can be unsafe.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path_or_buf</strong><span class="classifier">str, path object, pandas.HDFStore</span></dt><dd><p>Any valid string path is acceptable. Only supports the local file system,
+<dt><strong>source</strong><span class="classifier">str, path object, pandas.HDFStore</span></dt><dd><p>Any valid string path is acceptable. Only supports the local file system,
 remote URLs and file-like objects are not supported.</p>
 <p>If you want to pass in a path object, pandas accepts any
 <code class="docutils literal notranslate"><span class="pre">os.PathLike</span></code>.</p>
 <p>Alternatively, pandas accepts an open <code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.HDFStore</span></code> object.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path_or_buf</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>key</strong><span class="classifier">object, optional</span></dt><dd><p>The group identifier in the store. Can be omitted if the HDF file
 contains a single pandas object.</p>
 </dd>
-<dt><strong>mode</strong><span class="classifier">{‘r’, ‘r+’, ‘a’}, default ‘r’</span></dt><dd><p>Mode to use when opening the file. Ignored if path_or_buf is a
+<dt><strong>mode</strong><span class="classifier">{‘r’, ‘r+’, ‘a’}, default ‘r’</span></dt><dd><p>Mode to use when opening the file. Ignored if <code class="docutils literal notranslate"><span class="pre">source</span></code> is a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.HDFStore</span></code>. Default is ‘r’.</p>
 </dd>
 <dt><strong>errors</strong><span class="classifier">str, optional</span></dt><dd><p>Ignored. Strings are decoded with the error handler that was used

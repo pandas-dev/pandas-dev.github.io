@@ -714,7 +714,7 @@ with <code class="docutils literal notranslate"><span class="pre">from</span> <s
 <section id="basic">
 <h4>Basic<a class="headerlink" href="#basic" title="Link to this heading">#</a></h4>
 <dl>
-<dt>filepath_or_buffer<span class="classifier">various</span></dt><dd><p>Either a path to a file (a <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">pathlib.Path</span></code></a>)
+<dt>source<span class="classifier">various</span></dt><dd><p>Either a path to a file (a <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">pathlib.Path</span></code></a>)
 URL (including http, ftp, and S3
 locations), or any object with a <code class="docutils literal notranslate"><span class="pre">read()</span></code> method (such as an open file or
 <a class="reference external" href="https://docs.python.org/3/library/io.html#io.StringIO" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">StringIO</span></code></a>).</p>
@@ -885,7 +885,7 @@ Note that the entire file is read into a single <code class="docutils literal no
 use the <code class="docutils literal notranslate"><span class="pre">chunksize</span></code> or <code class="docutils literal notranslate"><span class="pre">iterator</span></code> parameter to return the data in chunks.
 (Only valid with C parser)</p>
 </dd>
-<dt>memory_map<span class="classifier">boolean, default False</span></dt><dd><p>If a filepath is provided for <code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code>, map the file object
+<dt>memory_map<span class="classifier">boolean, default False</span></dt><dd><p>If a filepath is provided for <code class="docutils literal notranslate"><span class="pre">source</span></code>, map the file object
 directly onto memory and access the data directly from there. Using this
 option can improve performance because there is no longer any I/O overhead.</p>
 </dd>
@@ -968,7 +968,7 @@ date strings, especially ones with timezone offsets.</p>
 <h4>Quoting, compression, and file format<a class="headerlink" href="#quoting-compression-and-file-format" title="Link to this heading">#</a></h4>
 <dl>
 <dt>compression<span class="classifier">{<code class="docutils literal notranslate"><span class="pre">'infer'</span></code>, <code class="docutils literal notranslate"><span class="pre">'gzip'</span></code>, <code class="docutils literal notranslate"><span class="pre">'bz2'</span></code>, <code class="docutils literal notranslate"><span class="pre">'zip'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xz'</span></code>, <code class="docutils literal notranslate"><span class="pre">'zstd'</span></code>, <code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">dict</span></code>}, default <code class="docutils literal notranslate"><span class="pre">'infer'</span></code></span></dt><dd><p>For on-the-fly decompression of on-disk data. If ‘infer’, then use gzip,
-bz2, zip, xz, or zstandard if <code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code> is path-like ending in ‘.gz’, ‘.bz2’,
+bz2, zip, xz, or zstandard if <code class="docutils literal notranslate"><span class="pre">source</span></code> is path-like ending in ‘.gz’, ‘.bz2’,
 ‘.zip’, ‘.xz’, ‘.zst’, respectively, and no decompression otherwise. If using ‘zip’,
 the ZIP file must contain only one data file to be read in.
 Set to <code class="docutils literal notranslate"><span class="pre">None</span></code> for no decompression. Can also be a dict with key <code class="docutils literal notranslate"><span class="pre">'method'</span></code>
@@ -2012,26 +2012,31 @@ too many fields will raise an error by default:</p>
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">144</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">StringIO</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:1973,</span> in <span class="ni">read_csv</span><span class="nt">(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1960</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1961</span>     <span class="n">dialect</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1962</span>     <span class="n">delimiter</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1969</span>     <span class="n">lineterminator</span><span class="o">=</span><span class="n">lineterminator</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1970</span> <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1971</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1973</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/util/_decorators.py:400,</span> in <span class="ni">deprecate_first_arg_keyword.&lt;locals&gt;.decorate.&lt;locals&gt;.wrapper</span><span class="nt">(*args, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">398</span>     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">klass</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">find_stack_level</span><span class="p">())</span>
+<span class="g g-Whitespace">    </span><span class="mi">399</span>     <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">old_arg_name</span><span class="p">))</span>
+<span class="ne">--&gt; </span><span class="mi">400</span> <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:453,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
-<span class="g g-Whitespace">    </span><span class="mi">450</span>     <span class="k">return</span> <span class="n">parser</span>
-<span class="g g-Whitespace">    </span><span class="mi">452</span> <span class="k">with</span> <span class="n">parser</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">453</span>     <span class="k">return</span> <span class="n">parser</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">nrows</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:1984,</span> in <span class="ni">read_csv</span><span class="nt">(source, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1971</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1972</span>     <span class="n">dialect</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1973</span>     <span class="n">delimiter</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1980</span>     <span class="n">lineterminator</span><span class="o">=</span><span class="n">lineterminator</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1981</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1982</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1984</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:3252,</span> in <span class="ni">TextFileReader.read</span><span class="nt">(self, nrows)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3250</span>     <span class="n">nrows</span> <span class="o">=</span> <span class="n">validate_integer</span><span class="p">(</span><span class="s2">"nrows"</span><span class="p">,</span> <span class="n">nrows</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3251</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">3252</span>     <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">row_offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_currow</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3253</span> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">3254</span>     <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:454,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
+<span class="g g-Whitespace">    </span><span class="mi">451</span>     <span class="k">return</span> <span class="n">parser</span>
+<span class="g g-Whitespace">    </span><span class="mi">453</span> <span class="k">with</span> <span class="n">parser</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">454</span>     <span class="k">return</span> <span class="n">parser</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">nrows</span><span class="p">)</span>
+
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:3286,</span> in <span class="ni">TextFileReader.read</span><span class="nt">(self, nrows)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3284</span>     <span class="n">nrows</span> <span class="o">=</span> <span class="n">validate_integer</span><span class="p">(</span><span class="s2">"nrows"</span><span class="p">,</span> <span class="n">nrows</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3285</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">3286</span>     <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">row_offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_currow</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3287</span> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">3288</span>     <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/base_parser.py:205,</span> in <span class="ni">ParserBase.read</span><span class="nt">(self, nrows, row_offset)</span>
 <span class="g g-Whitespace">    </span><span class="mi">198</span> <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nrows</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">row_offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
@@ -2116,33 +2121,38 @@ data that appear in some lines but not others:</p>
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">154</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">StringIO</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">usecols</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:1973,</span> in <span class="ni">read_csv</span><span class="nt">(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1960</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1961</span>     <span class="n">dialect</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1962</span>     <span class="n">delimiter</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1969</span>     <span class="n">lineterminator</span><span class="o">=</span><span class="n">lineterminator</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1970</span> <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1971</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1973</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/util/_decorators.py:400,</span> in <span class="ni">deprecate_first_arg_keyword.&lt;locals&gt;.decorate.&lt;locals&gt;.wrapper</span><span class="nt">(*args, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">398</span>     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">klass</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">find_stack_level</span><span class="p">())</span>
+<span class="g g-Whitespace">    </span><span class="mi">399</span>     <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">old_arg_name</span><span class="p">))</span>
+<span class="ne">--&gt; </span><span class="mi">400</span> <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:447,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
-<span class="g g-Whitespace">    </span><span class="mi">444</span>             <span class="k">return</span> <span class="n">result</span>
-<span class="g g-Whitespace">    </span><span class="mi">446</span> <span class="c1"># Create the parser.</span>
-<span class="ne">--&gt; </span><span class="mi">447</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">TextFileReader</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">449</span> <span class="k">if</span> <span class="n">chunksize</span> <span class="ow">or</span> <span class="n">iterator</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">450</span>     <span class="k">return</span> <span class="n">parser</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:1984,</span> in <span class="ni">read_csv</span><span class="nt">(source, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1971</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1972</span>     <span class="n">dialect</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1973</span>     <span class="n">delimiter</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1980</span>     <span class="n">lineterminator</span><span class="o">=</span><span class="n">lineterminator</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1981</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1982</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1984</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:2850,</span> in <span class="ni">TextFileReader.__init__</span><span class="nt">(self, f, engine, **kwds)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2847</span>     <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">"has_index_names"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwds</span><span class="p">[</span><span class="s2">"has_index_names"</span><span class="p">]</span>
-<span class="g g-Whitespace">   </span><span class="mi">2849</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="p">:</span> <span class="n">IOHandles</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">IOHandles</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-<span class="ne">-&gt; </span><span class="mi">2850</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_engine</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:448,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
+<span class="g g-Whitespace">    </span><span class="mi">445</span>             <span class="k">return</span> <span class="n">result</span>
+<span class="g g-Whitespace">    </span><span class="mi">447</span> <span class="c1"># Create the parser.</span>
+<span class="ne">--&gt; </span><span class="mi">448</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">TextFileReader</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">450</span> <span class="k">if</span> <span class="n">chunksize</span> <span class="ow">or</span> <span class="n">iterator</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">451</span>     <span class="k">return</span> <span class="n">parser</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:3165,</span> in <span class="ni">TextFileReader._make_engine</span><span class="nt">(self, f, engine)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3163</span>         <span class="k">assert</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>  <span class="c1"># rejected above for the c engine</span>
-<span class="g g-Whitespace">   </span><span class="mi">3164</span>         <span class="k">return</span> <span class="n">mapping</span><span class="p">[</span><span class="n">engine</span><span class="p">](</span><span class="bp">self</span><span class="o">.</span><span class="n">_sniff_delimiter</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">3165</span>     <span class="k">return</span> <span class="n">mapping</span><span class="p">[</span><span class="n">engine</span><span class="p">](</span><span class="n">f</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3166</span> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">3167</span>     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:2884,</span> in <span class="ni">TextFileReader.__init__</span><span class="nt">(self, f, engine, **kwds)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2881</span>     <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">"has_index_names"</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwds</span><span class="p">[</span><span class="s2">"has_index_names"</span><span class="p">]</span>
+<span class="g g-Whitespace">   </span><span class="mi">2883</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="p">:</span> <span class="n">IOHandles</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="n">IOHandles</span><span class="p">[</span><span class="nb">bytes</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="ne">-&gt; </span><span class="mi">2884</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_engine</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
+
+<span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/readers.py:3199,</span> in <span class="ni">TextFileReader._make_engine</span><span class="nt">(self, f, engine)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3197</span>         <span class="k">assert</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span>  <span class="c1"># rejected above for the c engine</span>
+<span class="g g-Whitespace">   </span><span class="mi">3198</span>         <span class="k">return</span> <span class="n">mapping</span><span class="p">[</span><span class="n">engine</span><span class="p">](</span><span class="bp">self</span><span class="o">.</span><span class="n">_sniff_delimiter</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">3199</span>     <span class="k">return</span> <span class="n">mapping</span><span class="p">[</span><span class="n">engine</span><span class="p">](</span><span class="n">f</span><span class="p">,</span> <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3200</span> <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">3201</span>     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/io/parsers/c_parser_wrapper.py:181,</span> in <span class="ni">CParserWrapper.__init__</span><span class="nt">(self, src, **kwds)</span>
 <span class="g g-Whitespace">    </span><span class="mi">174</span>         <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="p">[</span>
@@ -2588,7 +2598,7 @@ value will be an iterable object of type <code class="docutils literal notransla
 <span class="gp">   .....: </span>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
 <span class="gp">   .....: </span>        <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 <span class="gp">   .....: </span>
-<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7f0a593edcd0&gt;</span>
+<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7f48013de5d0&gt;</span>
 <span class="go">          0         1         2         3</span>
 <span class="go">0 -1.294524  0.413738  0.276662 -0.472035</span>
 <span class="go">1 -0.013960 -0.362543 -0.006154 -0.923061</span>
@@ -2736,7 +2746,7 @@ option unsupported by the pyarrow engine together with <code class="docutils lit
 into chunks and parses them in multiple threads, which can speed up reading
 considerably. This happens automatically when all of the following hold:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code> is a local, uncompressed file path</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> is a local, uncompressed file path</p></li>
 <li><p>the C engine is used (the default)</p></li>
 <li><p>the file’s data rows total at least 5 MB, excluding any header preamble</p></li>
 <li><p>more than one thread is in use – see <code class="docutils literal notranslate"><span class="pre">mode.max_threads</span></code> below, which
@@ -3113,7 +3123,7 @@ For example:</p>
 The parser will try to parse a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> if <code class="docutils literal notranslate"><span class="pre">typ</span></code> is not supplied or
 is <code class="docutils literal notranslate"><span class="pre">None</span></code>. To explicitly force <code class="docutils literal notranslate"><span class="pre">Series</span></code> parsing, pass <code class="docutils literal notranslate"><span class="pre">typ=series</span></code></p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">filepath_or_buffer</span></code> : a <strong>VALID</strong> JSON string or file handle / StringIO. The string could be
+<li><p><code class="docutils literal notranslate"><span class="pre">source</span></code> : a <strong>VALID</strong> JSON string or file handle / StringIO. The string could be
 a URL. Valid URL schemes include http, ftp, S3, and file. For file URLs, a host
 is expected. For instance, a local file could be
 file ://localhost/path/to/table.json</p></li>
@@ -5075,11 +5085,11 @@ See the <a class="reference internal" href="cookbook.html#cookbook-excel"><span 
 <p class="admonition-title">Note</p>
 <p>When <code class="docutils literal notranslate"><span class="pre">engine=None</span></code>, the following logic will be used to determine the engine:</p>
 <ul class="simple">
-<li><p>If <code class="docutils literal notranslate"><span class="pre">path_or_buffer</span></code> is an OpenDocument format (.odf, .ods, .odt),
+<li><p>If <code class="docutils literal notranslate"><span class="pre">source</span></code> is an OpenDocument format (.odf, .ods, .odt),
 then <a class="reference external" href="https://pypi.org/project/odfpy/">odf</a> will be used.</p></li>
-<li><p>Otherwise if <code class="docutils literal notranslate"><span class="pre">path_or_buffer</span></code> is an xls format, <code class="docutils literal notranslate"><span class="pre">xlrd</span></code> will be used
+<li><p>Otherwise if <code class="docutils literal notranslate"><span class="pre">source</span></code> is an xls format, <code class="docutils literal notranslate"><span class="pre">xlrd</span></code> will be used
 if installed (deprecated), and <code class="docutils literal notranslate"><span class="pre">calamine</span></code> otherwise.</p></li>
-<li><p>Otherwise if <code class="docutils literal notranslate"><span class="pre">path_or_buffer</span></code> is in xlsb format, <code class="docutils literal notranslate"><span class="pre">pyxlsb</span></code> will be used
+<li><p>Otherwise if <code class="docutils literal notranslate"><span class="pre">source</span></code> is in xlsb format, <code class="docutils literal notranslate"><span class="pre">pyxlsb</span></code> will be used
 if installed (deprecated), and <code class="docutils literal notranslate"><span class="pre">calamine</span></code> otherwise.</p></li>
 <li><p>Otherwise <code class="docutils literal notranslate"><span class="pre">openpyxl</span></code> will be used (deprecated default, see below).</p></li>
 </ul>
@@ -5973,65 +5983,70 @@ This format is specified by default when using <code class="docutils literal not
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">459</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_hdf</span><span class="p">(</span><span class="s2">"test_fixed.h5"</span><span class="p">,</span> <span class="s2">"df"</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="s2">"index&gt;5"</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:547,</span> in <span class="ni">read_hdf</span><span class="nt">(path_or_buf, key, mode, errors, where, start, stop, columns, iterator, chunksize, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">542</span>             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">543</span>                 <span class="s2">"key must be provided when HDF5 "</span>
-<span class="g g-Whitespace">    </span><span class="mi">544</span>                 <span class="s2">"file contains multiple datasets."</span>
-<span class="g g-Whitespace">    </span><span class="mi">545</span>             <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">546</span>     <span class="n">key</span> <span class="o">=</span> <span class="n">candidate_only_group</span><span class="o">.</span><span class="n">_v_pathname</span>
-<span class="ne">--&gt; </span><span class="mi">547</span> <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">548</span>     <span class="n">key</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">549</span>     <span class="n">where</span><span class="o">=</span><span class="n">where</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">550</span>     <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">551</span>     <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">552</span>     <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">553</span>     <span class="n">iterator</span><span class="o">=</span><span class="n">iterator</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">554</span>     <span class="n">chunksize</span><span class="o">=</span><span class="n">chunksize</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">555</span>     <span class="n">auto_close</span><span class="o">=</span><span class="n">auto_close</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">556</span> <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">557</span> <span class="n">read_succeeded</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="g g-Whitespace">    </span><span class="mi">558</span> <span class="k">return</span> <span class="n">result</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/util/_decorators.py:400,</span> in <span class="ni">deprecate_first_arg_keyword.&lt;locals&gt;.decorate.&lt;locals&gt;.wrapper</span><span class="nt">(*args, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">398</span>     <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span> <span class="n">klass</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">find_stack_level</span><span class="p">())</span>
+<span class="g g-Whitespace">    </span><span class="mi">399</span>     <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">old_arg_name</span><span class="p">))</span>
+<span class="ne">--&gt; </span><span class="mi">400</span> <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:1085,</span> in <span class="ni">HDFStore.select</span><span class="nt">(self, key, where, start, stop, columns, iterator, chunksize, auto_close)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1071</span> <span class="c1"># create the iterator</span>
-<span class="g g-Whitespace">   </span><span class="mi">1072</span> <span class="n">it</span> <span class="o">=</span> <span class="n">TableIterator</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">1073</span>     <span class="bp">self</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1074</span>     <span class="n">s</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1082</span>     <span class="n">auto_close</span><span class="o">=</span><span class="n">auto_close</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">1083</span> <span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">1085</span> <span class="k">return</span> <span class="n">it</span><span class="o">.</span><span class="n">get_result</span><span class="p">()</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:555,</span> in <span class="ni">read_hdf</span><span class="nt">(source, key, mode, errors, where, start, stop, columns, iterator, chunksize, **kwargs)</span>
+<span class="g g-Whitespace">    </span><span class="mi">550</span>             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">551</span>                 <span class="s2">"key must be provided when HDF5 "</span>
+<span class="g g-Whitespace">    </span><span class="mi">552</span>                 <span class="s2">"file contains multiple datasets."</span>
+<span class="g g-Whitespace">    </span><span class="mi">553</span>             <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">554</span>     <span class="n">key</span> <span class="o">=</span> <span class="n">candidate_only_group</span><span class="o">.</span><span class="n">_v_pathname</span>
+<span class="ne">--&gt; </span><span class="mi">555</span> <span class="n">result</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">556</span>     <span class="n">key</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">557</span>     <span class="n">where</span><span class="o">=</span><span class="n">where</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">558</span>     <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">559</span>     <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">560</span>     <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">561</span>     <span class="n">iterator</span><span class="o">=</span><span class="n">iterator</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">562</span>     <span class="n">chunksize</span><span class="o">=</span><span class="n">chunksize</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">563</span>     <span class="n">auto_close</span><span class="o">=</span><span class="n">auto_close</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">564</span> <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">565</span> <span class="n">read_succeeded</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="g g-Whitespace">    </span><span class="mi">566</span> <span class="k">return</span> <span class="n">result</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2702,</span> in <span class="ni">TableIterator.get_result</span><span class="nt">(self, coordinates)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2699</span>     <span class="n">where</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">where</span>
-<span class="g g-Whitespace">   </span><span class="mi">2701</span> <span class="c1"># directly return the result</span>
-<span class="ne">-&gt; </span><span class="mi">2702</span> <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2703</span> <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">2704</span> <span class="k">return</span> <span class="n">results</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:1093,</span> in <span class="ni">HDFStore.select</span><span class="nt">(self, key, where, start, stop, columns, iterator, chunksize, auto_close)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1079</span> <span class="c1"># create the iterator</span>
+<span class="g g-Whitespace">   </span><span class="mi">1080</span> <span class="n">it</span> <span class="o">=</span> <span class="n">TableIterator</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1081</span>     <span class="bp">self</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1082</span>     <span class="n">s</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">1090</span>     <span class="n">auto_close</span><span class="o">=</span><span class="n">auto_close</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1091</span> <span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1093</span> <span class="k">return</span> <span class="n">it</span><span class="o">.</span><span class="n">get_result</span><span class="p">()</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:1069,</span> in <span class="ni">HDFStore.select.&lt;locals&gt;.func</span><span class="nt">(_start, _stop, _where)</span>
-<span class="g g-Whitespace">   </span><span class="mi">1068</span> <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">_start</span><span class="p">,</span> <span class="n">_stop</span><span class="p">,</span> <span class="n">_where</span><span class="p">):</span>
-<span class="ne">-&gt; </span><span class="mi">1069</span>     <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">_start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">_stop</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">_where</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2710,</span> in <span class="ni">TableIterator.get_result</span><span class="nt">(self, coordinates)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2707</span>     <span class="n">where</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">where</span>
+<span class="g g-Whitespace">   </span><span class="mi">2709</span> <span class="c1"># directly return the result</span>
+<span class="ne">-&gt; </span><span class="mi">2710</span> <span class="n">results</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">func</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2711</span> <span class="bp">self</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="g g-Whitespace">   </span><span class="mi">2712</span> <span class="k">return</span> <span class="n">results</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:4240,</span> in <span class="ni">BlockManagerFixed.read</span><span class="nt">(self, where, columns, start, stop)</span>
-<span class="g g-Whitespace">   </span><span class="mi">4232</span> <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">4233</span>     <span class="bp">self</span><span class="p">,</span>
-<span class="g g-Whitespace">   </span><span class="mi">4234</span>     <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">4238</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">4239</span>     <span class="c1"># start, stop applied to rows, so 0th axis only</span>
-<span class="ne">-&gt; </span><span class="mi">4240</span>     <span class="bp">self</span><span class="o">.</span><span class="n">validate_read</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">4241</span>     <span class="n">select_axis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">obj_type</span><span class="p">()</span><span class="o">.</span><span class="n">_get_block_manager_axis</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">4243</span>     <span class="n">axes</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:1077,</span> in <span class="ni">HDFStore.select.&lt;locals&gt;.func</span><span class="nt">(_start, _stop, _where)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1076</span> <span class="k">def</span><span class="w"> </span><span class="nf">func</span><span class="p">(</span><span class="n">_start</span><span class="p">,</span> <span class="n">_stop</span><span class="p">,</span> <span class="n">_where</span><span class="p">):</span>
+<span class="ne">-&gt; </span><span class="mi">1077</span>     <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">_start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">_stop</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">_where</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:3734,</span> in <span class="ni">GenericFixed.validate_read</span><span class="nt">(self, columns, where)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3729</span>     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">3730</span>         <span class="s2">"cannot pass a column specification when reading "</span>
-<span class="g g-Whitespace">   </span><span class="mi">3731</span>         <span class="s2">"a Fixed format store. this store must be selected in its entirety"</span>
-<span class="g g-Whitespace">   </span><span class="mi">3732</span>     <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">3733</span> <span class="k">if</span> <span class="n">where</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">3734</span>     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">3735</span>         <span class="s2">"cannot pass a where specification when reading "</span>
-<span class="g g-Whitespace">   </span><span class="mi">3736</span>         <span class="s2">"from a Fixed format store. this store must be selected in its entirety"</span>
-<span class="g g-Whitespace">   </span><span class="mi">3737</span>     <span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:4248,</span> in <span class="ni">BlockManagerFixed.read</span><span class="nt">(self, where, columns, start, stop)</span>
+<span class="g g-Whitespace">   </span><span class="mi">4240</span> <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">4241</span>     <span class="bp">self</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">4242</span>     <span class="n">where</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>   <span class="mi">4246</span> <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DataFrame</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">4247</span>     <span class="c1"># start, stop applied to rows, so 0th axis only</span>
+<span class="ne">-&gt; </span><span class="mi">4248</span>     <span class="bp">self</span><span class="o">.</span><span class="n">validate_read</span><span class="p">(</span><span class="n">columns</span><span class="p">,</span> <span class="n">where</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">4249</span>     <span class="n">select_axis</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">obj_type</span><span class="p">()</span><span class="o">.</span><span class="n">_get_block_manager_axis</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">4251</span>     <span class="n">axes</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:3742,</span> in <span class="ni">GenericFixed.validate_read</span><span class="nt">(self, columns, where)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3737</span>     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">3738</span>         <span class="s2">"cannot pass a column specification when reading "</span>
+<span class="g g-Whitespace">   </span><span class="mi">3739</span>         <span class="s2">"a Fixed format store. this store must be selected in its entirety"</span>
+<span class="g g-Whitespace">   </span><span class="mi">3740</span>     <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">3741</span> <span class="k">if</span> <span class="n">where</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">3742</span>     <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">3743</span>         <span class="s2">"cannot pass a where specification when reading "</span>
+<span class="g g-Whitespace">   </span><span class="mi">3744</span>         <span class="s2">"from a Fixed format store. this store must be selected in its entirety"</span>
+<span class="g g-Whitespace">   </span><span class="mi">3745</span>     <span class="p">)</span>
 
 <span class="ne">TypeError</span>: cannot pass a where specification when reading from a Fixed format store. this store must be selected in its entirety
 </pre></div>
@@ -6169,33 +6184,33 @@ will yield a tuple for each group key along with the relative keys of its conten
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">476</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">store</span><span class="o">.</span><span class="n">foo</span><span class="o">.</span><span class="n">bar</span><span class="o">.</span><span class="n">bah</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:733,</span> in <span class="ni">HDFStore.__getattr__</span><span class="nt">(self, name)</span>
-<span class="g g-Whitespace">    </span><span class="mi">731</span><span class="w"> </span><span class="sd">"""allow attribute access to get stores"""</span>
-<span class="g g-Whitespace">    </span><span class="mi">732</span> <span class="k">try</span><span class="p">:</span>
-<span class="ne">--&gt; </span><span class="mi">733</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">734</span> <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="n">ClosedFileError</span><span class="p">):</span>
-<span class="g g-Whitespace">    </span><span class="mi">735</span>     <span class="k">pass</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:741,</span> in <span class="ni">HDFStore.__getattr__</span><span class="nt">(self, name)</span>
+<span class="g g-Whitespace">    </span><span class="mi">739</span><span class="w"> </span><span class="sd">"""allow attribute access to get stores"""</span>
+<span class="g g-Whitespace">    </span><span class="mi">740</span> <span class="k">try</span><span class="p">:</span>
+<span class="ne">--&gt; </span><span class="mi">741</span>     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">742</span> <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="n">ClosedFileError</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">743</span>     <span class="k">pass</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:986,</span> in <span class="ni">HDFStore.get</span><span class="nt">(self, key)</span>
-<span class="g g-Whitespace">    </span><span class="mi">984</span> <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">985</span>     <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No object named </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> in the file"</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">986</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:994,</span> in <span class="ni">HDFStore.get</span><span class="nt">(self, key)</span>
+<span class="g g-Whitespace">    </span><span class="mi">992</span> <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">993</span>     <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No object named </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> in the file"</span><span class="p">)</span>
+<span class="ne">--&gt; </span><span class="mi">994</span> <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2511,</span> in <span class="ni">HDFStore._read_group</span><span class="nt">(self, group)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2510</span> <span class="k">def</span><span class="w"> </span><span class="nf">_read_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">Node</span><span class="p">):</span>
-<span class="ne">-&gt; </span><span class="mi">2511</span>     <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_storer</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2512</span>     <span class="n">s</span><span class="o">.</span><span class="n">infer_axes</span><span class="p">()</span>
-<span class="g g-Whitespace">   </span><span class="mi">2513</span>     <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2519,</span> in <span class="ni">HDFStore._read_group</span><span class="nt">(self, group)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2518</span> <span class="k">def</span><span class="w"> </span><span class="nf">_read_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">Node</span><span class="p">):</span>
+<span class="ne">-&gt; </span><span class="mi">2519</span>     <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_storer</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2520</span>     <span class="n">s</span><span class="o">.</span><span class="n">infer_axes</span><span class="p">()</span>
+<span class="g g-Whitespace">   </span><span class="mi">2521</span>     <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2374,</span> in <span class="ni">HDFStore._create_storer</span><span class="nt">(self, group, format, value, encoding, errors)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2372</span>         <span class="n">tt</span> <span class="o">=</span> <span class="s2">"generic_table"</span>
-<span class="g g-Whitespace">   </span><span class="mi">2373</span>     <span class="k">else</span><span class="p">:</span>
-<span class="ne">-&gt; </span><span class="mi">2374</span>         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
-<span class="g g-Whitespace">   </span><span class="mi">2375</span>             <span class="s2">"cannot create a storer if the object is not existing "</span>
-<span class="g g-Whitespace">   </span><span class="mi">2376</span>             <span class="s2">"nor a value are passed"</span>
-<span class="g g-Whitespace">   </span><span class="mi">2377</span>         <span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">2378</span> <span class="k">else</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">2379</span>     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Series</span><span class="p">):</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/io/pytables.py:2382,</span> in <span class="ni">HDFStore._create_storer</span><span class="nt">(self, group, format, value, encoding, errors)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2380</span>         <span class="n">tt</span> <span class="o">=</span> <span class="s2">"generic_table"</span>
+<span class="g g-Whitespace">   </span><span class="mi">2381</span>     <span class="k">else</span><span class="p">:</span>
+<span class="ne">-&gt; </span><span class="mi">2382</span>         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">2383</span>             <span class="s2">"cannot create a storer if the object is not existing "</span>
+<span class="g g-Whitespace">   </span><span class="mi">2384</span>             <span class="s2">"nor a value are passed"</span>
+<span class="g g-Whitespace">   </span><span class="mi">2385</span>         <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">2386</span> <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">2387</span>     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Series</span><span class="p">):</span>
 
 <span class="ne">TypeError</span>: cannot create a storer if the object is not existing nor a value are passed
 </pre></div>

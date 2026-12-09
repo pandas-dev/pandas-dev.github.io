@@ -652,7 +652,7 @@
 <h1>pandas.read_orc<a class="headerlink" href="#pandas-read-orc" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="pandas.read_orc">
-<span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_orc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filesystem</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/orc.py#L43-L156"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_orc" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_orc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">/</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filesystem</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/orc.py#L47-L166"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_orc" title="Link to this definition">#</a></dt>
 <dd><p>Load an ORC object from the file path, returning a DataFrame.</p>
 <p>This function requires the <a class="reference external" href="https://arrow.apache.org/docs/python/">pyarrow</a>
 library.</p>
@@ -664,7 +664,7 @@ and supports different data type backends, including <cite>numpy_nullable</cite>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
+<dt><strong>source</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
 object implementing a binary <code class="docutils literal notranslate"><span class="pre">read()</span></code> function. The string could be a URL.
 Valid URL schemes include http, ftp, s3, and file. For file URLs, a host is
 expected. A local file could be:
@@ -672,6 +672,9 @@ expected. A local file could be:
 <p>Certain URL schemes may require additional packages. For example, S3
 URLs require the <code class="docutils literal notranslate"><span class="pre">s3fs</span></code> library. See
 <a class="reference internal" href="../../getting_started/install.html#install-optional-dependencies"><span class="std std-ref">Optional dependencies</span></a> for a full list.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>columns</strong><span class="classifier">list, default None</span></dt><dd><p>If not None, only these columns will be read from the file.
 Output always follows the ordering of the file and not the columns list.
@@ -725,7 +728,7 @@ is as follows:</p>
 <p class="rubric">Notes</p>
 <p>Before using this function you should read the <a class="reference internal" href="../../user_guide/io.html#io-orc"><span class="std std-ref">user guide about ORC</span></a>
 and <a class="reference internal" href="../../getting_started/install.html#install-warn-orc"><span class="std std-ref">install optional dependencies</span></a>.</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">path</span></code> is a URI scheme pointing to a local or remote file (e.g. “s3://”),
+<p>If <code class="docutils literal notranslate"><span class="pre">source</span></code> is a URI scheme pointing to a local or remote file (e.g. “s3://”),
 a <code class="docutils literal notranslate"><span class="pre">pyarrow.fs</span></code> filesystem will be attempted to read the file. You can also pass a
 pyarrow or fsspec filesystem object into the filesystem keyword to override this
 behavior.</p>

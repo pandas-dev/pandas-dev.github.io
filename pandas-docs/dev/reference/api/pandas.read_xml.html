@@ -655,7 +655,8 @@
 <span class="sig-prename descclassname"><span class="pre">pandas.</span></span><span class="sig-name descname"><span class="pre">read_xml</span></span><span class="sig-paren">(</span>
 
 <dl>
-<dd><em class="sig-param"><span class="n"><span class="pre">path_or_buffer</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">xpath</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'./*'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">namespaces</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
@@ -674,7 +675,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">dtype_backend</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/xml.py#L868-L1230"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_xml" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/xml.py#L872-L1240"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_xml" title="Link to this definition">#</a></dt>
 <dd><p>Read XML document into a <a class="reference internal" href="pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> object.</p>
 <p>This function parses an XML document from a file path, URL, or string buffer,
 and returns the content as a DataFrame. Nodes are selected using an XPath
@@ -688,13 +689,16 @@ from trusted sources.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl>
-<dt><strong>path_or_buffer</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String path, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
+<dt><strong>source</strong><span class="classifier">str, path object, or file-like object</span></dt><dd><p>String path, path object (implementing <code class="docutils literal notranslate"><span class="pre">os.PathLike[str]</span></code>), or file-like
 object implementing a <code class="docutils literal notranslate"><span class="pre">read()</span></code> function. The string can be a path.
 The string can further be a URL. Valid URL schemes
 include http, ftp, s3, and file.</p>
 <p>Certain URL schemes may require additional packages. For example, S3
 URLs require the <code class="docutils literal notranslate"><span class="pre">s3fs</span></code> library. See
 <a class="reference internal" href="../../getting_started/install.html#install-optional-dependencies"><span class="std std-ref">Optional dependencies</span></a> for a full list.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Renamed from <code class="docutils literal notranslate"><span class="pre">path_or_buffer</span></code>. Passing it by keyword is deprecated.</p>
+</div>
 </dd>
 <dt><strong>xpath</strong><span class="classifier">str, optional, default ‘./*’</span></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">XPath</span></code> to parse required set of nodes for migration to
 <a class="reference internal" href="pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>.``XPath`` should return a collection of elements
@@ -767,7 +771,7 @@ efficient method should be used for very large XML files (500MB, 1GB, or 5GB+).
 For example, <code class="docutils literal notranslate"><span class="pre">{&quot;row_element&quot;:</span> <span class="pre">[&quot;child_elem&quot;,</span> <span class="pre">&quot;attr&quot;,</span> <span class="pre">&quot;grandchild_elem&quot;]}</span></code>.</p>
 </dd>
 <dt><strong>compression</strong><span class="classifier">str or dict, default ‘infer’</span></dt><dd><p>For on-the-fly decompression of on-disk data. If ‘infer’ and
-‘path_or_buffer’ is path-like, then detect compression from the
+‘source’ is path-like, then detect compression from the
 following extensions: ‘.gz’, ‘.bz2’, ‘.zip’, ‘.xz’, ‘.zst’, ‘.tar’,
 ‘.tar.gz’, ‘.tar.xz’ or ‘.tar.bz2’ (otherwise no compression).
 If using ‘zip’ or ‘tar’, the ZIP file must contain only one data
