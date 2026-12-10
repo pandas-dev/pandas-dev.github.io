@@ -846,10 +846,13 @@
 <h1>pandas.MultiIndex.from_product<a class="headerlink" href="#pandas-multiindex-from-product" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.MultiIndex.from_product">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">MultiIndex.</span></span><span class="sig-name descname"><span class="pre">from_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sortorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/indexes/multi.py#L627-L690"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.MultiIndex.from_product" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">MultiIndex.</span></span><span class="sig-name descname"><span class="pre">from_product</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterables</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sortorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/indexes/multi.py#L637-L705"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.MultiIndex.from_product" title="Link to this definition">#</a></dt>
 <dd><p>Make a MultiIndex from the cartesian product of multiple iterables.</p>
 <p>This method generates a MultiIndex containing all combinations of the
 input iterables, similar to computing the cartesian product.</p>
+<p>Each level holds the unique values of the corresponding iterable, sorted
+when possible and excluding missing values. A Categorical keeps its
+categories, in their order.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -858,8 +861,9 @@ that compare equal (e.g. <code class="docutils literal notranslate"><span class=
 into a single label; the first occurrence determines the value
 stored in the level.</p>
 </dd>
-<dt><strong>sortorder</strong><span class="classifier">int or None</span></dt><dd><p>Level of sortedness (must be lexicographically sorted by that
-level).</p>
+<dt><strong>sortorder</strong><span class="classifier">int or None</span></dt><dd><p>Number of leading levels whose codes are lexicographically sorted.
+It does not sort the data. Leave as None to infer it from the data;
+a value that does not match the data can raise or give wrong results.</p>
 </dd>
 <dt><strong>names</strong><span class="classifier">list / sequence of str, optional</span></dt><dd><p>Names for the levels in the index.
 If not explicitly provided, names will be inferred from the
