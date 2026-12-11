@@ -957,7 +957,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'w'</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L2366-L2740"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_json" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/generic.py#L2366-L2746"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.Series.to_json" title="Link to this definition">#</a></dt>
 <dd><p>Convert the object to a JSON string.</p>
 <p>Note NaN’s and None will be converted to null and datetime objects
 will be converted to UNIX timestamps.</p>
@@ -1019,9 +1019,15 @@ the default is ‘epoch’.</p>
 version, please use ‘iso’ instead.</p>
 </div>
 </dd>
-<dt><strong>double_precision</strong><span class="classifier">int, default 10</span></dt><dd><p>The number of decimal places to use when encoding
+<dt><strong>double_precision</strong><span class="classifier">int or None, default 10</span></dt><dd><p>The number of decimal places to use when encoding
 floating point values. The possible maximal value is 15.
-Passing double_precision greater than 15 will raise a ValueError.</p>
+Passing double_precision greater than 15 will raise a ValueError.
+If None, floating point values are written with the shortest
+representation that round-trips exactly; float16 values are
+written with the shortest representation as float32.</p>
+<div class="versionchanged">
+<p><span class="versionmodified changed">Changed in version 3.2.0: </span>Added support for None.</p>
+</div>
 </dd>
 <dt><strong>force_ascii</strong><span class="classifier">bool, default True</span></dt><dd><p>Force encoded string to be ASCII.</p>
 </dd>
