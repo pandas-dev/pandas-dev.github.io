@@ -618,11 +618,11 @@ a tremendous amount of new functionality for manipulating time series data.</p>
 <span class="go">               '2018-01-01 02:00:00+00:00'],</span>
 <span class="go">              dtype='datetime64[us, UTC]', freq='h')</span>
 
-<span class="gp">In [8]: </span><span class="n">dti</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Pacific"</span><span class="p">)</span>
+<span class="gp">In [8]: </span><span class="n">dti</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/Los_Angeles"</span><span class="p">)</span>
 <span class="gh">Out[8]: </span>
 <span class="go">DatetimeIndex(['2017-12-31 16:00:00-08:00', '2017-12-31 17:00:00-08:00',</span>
 <span class="go">               '2017-12-31 18:00:00-08:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Pacific]', freq='h')</span>
+<span class="go">              dtype='datetime64[us, America/Los_Angeles]', freq='h')</span>
 </pre></div>
 </div>
 <p>Resampling or converting a time series to a particular frequency</p>
@@ -1088,13 +1088,13 @@ available units are listed on the documentation for <a class="reference internal
 with the <code class="docutils literal notranslate"><span class="pre">tz</span></code> argument specified will raise a ValueError. If you have
 epochs in wall time in another timezone, you can read the epochs
 as timezone-naive timestamps and then localize to the appropriate timezone:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [66]: </span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="mi">1262347200000000000</span><span class="p">)</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Pacific"</span><span class="p">)</span>
-<span class="gh">Out[66]: </span><span class="go">Timestamp('2010-01-01 12:00:00-0800', tz='US/Pacific')</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [66]: </span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="mi">1262347200000000000</span><span class="p">)</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/Los_Angeles"</span><span class="p">)</span>
+<span class="gh">Out[66]: </span><span class="go">Timestamp('2010-01-01 12:00:00-0800', tz='America/Los_Angeles')</span>
 
-<span class="gp">In [67]: </span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([</span><span class="mi">1262347200000000000</span><span class="p">])</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Pacific"</span><span class="p">)</span>
+<span class="gp">In [67]: </span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([</span><span class="mi">1262347200000000000</span><span class="p">])</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/Los_Angeles"</span><span class="p">)</span>
 <span class="gh">Out[67]: </span>
-<span class="go">DatetimeIndex(['2010-01-01 12:00:00-08:00'], dtype='datetime64[ns, US/Pacific]',</span>
-<span class="go">              freq=None)</span>
+<span class="go">DatetimeIndex(['2010-01-01 12:00:00-08:00'],</span>
+<span class="go">              dtype='datetime64[ns, America/Los_Angeles]', freq=None)</span>
 </pre></div>
 </div>
 <div class="admonition note">
@@ -1702,7 +1702,7 @@ time for the month:</p>
 </pre></div>
 </div>
 <p>Slicing with string indexing also honors UTC offset.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [134]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([</span><span class="s2">"2019-01-01"</span><span class="p">],</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"US/Pacific"</span><span class="p">))</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [134]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span><span class="mi">0</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([</span><span class="s2">"2019-01-01"</span><span class="p">],</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/Los_Angeles"</span><span class="p">))</span>
 
 <span class="gp">In [135]: </span><span class="n">df</span>
 <span class="gh">Out[135]: </span>
@@ -3443,7 +3443,7 @@ or calendars with additional rules.</p>
 <span class="gp">In [315]: </span><span class="n">cal</span><span class="o">.</span><span class="n">rules</span>
 <span class="gh">Out[315]: </span>
 <span class="go">[Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f5e4380c720&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x772958054720&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 
 <span class="gp">In [316]: </span><span class="n">new_cal</span> <span class="o">=</span> <span class="n">HolidayCalendarFactory</span><span class="p">(</span><span class="s2">"NewExampleCalendar"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="n">USLaborDay</span><span class="p">)</span>
@@ -3452,7 +3452,7 @@ or calendars with additional rules.</p>
 <span class="gh">Out[317]: </span>
 <span class="go">[Holiday: Labor Day (month=9, day=1, offset=&lt;DateOffset: weekday=MO(+1)&gt;),</span>
 <span class="go"> Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f5e4380c720&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x772958054720&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 </pre></div>
 </div>
@@ -4810,18 +4810,18 @@ zones objects explicitly first.</p>
 </div>
 <p>To convert a time zone aware pandas object from one time zone to another,
 you can use the <code class="docutils literal notranslate"><span class="pre">tz_convert</span></code> method.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [507]: </span><span class="n">rng_zi</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [507]: </span><span class="n">rng_zi</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 <span class="gh">Out[507]: </span>
 <span class="go">DatetimeIndex(['2012-03-05 19:00:00-05:00', '2012-03-06 19:00:00-05:00',</span>
 <span class="go">               '2012-03-07 19:00:00-05:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Eastern]', freq=None)</span>
+<span class="go">              dtype='datetime64[us, America/New_York]', freq=None)</span>
 </pre></div>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Be wary of conversions between time zone libraries. For some time zones,
 different libraries may have different definitions of the zone. This is more
-of a problem for unusual time zones than for ‘standard’ zones like <code class="docutils literal notranslate"><span class="pre">US/Eastern</span></code>.</p>
+of a problem for unusual time zones than for ‘standard’ zones like <code class="docutils literal notranslate"><span class="pre">America/New_York</span></code>.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -4840,12 +4840,12 @@ offset from UTC may be changed by the respective government.</p>
 <a class="reference internal" href="../reference/api/pandas.DatetimeIndex.html#pandas.DatetimeIndex" title="pandas.DatetimeIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatetimeIndex</span></code></a> or <a class="reference internal" href="../reference/api/pandas.Timestamp.html#pandas.Timestamp" title="pandas.Timestamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timestamp</span></code></a> will have their fields (day, hour, minute, etc.)
 localized to the time zone. However, timestamps with the same UTC value are
 still considered to be equal even if they are in different time zones:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [508]: </span><span class="n">rng_eastern</span> <span class="o">=</span> <span class="n">rng_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [508]: </span><span class="n">rng_eastern</span> <span class="o">=</span> <span class="n">rng_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 
 <span class="gp">In [509]: </span><span class="n">rng_berlin</span> <span class="o">=</span> <span class="n">rng_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"Europe/Berlin"</span><span class="p">)</span>
 
 <span class="gp">In [510]: </span><span class="n">rng_eastern</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-<span class="gh">Out[510]: </span><span class="go">Timestamp('2012-03-07 19:00:00-0500', tz='US/Eastern')</span>
+<span class="gh">Out[510]: </span><span class="go">Timestamp('2012-03-07 19:00:00-0500', tz='America/New_York')</span>
 
 <span class="gp">In [511]: </span><span class="n">rng_berlin</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
 <span class="gh">Out[511]: </span><span class="go">Timestamp('2012-03-08 01:00:00+0100', tz='Europe/Berlin')</span>
@@ -4858,7 +4858,7 @@ still considered to be equal even if they are in different time zones:</p>
 <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, aligning the data on the UTC timestamps:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [513]: </span><span class="n">ts_utc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"UTC"</span><span class="p">))</span>
 
-<span class="gp">In [514]: </span><span class="n">eastern</span> <span class="o">=</span> <span class="n">ts_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<span class="gp">In [514]: </span><span class="n">eastern</span> <span class="o">=</span> <span class="n">ts_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 
 <span class="gp">In [515]: </span><span class="n">berlin</span> <span class="o">=</span> <span class="n">ts_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"Europe/Berlin"</span><span class="p">)</span>
 
@@ -4881,13 +4881,13 @@ still considered to be equal even if they are in different time zones:</p>
 <p>To remove time zone information, use <code class="docutils literal notranslate"><span class="pre">tz_localize(None)</span></code> or <code class="docutils literal notranslate"><span class="pre">tz_convert(None)</span></code>.
 <code class="docutils literal notranslate"><span class="pre">tz_localize(None)</span></code> will remove the time zone yielding the local time representation.
 <code class="docutils literal notranslate"><span class="pre">tz_convert(None)</span></code> will remove the time zone after converting to UTC time.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [519]: </span><span class="n">didx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2014-08-01 09:00"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"h"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [519]: </span><span class="n">didx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2014-08-01 09:00"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"h"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 
 <span class="gp">In [520]: </span><span class="n">didx</span>
 <span class="gh">Out[520]: </span>
 <span class="go">DatetimeIndex(['2014-08-01 09:00:00-04:00', '2014-08-01 10:00:00-04:00',</span>
 <span class="go">               '2014-08-01 11:00:00-04:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Eastern]', freq='h')</span>
+<span class="go">              dtype='datetime64[us, America/New_York]', freq='h')</span>
 
 <span class="gp">In [521]: </span><span class="n">didx</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 <span class="gh">Out[521]: </span>
@@ -4961,11 +4961,11 @@ twice within one day (“clocks fall back”). The following options are availab
 </pre></div>
 </div>
 <p>This will fail as there are ambiguous times (<code class="docutils literal notranslate"><span class="pre">'11/06/2011</span> <span class="pre">01:00'</span></code>)</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [527]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'US/Eastern'</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [527]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'America/New_York'</span><span class="p">)</span>
 <span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">527</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'US/Eastern'</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s1">'America/New_York'</span><span class="p">)</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/datetimes.py:1763,</span> in <span class="ni">DatetimeIndex.tz_localize</span><span class="nt">(self, tz, ambiguous, nonexistent)</span>
 <span class="g g-Whitespace">   </span><span class="mi">1622</span><span class="w"> </span><span class="sd">"""</span>
@@ -5007,23 +5007,23 @@ twice within one day (“clocks fall back”). The following options are availab
 </pre></div>
 </div>
 <p>Handle these ambiguous times by specifying the following.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [528]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="s2">"infer"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [528]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="s2">"infer"</span><span class="p">)</span>
 <span class="gh">Out[528]: </span>
 <span class="go">DatetimeIndex(['2011-11-06 00:00:00-04:00', '2011-11-06 01:00:00-04:00',</span>
 <span class="go">               '2011-11-06 01:00:00-05:00', '2011-11-06 02:00:00-05:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Eastern]', freq=None)</span>
+<span class="go">              dtype='datetime64[us, America/New_York]', freq=None)</span>
 
-<span class="gp">In [529]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="s2">"NaT"</span><span class="p">)</span>
+<span class="gp">In [529]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="s2">"NaT"</span><span class="p">)</span>
 <span class="gh">Out[529]: </span>
 <span class="go">DatetimeIndex(['2011-11-06 00:00:00-04:00', 'NaT', 'NaT',</span>
 <span class="go">               '2011-11-06 02:00:00-05:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Eastern]', freq=None)</span>
+<span class="go">              dtype='datetime64[us, America/New_York]', freq=None)</span>
 
-<span class="gp">In [530]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
+<span class="gp">In [530]: </span><span class="n">rng_hourly</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">,</span> <span class="n">ambiguous</span><span class="o">=</span><span class="p">[</span><span class="kc">True</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">])</span>
 <span class="gh">Out[530]: </span>
 <span class="go">DatetimeIndex(['2011-11-06 00:00:00-04:00', '2011-11-06 01:00:00-04:00',</span>
 <span class="go">               '2011-11-06 01:00:00-05:00', '2011-11-06 02:00:00-05:00'],</span>
-<span class="go">              dtype='datetime64[us, US/Eastern]', freq=None)</span>
+<span class="go">              dtype='datetime64[us, America/New_York]', freq=None)</span>
 </pre></div>
 </div>
 </section>
@@ -5140,25 +5140,25 @@ represented with a dtype of <code class="docutils literal notranslate"><span cla
 </div>
 <p>A <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> with a time zone <strong>aware</strong> values is
 represented with a dtype of <code class="docutils literal notranslate"><span class="pre">datetime64[us,</span> <span class="pre">tz]</span></code> where <code class="docutils literal notranslate"><span class="pre">tz</span></code> is the time zone</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [540]: </span><span class="n">s_aware</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"US/Eastern"</span><span class="p">))</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [540]: </span><span class="n">s_aware</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/New_York"</span><span class="p">))</span>
 
 <span class="gp">In [541]: </span><span class="n">s_aware</span>
 <span class="gh">Out[541]: </span>
 <span class="go">0   2013-01-01 00:00:00-05:00</span>
 <span class="go">1   2013-01-02 00:00:00-05:00</span>
 <span class="go">2   2013-01-03 00:00:00-05:00</span>
-<span class="go">dtype: datetime64[us, US/Eastern]</span>
+<span class="go">dtype: datetime64[us, America/New_York]</span>
 </pre></div>
 </div>
 <p>Both of these <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> time zone information
 can be manipulated via the <code class="docutils literal notranslate"><span class="pre">.dt</span></code> accessor, see <a class="reference internal" href="basics.html#basics-dt-accessors"><span class="std std-ref">the dt accessor section</span></a>.</p>
 <p>For example, to localize and convert a naive stamp to time zone aware.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [542]: </span><span class="n">s_naive</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [542]: </span><span class="n">s_naive</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 <span class="gh">Out[542]: </span>
 <span class="go">0   2012-12-31 19:00:00-05:00</span>
 <span class="go">1   2013-01-01 19:00:00-05:00</span>
 <span class="go">2   2013-01-02 19:00:00-05:00</span>
-<span class="go">dtype: datetime64[us, US/Eastern]</span>
+<span class="go">dtype: datetime64[us, America/New_York]</span>
 </pre></div>
 </div>
 <p>Time zone information can also be manipulated using the <code class="docutils literal notranslate"><span class="pre">astype</span></code> method.
@@ -5184,9 +5184,9 @@ therefore an object array of Timestamps is returned for time zone aware data:</p
 
 <span class="gp">In [545]: </span><span class="n">s_aware</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="gh">Out[545]: </span>
-<span class="go">array([Timestamp('2013-01-01 00:00:00-0500', tz='US/Eastern'),</span>
-<span class="go">       Timestamp('2013-01-02 00:00:00-0500', tz='US/Eastern'),</span>
-<span class="go">       Timestamp('2013-01-03 00:00:00-0500', tz='US/Eastern')],</span>
+<span class="go">array([Timestamp('2013-01-01 00:00:00-0500', tz='America/New_York'),</span>
+<span class="go">       Timestamp('2013-01-02 00:00:00-0500', tz='America/New_York'),</span>
+<span class="go">       Timestamp('2013-01-03 00:00:00-0500', tz='America/New_York')],</span>
 <span class="go">      dtype=object)</span>
 </pre></div>
 </div>
@@ -5208,7 +5208,7 @@ information (e.g. when converting back to a Series), use
 <span class="go">0   2013-01-01 00:00:00-05:00</span>
 <span class="go">1   2013-01-02 00:00:00-05:00</span>
 <span class="go">2   2013-01-03 00:00:00-05:00</span>
-<span class="go">dtype: datetime64[us, US/Eastern]</span>
+<span class="go">dtype: datetime64[us, America/New_York]</span>
 </pre></div>
 </div>
 </div>

@@ -3346,7 +3346,7 @@ This will return a Series, indexed like the existing Series.</p>
 </pre></div>
 </div>
 <p>You can easily produce tz aware transformations:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [275]: </span><span class="n">stz</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [275]: </span><span class="n">stz</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 
 <span class="gp">In [276]: </span><span class="n">stz</span>
 <span class="gh">Out[276]: </span>
@@ -3354,20 +3354,20 @@ This will return a Series, indexed like the existing Series.</p>
 <span class="go">1   2013-01-02 09:10:12-05:00</span>
 <span class="go">2   2013-01-03 09:10:12-05:00</span>
 <span class="go">3   2013-01-04 09:10:12-05:00</span>
-<span class="go">dtype: datetime64[us, US/Eastern]</span>
+<span class="go">dtype: datetime64[us, America/New_York]</span>
 
 <span class="gp">In [277]: </span><span class="n">stz</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz</span>
-<span class="gh">Out[277]: </span><span class="go">zoneinfo.ZoneInfo(key='US/Eastern')</span>
+<span class="gh">Out[277]: </span><span class="go">zoneinfo.ZoneInfo(key='America/New_York')</span>
 </pre></div>
 </div>
 <p>You can also chain these types of operations:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [278]: </span><span class="n">s</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [278]: </span><span class="n">s</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 <span class="gh">Out[278]: </span>
 <span class="go">0   2013-01-01 04:10:12-05:00</span>
 <span class="go">1   2013-01-02 04:10:12-05:00</span>
 <span class="go">2   2013-01-03 04:10:12-05:00</span>
 <span class="go">3   2013-01-04 04:10:12-05:00</span>
-<span class="go">dtype: datetime64[us, US/Eastern]</span>
+<span class="go">dtype: datetime64[us, America/New_York]</span>
 </pre></div>
 </div>
 <p>You can also format datetime values as strings with <a class="reference internal" href="../reference/api/pandas.Series.dt.strftime.html#pandas.Series.dt.strftime" title="pandas.Series.dt.strftime"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Series.dt.strftime()</span></code></a> which
@@ -4602,7 +4602,7 @@ dtypes:</p>
 
 <span class="gp">In [430]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"other_dates"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 
-<span class="gp">In [431]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"tz_aware_dates"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"US/Eastern"</span><span class="p">)</span>
+<span class="gp">In [431]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"tz_aware_dates"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/New_York"</span><span class="p">)</span>
 
 <span class="gp">In [432]: </span><span class="n">df</span>
 <span class="gh">Out[432]: </span>
@@ -4617,18 +4617,18 @@ dtypes:</p>
 <p>And the dtypes:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [433]: </span><span class="n">df</span><span class="o">.</span><span class="n">dtypes</span>
 <span class="gh">Out[433]: </span>
-<span class="go">string                                   str</span>
-<span class="go">int64                                  int64</span>
-<span class="go">uint8                                  uint8</span>
-<span class="go">float64                              float64</span>
-<span class="go">bool1                                   bool</span>
-<span class="go">bool2                                   bool</span>
-<span class="go">dates                         datetime64[us]</span>
-<span class="go">category                            category</span>
-<span class="go">tdeltas                      timedelta64[us]</span>
-<span class="go">uint64                                uint64</span>
-<span class="go">other_dates                   datetime64[us]</span>
-<span class="go">tz_aware_dates    datetime64[us, US/Eastern]</span>
+<span class="go">string                                         str</span>
+<span class="go">int64                                        int64</span>
+<span class="go">uint8                                        uint8</span>
+<span class="go">float64                                    float64</span>
+<span class="go">bool1                                         bool</span>
+<span class="go">bool2                                         bool</span>
+<span class="go">dates                               datetime64[us]</span>
+<span class="go">category                                  category</span>
+<span class="go">tdeltas                            timedelta64[us]</span>
+<span class="go">uint64                                      uint64</span>
+<span class="go">other_dates                         datetime64[us]</span>
+<span class="go">tz_aware_dates    datetime64[us, America/New_York]</span>
 <span class="go">dtype: object</span>
 </pre></div>
 </div>
