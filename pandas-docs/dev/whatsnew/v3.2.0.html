@@ -1385,6 +1385,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 <h3>ExtensionArray<a class="headerlink" href="#extensionarray" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Bug in <a class="reference internal" href="../reference/api/pandas.arrays.NumpyExtensionArray.html#pandas.arrays.NumpyExtensionArray" title="pandas.arrays.NumpyExtensionArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">arrays.NumpyExtensionArray</span></code></a> with integer, boolean, string or bytes dtype reporting that it can hold missing values (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/72442">GH 72442</a>)</p></li>
+<li><p>Bug in <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.all.html#numpy.all" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.all()</span></code></a> and <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.any.html#numpy.any" title="(in NumPy v2.5)"><code class="xref py py-func docutils literal notranslate"><span class="pre">numpy.any()</span></code></a> raising <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> on PyArrow-backed arrays such as <code class="docutils literal notranslate"><span class="pre">bool[pyarrow]</span></code> (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/72444">GH 72444</a>)</p></li>
 <li><p>Bug in <a class="reference internal" href="../reference/api/pandas.read_csv.html#pandas.read_csv" title="pandas.read_csv"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_csv()</span></code></a> and other parsing of strings into a decimal <a class="reference internal" href="../reference/api/pandas.ArrowDtype.html#pandas.ArrowDtype" title="pandas.ArrowDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArrowDtype</span></code></a> raising <code class="docutils literal notranslate"><span class="pre">ArrowInvalid</span></code> instead of parsing the values (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/69838">GH 69838</a>)</p></li>
 <li><p>Bug in <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrowExtensionArray.factorize()</span></code> and <a class="reference internal" href="../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.groupby()</span></code></a> with a PyArrow <code class="docutils literal notranslate"><span class="pre">dictionary</span></code> dtype producing a group for a value no longer present (e.g. after filtering) or splitting one value across two groups; <code class="docutils literal notranslate"><span class="pre">uniques</span></code> are now in order of appearance, as for other dtypes (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/71828">GH 71828</a>)</p></li>
 <li><p>Bug in <code class="xref py py-meth docutils literal notranslate"><span class="pre">ArrowExtensionArray.factorize()</span></code> ignoring <code class="docutils literal notranslate"><span class="pre">use_na_sentinel=True</span></code> for dictionary-encoded PyArrow data that stores nulls as dictionary values, keeping the null in the returned <code class="docutils literal notranslate"><span class="pre">uniques</span></code> or raising <code class="docutils literal notranslate"><span class="pre">ArrowInvalid</span></code> for chunked data (<a class="extlink-issue reference external" href="https://github.com/pandas-dev/pandas/issues/66490">GH 66490</a>)</p></li>
@@ -1465,7 +1466,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 </section>
 <section id="contributors">
 <span id="whatsnew-320-contributors"></span><h2>Contributors<a class="headerlink" href="#contributors" title="Link to this heading">#</a></h2>
-<p>A total of 163 people contributed patches to this release.  People with a
+<p>A total of 164 people contributed patches to this release.  People with a
 “+” by their names contributed a patch for the first time.
 </p>
 <ul class="simple">
@@ -1582,6 +1583,7 @@ Optional libraries below the lowest tested version may still work, but are not c
 <li><p>Sharathkumara +</p></li>
 <li><p>Shriraj Jadhav +</p></li>
 <li><p>Shuheng (Markus) Ma +</p></li>
+<li><p>Siddhant Prasad +</p></li>
 <li><p>Sugandh Garg +</p></li>
 <li><p>TensorDevLJ +</p></li>
 <li><p>Tharoboiz +</p></li>
