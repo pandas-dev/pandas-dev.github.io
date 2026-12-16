@@ -593,19 +593,19 @@
 </div>
 <div class="collapse" id="collapsedata">
     <div class="card-body">
-        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as CSV. The data
-consists of the following data columns:</p>
+        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as a CSV file. It has
+these columns:</p>
 <ul class="simple">
-<li><p>PassengerId: Id of every passenger.</p></li>
-<li><p>Survived: Indication whether passenger survived. <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
-<li><p>Pclass: One out of the 3 ticket classes: Class <code class="docutils literal notranslate"><span class="pre">1</span></code>, Class <code class="docutils literal notranslate"><span class="pre">2</span></code> and Class <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+<li><p>PassengerId: ID of each passenger.</p></li>
+<li><p>Survived: Whether the passenger survived: <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
+<li><p>Pclass: Ticket class: <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, or <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
 <li><p>Name: Name of passenger.</p></li>
 <li><p>Sex: Gender of passenger.</p></li>
 <li><p>Age: Age of passenger in years.</p></li>
 <li><p>SibSp: Number of siblings or spouses aboard.</p></li>
 <li><p>Parch: Number of parents or children aboard.</p></li>
 <li><p>Ticket: Ticket number of passenger.</p></li>
-<li><p>Fare: Indicating the fare.</p></li>
+<li><p>Fare: Ticket price.</p></li>
 <li><p>Cabin: Cabin number of passenger.</p></li>
 <li><p>Embarked: Port of embarkation.</p></li>
 </ul>
@@ -653,11 +653,13 @@ across rows by default.</p>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
-<p>The statistic applied to multiple columns of a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> (the selection of two columns
-returns a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, see the <a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a>) is calculated for each numeric column.</p>
+<p>When you select multiple columns, pandas returns a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> and calculates
+the statistic separately for each numeric column. See the
+<a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a> for more about selecting
+columns.</p>
     </li>
-</ul><p>The aggregating statistic can be calculated for multiple columns at the
-same time. Remember the <code class="docutils literal notranslate"><span class="pre">describe</span></code> function from the <a class="reference internal" href="01_table_oriented.html#min-tut-01-tableoriented"><span class="std std-ref">first tutorial</span></a>?</p>
+</ul><p>You can calculate statistics for several columns at once. For example, use
+<code class="docutils literal notranslate"><span class="pre">describe</span></code> from the <a class="reference internal" href="01_table_oriented.html#min-tut-01-tableoriented"><span class="std std-ref">first tutorial</span></a>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [6]: </span><span class="n">titanic</span><span class="p">[[</span><span class="s2">"Age"</span><span class="p">,</span> <span class="s2">"Fare"</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 <span class="gh">Out[6]: </span>
 <span class="go">              Age        Fare</span>
@@ -671,9 +673,8 @@ same time. Remember the <code class="docutils literal notranslate"><span class="
 <span class="go">max     80.000000  512.329200</span>
 </pre></div>
 </div>
-<p>Instead of the predefined statistics, specific combinations of
-aggregating statistics for given columns can be defined using the
-<a class="reference internal" href="../../reference/api/pandas.DataFrame.agg.html#pandas.DataFrame.agg" title="pandas.DataFrame.agg"><code class="xref py py-func docutils literal notranslate"><span class="pre">DataFrame.agg()</span></code></a> method:</p>
+<p>To choose which statistics to calculate for each column, use
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.agg.html#pandas.DataFrame.agg" title="pandas.DataFrame.agg"><code class="xref py py-func docutils literal notranslate"><span class="pre">DataFrame.agg()</span></code></a>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
 <span class="gp">   ...: </span>    <span class="p">{</span>
 <span class="gp">   ...: </span>        <span class="s2">"Age"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"median"</span><span class="p">,</span> <span class="s2">"skew"</span><span class="p">],</span>
@@ -691,7 +692,7 @@ aggregating statistics for given columns can be defined using the
 </pre></div>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>Details about descriptive statistics are provided in the user guide section on <a class="reference internal" href="../../user_guide/basics.html#basics-stats"><span class="std std-ref">descriptive statistics</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more, see <a class="reference internal" href="../../user_guide/basics.html#basics-stats"><span class="std std-ref">descriptive statistics</span></a>.</p>
 </div></section>
 <section id="aggregating-statistics-grouped-by-category">
 <h2>Aggregating statistics grouped by category<a class="headerlink" href="#aggregating-statistics-grouped-by-category" title="Link to this heading">#</a></h2>
@@ -706,25 +707,21 @@ aggregating statistics for given columns can be defined using the
 <span class="go">male    30.726645</span>
 </pre></div>
 </div>
-<p>As our interest is the average age for each gender, a subselection on
-these two columns is made first: <code class="docutils literal notranslate"><span class="pre">titanic[[&quot;Sex&quot;,</span> <span class="pre">&quot;Age&quot;]]</span></code>. Next, the
-<a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a> method is applied on the <code class="docutils literal notranslate"><span class="pre">Sex</span></code> column to make a group per
-category. The average age <em>for each gender</em> is calculated and
-returned.</p>
+<p>First, select the <code class="docutils literal notranslate"><span class="pre">Sex</span></code> and <code class="docutils literal notranslate"><span class="pre">Age</span></code> columns. Then use
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a> to group the rows by <code class="docutils literal notranslate"><span class="pre">Sex</span></code> and calculate the
+average age in each group.</p>
     </li>
-</ul><p>Calculating a given statistic (e.g. <code class="docutils literal notranslate"><span class="pre">mean</span></code> age) <em>for each category in
-a column</em> (e.g. male/female in the <code class="docutils literal notranslate"><span class="pre">Sex</span></code> column) is a common pattern.
-The <code class="docutils literal notranslate"><span class="pre">groupby</span></code> method is used to support this type of operations. This
-fits in the more general <code class="docutils literal notranslate"><span class="pre">split-apply-combine</span></code> pattern:</p>
+</ul><p>Calculating a statistic, such as the mean age, <em>for each category in a
+column</em>, such as male and female in <code class="docutils literal notranslate"><span class="pre">Sex</span></code>, is common. The <code class="docutils literal notranslate"><span class="pre">groupby</span></code>
+method does this. It follows the <em>split-apply-combine</em> pattern:</p>
 <ul class="simple">
 <li><p><strong>Split</strong> the data into groups</p></li>
 <li><p><strong>Apply</strong> a function to each group independently</p></li>
 <li><p><strong>Combine</strong> the results into a data structure</p></li>
 </ul>
 <p>The apply and combine steps are typically done together in pandas.</p>
-<p>In the previous example, we explicitly selected the 2 columns first. If
-not, the <code class="docutils literal notranslate"><span class="pre">mean</span></code> method is applied to each column containing numerical
-columns by passing <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code>:</p>
+<p>The previous example selected two columns first. Without that selection,
+pass <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code> to calculate the mean of every numeric column:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [9]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Sex"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">numeric_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gh">Out[9]: </span>
 <span class="go">        PassengerId  Survived    Pclass  ...     SibSp     Parch       Fare</span>
@@ -735,10 +732,9 @@ columns by passing <code class="docutils literal notranslate"><span class="pre">
 <span class="go">[2 rows x 7 columns]</span>
 </pre></div>
 </div>
-<p>It does not make much sense to get the average value of the <code class="docutils literal notranslate"><span class="pre">Pclass</span></code>.
-If we are only interested in the average age for each gender, the
-selection of columns (square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> as usual) is supported
-on the grouped data as well:</p>
+<p>The average <code class="docutils literal notranslate"><span class="pre">Pclass</span></code> isn’t meaningful. To get only the average age
+for each sex, select the column from the grouped data with square
+brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Sex"</span><span class="p">)[</span><span class="s2">"Age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 <span class="gh">Out[10]: </span>
 <span class="go">Sex</span>
@@ -750,12 +746,10 @@ on the grouped data as well:</p>
 <img alt="Diagram showing a column selected from a groupby result" class="align-center" src="../../_images/06_groupby_select_detail.svg" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">Pclass</span></code> column contains numerical data but actually
-represents 3 categories (or factors) with respectively the labels ‘1’,
-‘2’ and ‘3’. Calculating statistics on these does not make much sense.
-Therefore, pandas provides a <code class="docutils literal notranslate"><span class="pre">Categorical</span></code> data type to handle this
-type of data. More information is provided in the user guide
-<a class="reference internal" href="../../user_guide/categorical.html#categorical"><span class="std std-ref">Categorical data</span></a> section.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Pclass</span></code> column contains numbers, but they represent 3
+categories: ‘1’, ‘2’, and ‘3’. Statistics on these numbers aren’t
+meaningful. pandas has a <code class="docutils literal notranslate"><span class="pre">Categorical</span></code> data type for this kind of
+data; see <a class="reference internal" href="../../user_guide/categorical.html#categorical"><span class="std std-ref">Categorical data</span></a>.</p>
 </div>
 <ul class="task-bullet">
     <li><p>What is the mean ticket fare price for each of the sex and cabin class combinations?</p>
@@ -771,11 +765,11 @@ type of data. More information is provided in the user guide
 <span class="go">Name: Fare, dtype: float64</span>
 </pre></div>
 </div>
-<p>Grouping can be done by multiple columns at the same time. Provide the
-column names as a list to the <a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a> method.</p>
+<p>To group by several columns at once, pass a list of column names to
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a>.</p>
     </li>
 </ul><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>A full description on the split-apply-combine approach is provided in the user guide section on <a class="reference internal" href="../../user_guide/groupby.html#groupby"><span class="std std-ref">groupby operations</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For a full description of split-apply-combine, see <a class="reference internal" href="../../user_guide/groupby.html#groupby"><span class="std std-ref">groupby operations</span></a>.</p>
 </div></section>
 <section id="count-number-of-records-by-category">
 <h2>Count number of records by category<a class="headerlink" href="#count-number-of-records-by-category" title="Link to this heading">#</a></h2>
@@ -791,11 +785,10 @@ column names as a list to the <a class="reference internal" href="../../referenc
 <span class="go">Name: count, dtype: int64</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.Series.value_counts.html#pandas.Series.value_counts" title="pandas.Series.value_counts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">value_counts()</span></code></a> method counts the number of records for each
-category in a column.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.Series.value_counts.html#pandas.Series.value_counts" title="pandas.Series.value_counts"><code class="xref py py-meth docutils literal notranslate"><span class="pre">value_counts()</span></code></a> method counts the rows in each category
+of a column.</p>
     </li>
-</ul><p>The function is a shortcut, it is actually a groupby operation in combination with counting the number of records
-within each group:</p>
+</ul><p>It is a shortcut for grouping and then counting the rows in each group:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [13]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Pclass"</span><span class="p">)[</span><span class="s2">"Pclass"</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
 <span class="gh">Out[13]: </span>
 <span class="go">Pclass</span>
@@ -807,14 +800,13 @@ within each group:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Both <code class="docutils literal notranslate"><span class="pre">size</span></code> and <code class="docutils literal notranslate"><span class="pre">count</span></code> can be used in combination with
-<code class="docutils literal notranslate"><span class="pre">groupby</span></code>. Whereas <code class="docutils literal notranslate"><span class="pre">size</span></code> includes <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values and just provides
-the number of rows (size of the table), <code class="docutils literal notranslate"><span class="pre">count</span></code> excludes the missing
-values. In the <code class="docutils literal notranslate"><span class="pre">value_counts</span></code> method, use the <code class="docutils literal notranslate"><span class="pre">dropna</span></code> argument to
-include or exclude the <code class="docutils literal notranslate"><span class="pre">NaN</span></code> values.</p>
+<p>You can use either <code class="docutils literal notranslate"><span class="pre">size</span></code> or <code class="docutils literal notranslate"><span class="pre">count</span></code> with <code class="docutils literal notranslate"><span class="pre">groupby</span></code>. <code class="docutils literal notranslate"><span class="pre">size</span></code>
+counts all rows, including missing values. <code class="docutils literal notranslate"><span class="pre">count</span></code> skips missing
+values. In <code class="docutils literal notranslate"><span class="pre">value_counts</span></code>, use the <code class="docutils literal notranslate"><span class="pre">dropna</span></code> argument to include or
+exclude missing values.</p>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>The user guide has a dedicated section on <code class="docutils literal notranslate"><span class="pre">value_counts</span></code> , see the page on <a class="reference internal" href="../../user_guide/basics.html#basics-discretization"><span class="std std-ref">discretization</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about <code class="docutils literal notranslate"><span class="pre">value_counts</span></code>, see <a class="reference internal" href="../../user_guide/basics.html#basics-discretization"><span class="std std-ref">discretization</span></a>.</p>
 </div><div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
 <li><p>Aggregation statistics can be calculated on entire columns or rows.</p></li>
@@ -823,7 +815,7 @@ include or exclude the <code class="docutils literal notranslate"><span class="p
 entries in each category of a variable.</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>A full description on the split-apply-combine approach is provided in the user guide pages about <a class="reference internal" href="../../user_guide/groupby.html#groupby"><span class="std std-ref">groupby operations</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For a full description of split-apply-combine, see <a class="reference internal" href="../../user_guide/groupby.html#groupby"><span class="std std-ref">groupby operations</span></a>.</p>
 </div></section>
 </section>
 

@@ -580,29 +580,27 @@
                   
   <section id="categorical-data">
 <span id="categorical"></span><h1>Categorical data<a class="headerlink" href="#categorical-data" title="Link to this heading">#</a></h1>
-<p>This is an introduction to pandas categorical data type, including a short comparison
+<p>This guide introduces pandas’ categorical data type and briefly compares it
 with R’s <code class="docutils literal notranslate"><span class="pre">factor</span></code>.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Categoricals</span></code> are a pandas data type corresponding to categorical variables in
-statistics. A categorical variable takes on a limited, and usually fixed,
-number of possible values (<code class="docutils literal notranslate"><span class="pre">categories</span></code>; <code class="docutils literal notranslate"><span class="pre">levels</span></code> in R). Examples are gender,
-social class, blood type, country affiliation, observation time or rating via
-Likert scales.</p>
-<p>In contrast to statistical categorical variables, categorical data might have an order (e.g.
-‘strongly agree’ vs ‘agree’ or ‘first observation’ vs. ‘second observation’), but numerical
-operations (additions, divisions, …) are not possible.</p>
-<p>All values of categorical data are either in <code class="docutils literal notranslate"><span class="pre">categories</span></code> or <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>. Order is defined by
-the order of <code class="docutils literal notranslate"><span class="pre">categories</span></code>, not lexical order of the values. Internally, the data structure
-consists of a <code class="docutils literal notranslate"><span class="pre">categories</span></code> array and an integer array of <code class="docutils literal notranslate"><span class="pre">codes</span></code> which point to the real value in
-the <code class="docutils literal notranslate"><span class="pre">categories</span></code> array.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Categoricals</span></code> represent variables with a limited, usually fixed, set of
+possible values (called <code class="docutils literal notranslate"><span class="pre">categories</span></code>; R calls them <code class="docutils literal notranslate"><span class="pre">levels</span></code>). Examples
+include blood type, country, social class, and ratings on a Likert scale.</p>
+<p>Categories can have an order, such as <code class="docutils literal notranslate"><span class="pre">agree</span></code> before <code class="docutils literal notranslate"><span class="pre">strongly</span> <span class="pre">agree</span></code>.
+Arithmetic operations such as addition and division are not defined for
+categorical data.</p>
+<p>Each value is either one of the defined <code class="docutils literal notranslate"><span class="pre">categories</span></code> or <code class="docutils literal notranslate"><span class="pre">np.nan</span></code>. The
+order comes from the <code class="docutils literal notranslate"><span class="pre">categories</span></code> list, not from the values’ alphabetical
+order. pandas stores the categories and an integer
+code for each value.</p>
 <p>The categorical data type is useful in the following cases:</p>
 <ul class="simple">
-<li><p>A string variable consisting of only a few different values. Converting such a string
-variable to a categorical variable will save some memory, see section <a class="reference internal" href="#categorical-memory"><span class="std std-ref">Memory usage</span></a>.</p></li>
-<li><p>The lexical order of a variable is not the same as the logical order (“one”, “two”, “three”).
-By converting to a categorical and specifying an order on the categories, sorting and
-min/max will use the logical order instead of the lexical order, see section <a class="reference internal" href="#categorical-sort"><span class="std std-ref">Sorting and order</span></a>.</p></li>
-<li><p>As a signal to other Python libraries that this column should be treated as a categorical
-variable (e.g. to use suitable statistical methods or plot types).</p></li>
+<li><p>To save memory when a string column has only a few distinct values. See
+<a class="reference internal" href="#categorical-memory"><span class="std std-ref">Memory usage</span></a>.</p></li>
+<li><p>To sort values in a meaningful order rather than alphabetical order. For
+example, order <code class="docutils literal notranslate"><span class="pre">one</span></code>, <code class="docutils literal notranslate"><span class="pre">two</span></code>, and <code class="docutils literal notranslate"><span class="pre">three</span></code> as categories. See
+<a class="reference internal" href="#categorical-sort"><span class="std std-ref">Sorting and order</span></a>.</p></li>
+<li><p>To tell other Python libraries to treat a column as categorical, for example
+when choosing statistical methods or plot types.</p></li>
 </ul>
 <p>See also the <a class="reference internal" href="../reference/arrays.html#api-arrays-categorical"><span class="std std-ref">API docs on categoricals</span></a>.</p>
 <section id="object-creation">

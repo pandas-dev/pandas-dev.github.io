@@ -580,24 +580,23 @@
                   
   <section id="intro-to-data-structures">
 <span id="dsintro"></span><h1>Intro to data structures<a class="headerlink" href="#intro-to-data-structures" title="Link to this heading">#</a></h1>
-<p>We’ll start with a quick, non-comprehensive overview of the fundamental data
-structures in pandas to get you started. The fundamental behavior about data
-types, indexing, axis labeling, and alignment apply across all of the
-objects. To get started, import NumPy and load pandas into your namespace:</p>
+<p>This section introduces pandas’ main data structures. The same rules for data
+types, indexing, labels, and alignment apply to all of them. First, import
+NumPy and pandas:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="gp">In [2]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 </pre></div>
 </div>
-<p>Fundamentally, <strong>data alignment is intrinsic</strong>. The link
-between labels and data will not be broken unless done so explicitly by you.</p>
-<p>We’ll give a brief intro to the data structures, then consider all of the broad
-categories of functionality and methods in separate sections.</p>
+<p>In pandas, <strong>data is aligned by its labels</strong>. Labels stay attached to their
+values unless you explicitly remove them.</p>
+<p>We’ll introduce the data structures first, then cover their features in
+separate sections.</p>
 <section id="series">
 <span id="basics-series"></span><h2>Series<a class="headerlink" href="#series" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> is a one-dimensional labeled array capable of holding any data
-type (integers, strings, floating point numbers, Python objects, etc.). The axis
-labels are collectively referred to as the <strong>index</strong>. The basic method to create a <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> is to call:</p>
+<p>A <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> is a one-dimensional array with labels. It can hold values of
+any type, such as integers, strings, or Python objects. Its labels are called
+the <strong>index</strong>. Create a <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> like this:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -737,8 +736,8 @@ However, operations such as slicing will also slice the index.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>We will address array-based indexing like <code class="docutils literal notranslate"><span class="pre">s.iloc[[4,</span> <span class="pre">3,</span> <span class="pre">1]]</span></code>
-in the <a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">section on indexing</span></a>.</p>
+<p>For array-based indexing like <code class="docutils literal notranslate"><span class="pre">s.iloc[[4,</span> <span class="pre">3,</span> <span class="pre">1]]</span></code>, see the
+<a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">section on indexing</span></a>.</p>
 </div>
 <p>Like a NumPy array, a pandas <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> has a single <a class="reference internal" href="../reference/api/pandas.Series.dtype.html#pandas.Series.dtype" title="pandas.Series.dtype"><code class="xref py py-attr docutils literal notranslate"><span class="pre">dtype</span></code></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [18]: </span><span class="n">s</span><span class="o">.</span><span class="n">dtype</span>
@@ -906,9 +905,8 @@ not necessary. The same is true when working with <a class="reference internal" 
 </pre></div>
 </div>
 <p>A key difference between <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> and ndarray is that operations between <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>
-automatically align the data based on label. Thus, you can write computations
-without giving consideration to whether the <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> involved have the same
-labels.</p>
+automatically align the data based on label. So, you can write computations
+without checking whether the <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> involved have the same labels.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [32]: </span><span class="n">s</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">s</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="gh">Out[32]: </span>
 <span class="go">a         NaN</span>
@@ -929,7 +927,7 @@ tools for working with labeled data.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>In general, we chose to make the default result of operations between
-differently indexed objects yield the <strong>union</strong> of the indexes in order to
+differently indexed objects yield the <strong>union</strong> of the indexes to
 avoid loss of information. Having an index label, though the data is
 missing, is typically important information as part of a computation. You
 of course have the option of dropping labels with missing data via the
@@ -983,8 +981,8 @@ pandas object. Like Series, DataFrame accepts many different kinds of input:</p>
 <p>Along with the data, you can optionally pass <strong>index</strong> (row labels) and
 <strong>columns</strong> (column labels) arguments. If you pass an index and / or columns,
 you are guaranteeing the index and / or columns of the resulting
-DataFrame. Thus, a dict of Series plus a specific index will discard all data
-not matching up to the passed index.</p>
+DataFrame. For example, if you pass a dict of Series and an index, pandas
+drops any data that doesn’t match the index.</p>
 <p>If axis labels are not passed, they will be constructed from the input data
 based on common sense rules.</p>
 <section id="from-dict-of-series-or-dicts">
@@ -1212,7 +1210,7 @@ constructing a DataFrame from one raises an error.</p>
 <p><a class="reference internal" href="../reference/api/pandas.DataFrame.from_dict.html#pandas.DataFrame.from_dict" title="pandas.DataFrame.from_dict"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.from_dict()</span></code></a> takes a dict of dicts or a dict of array-like sequences
 and returns a DataFrame. It operates like the <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> constructor except
 for the <code class="docutils literal notranslate"><span class="pre">orient</span></code> parameter which is <code class="docutils literal notranslate"><span class="pre">'columns'</span></code> by default, but which can be
-set to <code class="docutils literal notranslate"><span class="pre">'index'</span></code> in order to use the dict keys as row labels.</p>
+set to <code class="docutils literal notranslate"><span class="pre">'index'</span></code> to use the dict keys as row labels.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [66]: </span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="nb">dict</span><span class="p">([(</span><span class="s2">"A"</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])]))</span>
 <span class="gh">Out[66]: </span>
 <span class="go">   A  B</span>
@@ -1536,10 +1534,9 @@ requested columns:</p>
 <span class="go">Name: c, dtype: object</span>
 </pre></div>
 </div>
-<p>For a more exhaustive treatment of sophisticated label-based indexing and
-slicing, see the <a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">section on indexing</span></a>. We will address the
-fundamentals of reindexing / conforming to new sets of labels in the
-<a class="reference internal" href="basics.html#basics-reindexing"><span class="std std-ref">section on reindexing</span></a>.</p>
+<p>For more about label-based indexing and slicing, see the
+<a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">section on indexing</span></a>. For reindexing to a new set of labels,
+see the <a class="reference internal" href="basics.html#basics-reindexing"><span class="std std-ref">section on reindexing</span></a>.</p>
 </section>
 <section id="data-alignment-and-arithmetic">
 <span id="dsintro-alignment"></span><h3>Data alignment and arithmetic<a class="headerlink" href="#data-alignment-and-arithmetic" title="Link to this heading">#</a></h3>
@@ -1583,8 +1580,8 @@ row-wise. For example:</p>
 <span class="go">9  2.293786  1.856228  0.773289 -1.446531</span>
 </pre></div>
 </div>
-<p>For explicit control over the matching and broadcasting behavior, see the
-section on <a class="reference internal" href="basics.html#basics-binop"><span class="std std-ref">flexible binary operations</span></a>.</p>
+<p>For explicit control over the matching and broadcasting behavior, see
+<a class="reference internal" href="basics.html#basics-binop"><span class="std std-ref">flexible binary operations</span></a>.</p>
 <p>Arithmetic operations with scalars operate element-wise:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [101]: </span><span class="n">df</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">+</span> <span class="mi">2</span>
 <span class="gh">Out[101]: </span>

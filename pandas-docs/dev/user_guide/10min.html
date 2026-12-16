@@ -580,8 +580,8 @@
                   
   <section id="minutes-to-pandas">
 <span id="min"></span><h1>10 minutes to pandas<a class="headerlink" href="#minutes-to-pandas" title="Link to this heading">#</a></h1>
-<p>This is a short introduction to pandas, geared mainly for new users.
-You can see more complex recipes in the <a class="reference internal" href="cookbook.html#cookbook"><span class="std std-ref">Cookbook</span></a>.</p>
+<p>This short introduction is for people new to pandas. For more complex
+examples, see the <a class="reference internal" href="cookbook.html#cookbook"><span class="std std-ref">Cookbook</span></a>.</p>
 <p>Customarily, we import as follows:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -604,8 +604,8 @@ a two-dimensional array or a table with rows and columns.</p></li>
 <section id="object-creation">
 <h2>Object creation<a class="headerlink" href="#object-creation" title="Link to this heading">#</a></h2>
 <p>See the <a class="reference internal" href="dsintro.html#dsintro"><span class="std std-ref">Intro to data structures section</span></a>.</p>
-<p>Creating a <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> by passing a list of values, letting pandas create
-a default <a class="reference internal" href="../reference/api/pandas.RangeIndex.html#pandas.RangeIndex" title="pandas.RangeIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">RangeIndex</span></code></a>.</p>
+<p>Create a <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> from a list of values. pandas assigns a default
+<a class="reference internal" href="../reference/api/pandas.RangeIndex.html#pandas.RangeIndex" title="pandas.RangeIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">RangeIndex</span></code></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">])</span>
 
 <span class="gp">In [4]: </span><span class="n">s</span>
@@ -619,8 +619,8 @@ a default <a class="reference internal" href="../reference/api/pandas.RangeIndex
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
-<p>Creating a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> by passing a NumPy array with a datetime index using <a class="reference internal" href="../reference/api/pandas.date_range.html#pandas.date_range" title="pandas.date_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_range()</span></code></a>
-and labeled columns:</p>
+<p>Create a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> from a NumPy array, with a datetime index from
+<a class="reference internal" href="../reference/api/pandas.date_range.html#pandas.date_range" title="pandas.date_range"><code class="xref py py-func docutils literal notranslate"><span class="pre">date_range()</span></code></a> and labeled columns:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"20130101"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 
 <span class="gp">In [6]: </span><span class="n">dates</span>
@@ -642,8 +642,8 @@ and labeled columns:</p>
 <span class="go">2013-01-06 -0.673690  0.113648 -1.478427  0.524988</span>
 </pre></div>
 </div>
-<p>Creating a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> by passing a dictionary of objects where the keys are the column
-labels and the values are the column values.</p>
+<p>Create a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> from a dictionary. The keys become column labels,
+and the values provide the column data.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [9]: </span><span class="n">df2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">   ...: </span>    <span class="p">{</span>
 <span class="gp">   ...: </span>        <span class="s2">"A"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
@@ -695,9 +695,8 @@ will be completed:</p>
 <span class="go">df2.diff               df2.duplicated</span>
 </pre></div>
 </div>
-<p>As you can see, the columns <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">B</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, and <code class="docutils literal notranslate"><span class="pre">D</span></code> are automatically
-tab completed. <code class="docutils literal notranslate"><span class="pre">E</span></code> and <code class="docutils literal notranslate"><span class="pre">F</span></code> are there as well; the rest of the attributes have been
-truncated for brevity.</p>
+<p>The columns <code class="docutils literal notranslate"><span class="pre">A</span></code> through <code class="docutils literal notranslate"><span class="pre">D</span></code> are completed. <code class="docutils literal notranslate"><span class="pre">E</span></code> and <code class="docutils literal notranslate"><span class="pre">F</span></code> are
+completed too, but the list above is shortened.</p>
 </section>
 <section id="viewing-data">
 <h2>Viewing data<a class="headerlink" href="#viewing-data" title="Link to this heading">#</a></h2>
@@ -1450,7 +1449,7 @@ groups:</p>
 </section>
 <section id="reshaping">
 <h2>Reshaping<a class="headerlink" href="#reshaping" title="Link to this heading">#</a></h2>
-<p>See the sections on <a class="reference internal" href="advanced.html#advanced-hierarchical"><span class="std std-ref">Hierarchical Indexing</span></a> and
+<p>See <a class="reference internal" href="advanced.html#advanced-hierarchical"><span class="std std-ref">Hierarchical Indexing</span></a> and
 <a class="reference internal" href="reshaping.html#reshaping-stacking"><span class="std std-ref">Reshaping</span></a>.</p>
 <section id="stack">
 <h3>Stack<a class="headerlink" href="#stack" title="Link to this heading">#</a></h3>
@@ -1528,7 +1527,7 @@ columns:</p>
 </section>
 <section id="pivot-tables">
 <h3>Pivot tables<a class="headerlink" href="#pivot-tables" title="Link to this heading">#</a></h3>
-<p>See the section on <a class="reference internal" href="reshaping.html#reshaping-pivot"><span class="std std-ref">Pivot Tables</span></a>.</p>
+<p>See <a class="reference internal" href="reshaping.html#reshaping-pivot"><span class="std std-ref">Pivot Tables</span></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [103]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">   .....: </span>    <span class="p">{</span>
 <span class="gp">   .....: </span>        <span class="s2">"A"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"one"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">,</span> <span class="s2">"three"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span>

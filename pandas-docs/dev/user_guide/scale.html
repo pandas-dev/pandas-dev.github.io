@@ -580,13 +580,11 @@
                   
   <section id="scaling-to-large-datasets">
 <span id="scale"></span><h1>Scaling to large datasets<a class="headerlink" href="#scaling-to-large-datasets" title="Link to this heading">#</a></h1>
-<p>pandas provides data structures for in-memory analytics, which makes using pandas
-to analyze datasets that are larger than memory somewhat tricky. Even datasets
-that are a sizable fraction of memory become unwieldy, as some pandas operations need
-to make intermediate copies.</p>
-<p>This document provides a few recommendations for scaling your analysis to larger datasets.
-It’s a complement to <a class="reference internal" href="enhancingperf.html#enhancingperf"><span class="std std-ref">Enhancing performance</span></a>, which focuses on speeding up analysis
-for datasets that fit in memory.</p>
+<p>pandas works with data in memory, so analyzing datasets larger than available
+memory can be difficult. Even datasets that nearly fill memory can be hard to
+work with because some operations create intermediate copies.</p>
+<p>This guide offers ways to analyze larger datasets. For ways to speed up
+analysis of datasets that fit in memory, see <a class="reference internal" href="enhancingperf.html#enhancingperf"><span class="std std-ref">Enhancing performance</span></a>.</p>
 <section id="load-less-data">
 <h2>Load less data<a class="headerlink" href="#load-less-data" title="Link to this heading">#</a></h2>
 <p>Suppose our raw dataset on disk has many columns.</p>
@@ -850,8 +848,8 @@ work for arbitrary-sized datasets.</p>
 <span class="gp">   ....: </span>    <span class="n">counts</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(),</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">   ....: </span><span class="n">counts</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 <span class="gp">   ....: </span>
-<span class="go">CPU times: user 342 ms, sys: 14.1 ms, total: 356 ms</span>
-<span class="go">Wall time: 226 ms</span>
+<span class="go">CPU times: user 552 ms, sys: 43.4 ms, total: 595 ms</span>
+<span class="go">Wall time: 366 ms</span>
 <span class="gh">Out[35]: </span>
 <span class="go">name</span>
 <span class="go">Alice      1994645</span>

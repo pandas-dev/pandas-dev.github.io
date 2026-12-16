@@ -591,12 +591,12 @@
 </div>
 <div class="collapse" id="collapsedata">
     <div class="card-body">
-        <p class="card-text"><p>For this tutorial, air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> is used, made
-available by <a class="reference external" href="https://openaq.org">OpenAQ</a> and using the
+        <p class="card-text"><p>This tutorial uses air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> from
+<a class="reference external" href="https://openaq.org">OpenAQ</a>, downloaded with the
 <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.
-The <code class="docutils literal notranslate"><span class="pre">air_quality_no2.csv</span></code> data set provides <span class="math notranslate nohighlight">\(NO_2\)</span> values for
-the measurement stations <em>FR04014</em>, <em>BETR801</em> and <em>London Westminster</em>
-in respectively Paris, Antwerp and London.</p>
+The <code class="docutils literal notranslate"><span class="pre">air_quality_no2.csv</span></code> file contains <span class="math notranslate nohighlight">\(NO_2\)</span> measurements from
+stations <em>FR04014</em> (Paris), <em>BETR801</em> (Antwerp), and <em>London Westminster</em>
+(London).</p>
         </p>
         <a href="https://github.com/pandas-dev/pandas/tree/main/doc/data/air_quality_no2.csv" class="btn btn-dark btn-sm">To raw data</a>
     </div>
@@ -620,8 +620,8 @@ in respectively Paris, Antwerp and London.</p>
 <img alt="Diagram showing a column with values added to a table" class="align-center" src="../../_images/05_newcolumn_1.svg" />
 <ul class="task-bullet">
     <li><p>I want to express the <span class="math notranslate nohighlight">\(NO_2\)</span> concentration of the station in London in mg/m<span class="math notranslate nohighlight">\(^3\)</span>.</p>
-<p>(<em>If we assume temperature of 25 degrees Celsius and pressure of 1013
-hPa, the conversion factor is 1.882</em>)</p>
+<p>(<em>Assuming a temperature of 25 degrees Celsius and pressure of 1013
+hPa, the conversion factor is 1.882.</em>)</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [4]: </span><span class="n">air_quality</span><span class="p">[</span><span class="s2">"london_mg_per_cubic"</span><span class="p">]</span> <span class="o">=</span> <span class="n">air_quality</span><span class="p">[</span><span class="s2">"station_london"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1.882</span>
 
 <span class="gp">In [5]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -637,14 +637,13 @@ hPa, the conversion factor is 1.882</em>)</p>
 <span class="go">[5 rows x 4 columns]</span>
 </pre></div>
 </div>
-<p>To create a new column, use the square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> with the new column name
-at the left side of the assignment.</p>
+<p>To create a new column, put the new column name in square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>
+on the left side of the assignment.</p>
     </li>
 </ul><div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The calculation of the values is done <strong>element-wise</strong>. This
-means all values in the given column are multiplied by the value 1.882
-at once. You do not need to use a loop to iterate each of the rows!</p>
+<p>The calculation is <strong>element-wise</strong>: every value in the column is
+multiplied by 1.882 at once. You don’t need a loop over the rows.</p>
 </div>
 <img alt="Diagram showing a derived column added to a table" class="align-center" src="../../_images/05_newcolumn_2.svg" />
 <ul class="task-bullet">
@@ -667,14 +666,15 @@ at once. You do not need to use a loop to iterate each of the rows!</p>
 <span class="go">[5 rows x 5 columns]</span>
 </pre></div>
 </div>
-<p>The calculation is again element-wise, so the <code class="docutils literal notranslate"><span class="pre">/</span></code> is applied <em>for the
-values in each row</em>.</p>
+<p>This calculation is also element-wise: <code class="docutils literal notranslate"><span class="pre">/</span></code> divides the values in each
+row.</p>
     </li>
-</ul><p>Other mathematical operators (<code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, …) and logical
-operators (<code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code>, …) also work element-wise. The latter was already
-used in the <a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a> to filter
-rows of a table using a conditional expression.</p>
-<p>If you need more advanced logic, you can use arbitrary Python code via <a class="reference internal" href="../../reference/api/pandas.DataFrame.apply.html#pandas.DataFrame.apply" title="pandas.DataFrame.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply()</span></code></a>.</p>
+</ul><p>Other mathematical operators (<code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code>, …) and comparison
+operators (<code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">==</span></code>, …) also work element-wise. The
+<a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a> used comparisons to filter
+rows.</p>
+<p>For more complex calculations, use <a class="reference internal" href="../../reference/api/pandas.DataFrame.apply.html#pandas.DataFrame.apply" title="pandas.DataFrame.apply"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply()</span></code></a> to run a Python
+function on the data.</p>
 <ul class="task-bullet">
     <li><p>I want to rename the data columns to the corresponding station identifiers used by <a class="reference external" href="https://openaq.org/">OpenAQ</a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">air_quality_renamed</span> <span class="o">=</span> <span class="n">air_quality</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
@@ -700,13 +700,11 @@ rows of a table using a conditional expression.</p>
 <span class="go">[5 rows x 5 columns]</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.DataFrame.rename.html#pandas.DataFrame.rename" title="pandas.DataFrame.rename"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rename()</span></code></a> function can be used for both row labels and column
-labels. Provide a dictionary with the keys the current names and the
-values the new names to update the corresponding names.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.DataFrame.rename.html#pandas.DataFrame.rename" title="pandas.DataFrame.rename"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rename()</span></code></a> method renames row or column labels. Pass a
+dictionary that maps each current name to its new name.</p>
     </li>
-</ul><p>The mapping should not be restricted to fixed names only, but can be a
-mapping function as well. For example, converting the column names to
-lowercase letters can be done using a function as well:</p>
+</ul><p>You can also pass a function instead of a fixed mapping. For example, this
+converts the column names to lowercase:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="n">air_quality_renamed</span> <span class="o">=</span> <span class="n">air_quality_renamed</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">lower</span><span class="p">)</span>
 
 <span class="gp">In [11]: </span><span class="n">air_quality_renamed</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -723,17 +721,16 @@ lowercase letters can be done using a function as well:</p>
 </pre></div>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>Details about column or row label renaming is provided in the user guide section on <a class="reference internal" href="../../user_guide/basics.html#basics-rename"><span class="std std-ref">renaming labels</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about renaming row and column labels, see <a class="reference internal" href="../../user_guide/basics.html#basics-rename"><span class="std std-ref">renaming labels</span></a>.</p>
 </div><div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
-<li><p>Create a new column by assigning the output to the DataFrame with a
-new column name in between the <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p></li>
-<li><p>Operations are element-wise, no need to loop over rows.</p></li>
+<li><p>Create a new column by assigning to the new column name in <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p></li>
+<li><p>Operations are element-wise, so you don’t need to loop over rows.</p></li>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">rename</span></code> with a dictionary or function to rename row labels or
 column names.</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>The user guide contains a separate section on <a class="reference internal" href="../../user_guide/dsintro.html#basics-dataframe-sel-add-del"><span class="std std-ref">column addition and deletion</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>See also <a class="reference internal" href="../../user_guide/dsintro.html#basics-dataframe-sel-add-del"><span class="std std-ref">column addition and deletion</span></a>.</p>
 </div></section>
 
 

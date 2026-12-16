@@ -582,9 +582,8 @@
                   
   <section id="essential-basic-functionality">
 <span id="basics"></span><h1>Essential basic functionality<a class="headerlink" href="#essential-basic-functionality" title="Link to this heading">#</a></h1>
-<p>Here we discuss a lot of the essential functionality common to the pandas data
-structures. To begin, let’s create some example objects like we did in
-the <a class="reference internal" href="10min.html#min"><span class="std std-ref">10 minutes to pandas</span></a> section:</p>
+<p>This section covers common operations on pandas data structures. First, create
+the example objects from <a class="reference internal" href="10min.html#min"><span class="std std-ref">10 minutes to pandas</span></a>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">index</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">"1/1/2000"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 
 <span class="gp">In [2]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">,</span> <span class="s2">"e"</span><span class="p">])</span>
@@ -619,7 +618,7 @@ of elements to display is five, but you may pass a custom number.</p>
 </section>
 <section id="attributes-and-underlying-data">
 <span id="basics-attrs"></span><h2>Attributes and underlying data<a class="headerlink" href="#attributes-and-underlying-data" title="Link to this heading">#</a></h2>
-<p>pandas objects have a number of attributes enabling you to access the metadata.</p>
+<p>pandas objects have attributes that describe their data.</p>
 <ul class="simple">
 <li><p><strong>shape</strong>: gives the axis dimensions of the object, consistent with ndarray</p></li>
 <li><dl class="simple">
@@ -631,7 +630,7 @@ of elements to display is five, but you may pass a custom number.</p>
 </dl>
 </li>
 </ul>
-<p>Note, <strong>these attributes can be safely assigned to</strong>!</p>
+<p>You can assign new labels to the axes.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">df</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
 <span class="gh">Out[7]: </span>
 <span class="go">                   A         B         C</span>
@@ -653,14 +652,13 @@ of elements to display is five, but you may pass a custom number.</p>
 <span class="go">2000-01-08 -1.715002 -1.039268 -0.370647</span>
 </pre></div>
 </div>
-<p>pandas objects (<a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>, <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) can be
-thought of as containers for arrays, which hold the actual data and do the
-actual computation. For many types, the underlying array is a
+<p>pandas objects (<a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>, <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, and <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>) store
+their data in arrays. For many types, the underlying array is a
 <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>. However, pandas and 3rd party libraries may <em>extend</em>
 NumPy’s type system to add support for custom arrays
 (see <a class="reference internal" href="#basics-dtypes"><span class="std std-ref">dtypes</span></a>).</p>
-<p>To get the actual data inside a <a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a> or <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>, use
-the <code class="docutils literal notranslate"><span class="pre">.array</span></code> property.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">.array</span></code> property to access the data in an <a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a> or
+<a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="n">s</span><span class="o">.</span><span class="n">array</span>
 <span class="gh">Out[10]: </span>
 <span class="go">&lt;NumpyExtensionArray&gt;</span>
@@ -675,9 +673,8 @@ the <code class="docutils literal notranslate"><span class="pre">.array</span></
 <span class="go">Length: 5, dtype: str</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="../reference/api/pandas.Series.array.html#pandas.Series.array" title="pandas.Series.array"><code class="xref py py-attr docutils literal notranslate"><span class="pre">array</span></code></a> will always be an <a class="reference internal" href="../reference/api/pandas.api.extensions.ExtensionArray.html#pandas.api.extensions.ExtensionArray" title="pandas.api.extensions.ExtensionArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionArray</span></code></a>.
-The exact details of what an <a class="reference internal" href="../reference/api/pandas.api.extensions.ExtensionArray.html#pandas.api.extensions.ExtensionArray" title="pandas.api.extensions.ExtensionArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionArray</span></code></a> is and why pandas uses them are a bit
-beyond the scope of this introduction. See <a class="reference internal" href="#basics-dtypes"><span class="std std-ref">dtypes</span></a> for more.</p>
+<p><a class="reference internal" href="../reference/api/pandas.Series.array.html#pandas.Series.array" title="pandas.Series.array"><code class="xref py py-attr docutils literal notranslate"><span class="pre">array</span></code></a> always returns an <a class="reference internal" href="../reference/api/pandas.api.extensions.ExtensionArray.html#pandas.api.extensions.ExtensionArray" title="pandas.api.extensions.ExtensionArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExtensionArray</span></code></a>.
+For details on extension arrays and why pandas uses them, see <a class="reference internal" href="#basics-dtypes"><span class="std std-ref">dtypes</span></a>.</p>
 <p>If you know you need a NumPy array, use <a class="reference internal" href="../reference/api/pandas.Series.to_numpy.html#pandas.Series.to_numpy" title="pandas.Series.to_numpy"><code class="xref py py-meth docutils literal notranslate"><span class="pre">to_numpy()</span></code></a>
 or <code class="xref py py-meth docutils literal notranslate"><span class="pre">numpy.asarray()</span></code>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [12]: </span><span class="n">s</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -785,8 +782,8 @@ of interest:</p>
 lower-dimensional (e.g. Series) objects.</p></li>
 <li><p>Missing data in computations.</p></li>
 </ul>
-<p>We will demonstrate how to manage these issues independently, though they can
-be handled simultaneously.</p>
+<p>The sections below cover each of these separately, though they can happen
+together.</p>
 <section id="matching-broadcasting-behavior">
 <h3>Matching / broadcasting behavior<a class="headerlink" href="#matching-broadcasting-behavior" title="Link to this heading">#</a></h3>
 <p>DataFrame has the methods <a class="reference internal" href="../reference/api/pandas.DataFrame.add.html#pandas.DataFrame.add" title="pandas.DataFrame.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add()</span></code></a>, <a class="reference internal" href="../reference/api/pandas.DataFrame.sub.html#pandas.DataFrame.sub" title="pandas.DataFrame.sub"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sub()</span></code></a>,
@@ -1036,7 +1033,7 @@ arithmetic operations described above:</p>
 </div>
 <p>These operations produce a pandas object of the same type as the left-hand-side
 input that is of dtype <code class="docutils literal notranslate"><span class="pre">bool</span></code>. These <code class="docutils literal notranslate"><span class="pre">boolean</span></code> objects can be used in
-indexing operations, see the section on <a class="reference internal" href="indexing.html#indexing-boolean"><span class="std std-ref">Boolean indexing</span></a>.</p>
+indexing operations; see <a class="reference internal" href="indexing.html#indexing-boolean"><span class="std std-ref">Boolean indexing</span></a>.</p>
 </section>
 <section id="boolean-reductions">
 <span id="basics-reductions"></span><h3>Boolean reductions<a class="headerlink" href="#boolean-reductions" title="Link to this heading">#</a></h3>
@@ -2227,7 +2224,7 @@ This API is similar across pandas objects, see <a class="reference internal" hre
 <a class="reference internal" href="window.html#window-overview"><span class="std std-ref">window API</span></a>, and the <a class="reference internal" href="timeseries.html#timeseries-aggregate"><span class="std std-ref">resample API</span></a>.
 The entry point for aggregation is <a class="reference internal" href="../reference/api/pandas.DataFrame.aggregate.html#pandas.DataFrame.aggregate" title="pandas.DataFrame.aggregate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.aggregate()</span></code></a>, or the alias
 <a class="reference internal" href="../reference/api/pandas.DataFrame.agg.html#pandas.DataFrame.agg" title="pandas.DataFrame.agg"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.agg()</span></code></a>.</p>
-<p>We will use a similar starting frame from above:</p>
+<p>Start with a frame similar to the one above:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [172]: </span><span class="n">tsdf</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">   .....: </span>    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
 <span class="gp">   .....: </span>    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">],</span>
@@ -2358,8 +2355,8 @@ not noted for a particular column will be <code class="docutils literal notransl
 </section>
 <section id="custom-describe">
 <span id="basics-aggregation-custom-describe"></span><h4>Custom describe<a class="headerlink" href="#custom-describe" title="Link to this heading">#</a></h4>
-<p>With <code class="docutils literal notranslate"><span class="pre">.agg()</span></code> it is possible to easily create a custom describe function, similar
-to the built in <a class="reference internal" href="#basics-describe"><span class="std std-ref">describe function</span></a>.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">.agg()</span></code>, you can create a custom describe function, similar
+to the built-in <a class="reference internal" href="#basics-describe"><span class="std std-ref">describe function</span></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [187]: </span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
 
 <span class="gp">In [188]: </span><span class="n">q_25</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="o">.</span><span class="n">quantile</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
@@ -3202,7 +3199,7 @@ over the “keys” of the objects.</p>
 <li><p><strong>Series</strong>: values</p></li>
 <li><p><strong>DataFrame</strong>: column labels</p></li>
 </ul>
-<p>Thus, for example, iterating over a DataFrame gives you the column names:</p>
+<p>For example, iterating over a DataFrame gives you the column names:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [264]: </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
 <span class="gp">   .....: </span>    <span class="p">{</span><span class="s2">"col1"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"col2"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">)},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]</span>
 <span class="gp">   .....: </span><span class="p">)</span>

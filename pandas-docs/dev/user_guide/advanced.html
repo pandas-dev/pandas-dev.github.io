@@ -586,29 +586,24 @@ and <a class="reference internal" href="#advanced-index-types"><span class="std 
 <p>See the <a class="reference internal" href="cookbook.html#cookbook-selection"><span class="std std-ref">cookbook</span></a> for some advanced strategies.</p>
 <section id="hierarchical-indexing-multiindex">
 <span id="advanced-hierarchical"></span><h2>Hierarchical indexing (MultiIndex)<a class="headerlink" href="#hierarchical-indexing-multiindex" title="Link to this heading">#</a></h2>
-<p>Hierarchical / Multi-level indexing is very exciting as it opens the door to some
-quite sophisticated data analysis and manipulation, especially for working with
-higher dimensional data. In essence, it enables you to store and manipulate
-data with an arbitrary number of dimensions in lower dimensional data
-structures like <code class="docutils literal notranslate"><span class="pre">Series</span></code> (1d) and <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> (2d).</p>
-<p>In this section, we will show what exactly we mean by “hierarchical” indexing
-and how it integrates with all of the pandas indexing functionality
-described above and in prior sections. Later, when discussing <a class="reference internal" href="groupby.html#groupby"><span class="std std-ref">group by</span></a> and <a class="reference internal" href="reshaping.html#reshaping"><span class="std std-ref">pivoting and reshaping data</span></a>, we’ll show
-non-trivial applications to illustrate how it aids in structuring data for
-analysis.</p>
+<p>Hierarchical indexing, or a <a class="reference internal" href="../reference/api/pandas.MultiIndex.html#pandas.MultiIndex" title="pandas.MultiIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiIndex</span></code></a>, lets a
+<a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> or <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> represent data with more dimensions
+than the object itself has. It adds multiple levels of labels to the rows or columns.</p>
+<p>This section explains how hierarchical indexing works with pandas indexing.
+The <a class="reference internal" href="groupby.html#groupby"><span class="std std-ref">group by</span></a> and <a class="reference internal" href="reshaping.html#reshaping"><span class="std std-ref">reshaping</span></a> guides show how
+to use it in data analysis.</p>
 <p>See the <a class="reference internal" href="cookbook.html#cookbook-multi-index"><span class="std std-ref">cookbook</span></a> for some advanced strategies.</p>
 <section id="creating-a-multiindex-hierarchical-index-object">
 <h3>Creating a MultiIndex (hierarchical index) object<a class="headerlink" href="#creating-a-multiindex-hierarchical-index-object" title="Link to this heading">#</a></h3>
-<p>The <a class="reference internal" href="../reference/api/pandas.MultiIndex.html#pandas.MultiIndex" title="pandas.MultiIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiIndex</span></code></a> object is the hierarchical analogue of the standard
-<a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a> object which typically stores the axis labels in pandas objects. You
-can think of <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> as an array of tuples where each tuple is unique. A
-<code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> can be created from a list of arrays (using
+<p>The <a class="reference internal" href="../reference/api/pandas.MultiIndex.html#pandas.MultiIndex" title="pandas.MultiIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiIndex</span></code></a> is a hierarchical version of <a class="reference internal" href="../reference/api/pandas.Index.html#pandas.Index" title="pandas.Index"><code class="xref py py-class docutils literal notranslate"><span class="pre">Index</span></code></a>, which
+stores axis labels in pandas objects. You can think of it as an array of unique
+tuples. Create a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> from a list of arrays (with
 <a class="reference internal" href="../reference/api/pandas.MultiIndex.from_arrays.html#pandas.MultiIndex.from_arrays" title="pandas.MultiIndex.from_arrays"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MultiIndex.from_arrays()</span></code></a>), an array of tuples (using
 <a class="reference internal" href="../reference/api/pandas.MultiIndex.from_tuples.html#pandas.MultiIndex.from_tuples" title="pandas.MultiIndex.from_tuples"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MultiIndex.from_tuples()</span></code></a>), a crossed set of iterables (using
 <a class="reference internal" href="../reference/api/pandas.MultiIndex.from_product.html#pandas.MultiIndex.from_product" title="pandas.MultiIndex.from_product"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MultiIndex.from_product()</span></code></a>), or a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> (using
-<a class="reference internal" href="../reference/api/pandas.MultiIndex.from_frame.html#pandas.MultiIndex.from_frame" title="pandas.MultiIndex.from_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MultiIndex.from_frame()</span></code></a>).  The <code class="docutils literal notranslate"><span class="pre">Index</span></code> constructor will attempt to return
-a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> when it is passed a list of tuples.  The following examples
-demonstrate different ways to initialize MultiIndexes.</p>
+<a class="reference internal" href="../reference/api/pandas.MultiIndex.from_frame.html#pandas.MultiIndex.from_frame" title="pandas.MultiIndex.from_frame"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MultiIndex.from_frame()</span></code></a>). The <code class="docutils literal notranslate"><span class="pre">Index</span></code> constructor also returns a
+<code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> when passed a list of tuples. The following examples show these
+options.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">arrays</span> <span class="o">=</span> <span class="p">[</span>
 <span class="gp">   ...: </span>    <span class="p">[</span><span class="s2">"bar"</span><span class="p">,</span> <span class="s2">"bar"</span><span class="p">,</span> <span class="s2">"baz"</span><span class="p">,</span> <span class="s2">"baz"</span><span class="p">,</span> <span class="s2">"foo"</span><span class="p">,</span> <span class="s2">"foo"</span><span class="p">,</span> <span class="s2">"qux"</span><span class="p">,</span> <span class="s2">"qux"</span><span class="p">],</span>
 <span class="gp">   ...: </span>    <span class="p">[</span><span class="s2">"one"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">],</span>
@@ -779,8 +774,8 @@ tuples as atomic labels on an axis, by passing <code class="docutils literal not
 </pre></div>
 </div>
 <p>The reason that the <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> matters is that it can allow you to do
-grouping, selection, and reshaping operations as we will describe below and in
-subsequent areas of the documentation. As you will see in later sections, you
+grouping, selection, and reshaping operations, as described below and in
+later parts of the documentation. As you will see in later sections, you
 can find yourself working with hierarchically-indexed data without creating a
 <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> explicitly yourself. However, when loading data from a file, you
 may wish to generate your own <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> when preparing the data set.</p>
@@ -925,7 +920,7 @@ For example:</p>
 <span class="gh">Out[30]: </span><span class="go">FrozenList([['bar', 'baz', 'foo', 'qux'], ['one', 'two']])</span>
 </pre></div>
 </div>
-<p>This is done to avoid a recomputation of the levels in order to make slicing
+<p>This is done to avoid a recomputation of the levels to make slicing
 highly performant. If you want to see only the used levels, you can use the
 <a class="reference internal" href="../reference/api/pandas.MultiIndex.get_level_values.html#pandas.MultiIndex.get_level_values" title="pandas.MultiIndex.get_level_values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_level_values()</span></code></a> method.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [31]: </span><span class="n">df</span><span class="p">[[</span><span class="s2">"foo"</span><span class="p">,</span> <span class="s2">"qux"</span><span class="p">]]</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -1694,50 +1689,50 @@ they need to be sorted. As with any index, you can use <a class="reference inter
 
 <span class="gp">In [107]: </span><span class="n">s</span>
 <span class="gh">Out[107]: </span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">baz  two    0.600178</span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">qux  two    0.132885</span>
-<span class="go">bar  two   -0.023688</span>
-<span class="go">qux  one    2.410179</span>
-<span class="go">foo  two    1.450520</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">foo  two   -0.493662</span>
+<span class="go">qux  two    0.600178</span>
+<span class="go">baz  two    0.274230</span>
+<span class="go">bar  two    0.132885</span>
+<span class="go">     one   -0.023688</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">baz  one    1.450520</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [108]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
 <span class="gh">Out[108]: </span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">     two    0.600178</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">     two    1.450520</span>
-<span class="go">qux  one    2.410179</span>
+<span class="go">bar  one   -0.023688</span>
 <span class="go">     two    0.132885</span>
+<span class="go">baz  one    1.450520</span>
+<span class="go">     two    0.274230</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">     two   -0.493662</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">     two    0.600178</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [109]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gh">Out[109]: </span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">     two    0.600178</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">     two    1.450520</span>
-<span class="go">qux  one    2.410179</span>
+<span class="go">bar  one   -0.023688</span>
 <span class="go">     two    0.132885</span>
+<span class="go">baz  one    1.450520</span>
+<span class="go">     two    0.274230</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">     two   -0.493662</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">     two    0.600178</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [110]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="gh">Out[110]: </span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">qux  one    2.410179</span>
-<span class="go">bar  two   -0.023688</span>
-<span class="go">baz  two    0.600178</span>
-<span class="go">foo  two    1.450520</span>
-<span class="go">qux  two    0.132885</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">baz  one    1.450520</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">bar  two    0.132885</span>
+<span class="go">baz  two    0.274230</span>
+<span class="go">foo  two   -0.493662</span>
+<span class="go">qux  two    0.600178</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -1748,27 +1743,27 @@ are named.</p>
 <span class="gp">In [112]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"L1"</span><span class="p">)</span>
 <span class="gh">Out[112]: </span>
 <span class="go">L1   L2 </span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">     two    0.600178</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">     two    1.450520</span>
-<span class="go">qux  one    2.410179</span>
+<span class="go">bar  one   -0.023688</span>
 <span class="go">     two    0.132885</span>
+<span class="go">baz  one    1.450520</span>
+<span class="go">     two    0.274230</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">     two   -0.493662</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">     two    0.600178</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [113]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"L2"</span><span class="p">)</span>
 <span class="gh">Out[113]: </span>
 <span class="go">L1   L2 </span>
-<span class="go">bar  one    0.274230</span>
-<span class="go">baz  one    1.519970</span>
-<span class="go">foo  one   -0.493662</span>
-<span class="go">qux  one    2.410179</span>
-<span class="go">bar  two   -0.023688</span>
-<span class="go">baz  two    0.600178</span>
-<span class="go">foo  two    1.450520</span>
-<span class="go">qux  two    0.132885</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">baz  one    1.450520</span>
+<span class="go">foo  one    2.410179</span>
+<span class="go">qux  one    1.519970</span>
+<span class="go">bar  two    0.132885</span>
+<span class="go">baz  two    0.274230</span>
+<span class="go">foo  two   -0.493662</span>
+<span class="go">qux  two    0.600178</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -2013,8 +2008,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [145]: </span><span class="o">%</span><span class="k">timeit</span> arr[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> arr.take(indexer, axis=0)
 <span class="gp">   .....: </span>
-<span class="go">258 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">36.9 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">404 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">64 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [146]: </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
@@ -2022,8 +2017,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [147]: </span><span class="o">%</span><span class="k">timeit</span> ser.iloc[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> ser.take(indexer)
 <span class="gp">   .....: </span>
-<span class="go">153 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">65.9 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">207 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">148 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 </section>
@@ -2032,7 +2027,7 @@ faster than fancy indexing.</p>
 <p>We have discussed <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> in the previous sections pretty extensively.
 See the <a class="reference internal" href="timeseries.html#timeseries-overview"><span class="std std-ref">time series overview</span></a> for <code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code>
 and <code class="docutils literal notranslate"><span class="pre">PeriodIndex</span></code> documentation, and the <a class="reference internal" href="timedeltas.html#timedeltas-index"><span class="std std-ref">TimedeltaIndex documentation</span></a> for <code class="docutils literal notranslate"><span class="pre">TimedeltaIndex</span></code>.</p>
-<p>In the following sub-sections we will highlight some other index types.</p>
+<p>The following sections describe some other index types.</p>
 <section id="categoricalindex">
 <span id="advanced-categoricalindex"></span><h3>CategoricalIndex<a class="headerlink" href="#categoricalindex" title="Link to this heading">#</a></h3>
 <p><a class="reference internal" href="../reference/api/pandas.CategoricalIndex.html#pandas.CategoricalIndex" title="pandas.CategoricalIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">CategoricalIndex</span></code></a> is a type of index that is useful for supporting
@@ -2477,7 +2472,7 @@ datetime-like intervals:</p>
 <span class="go">              dtype='interval[timedelta64[us], right]')</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">freq</span></code> parameter can used to specify non-default frequencies, and can utilize a variety
+<p>The <code class="docutils literal notranslate"><span class="pre">freq</span></code> parameter can be used to specify non-default frequencies, and can use a variety
 of <a class="reference internal" href="timeseries.html#timeseries-offset-aliases"><span class="std std-ref">frequency aliases</span></a> with datetime-like intervals:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [219]: </span><span class="n">pd</span><span class="o">.</span><span class="n">interval_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
 <span class="gh">Out[219]: </span>

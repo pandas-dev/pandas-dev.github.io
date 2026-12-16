@@ -582,10 +582,11 @@
 <span id="missing-data"></span><h1>Working with missing data<a class="headerlink" href="#working-with-missing-data" title="Link to this heading">#</a></h1>
 <section id="values-considered-missing">
 <h2>Values considered “missing”<a class="headerlink" href="#values-considered-missing" title="Link to this heading">#</a></h2>
-<p>pandas uses different sentinel values to represent a missing (also referred to as NA)
+<p>pandas uses different sentinel values for missing data (also called NA),
 depending on the data type.</p>
-<p><code class="docutils literal notranslate"><span class="pre">numpy.nan</span></code> for NumPy data types. The disadvantage of using NumPy data types
-is that the original data type will be coerced to <code class="docutils literal notranslate"><span class="pre">np.float64</span></code> or <code class="docutils literal notranslate"><span class="pre">object</span></code>.</p>
+<p>For NumPy data types, pandas uses <code class="docutils literal notranslate"><span class="pre">numpy.nan</span></code>. This can change the original
+data type: for example, an integer array with a missing value becomes
+<code class="docutils literal notranslate"><span class="pre">np.float64</span></code>, and a boolean array becomes <code class="docutils literal notranslate"><span class="pre">object</span></code>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">reindex</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 <span class="gh">Out[1]: </span>
 <span class="go">0    1.0</span>
@@ -644,7 +645,7 @@ For typing applications, use <code class="xref py py-class docutils literal notr
 <span class="go">dtype: bool[pyarrow]</span>
 </pre></div>
 </div>
-<p>To detect these missing value, use the <a class="reference internal" href="../reference/api/pandas.isna.html#pandas.isna" title="pandas.isna"><code class="xref py py-func docutils literal notranslate"><span class="pre">isna()</span></code></a> or <a class="reference internal" href="../reference/api/pandas.notna.html#pandas.notna" title="pandas.notna"><code class="xref py py-func docutils literal notranslate"><span class="pre">notna()</span></code></a> methods.</p>
+<p>To detect missing values, use <a class="reference internal" href="../reference/api/pandas.isna.html#pandas.isna" title="pandas.isna"><code class="xref py py-func docutils literal notranslate"><span class="pre">isna()</span></code></a> or <a class="reference internal" href="../reference/api/pandas.notna.html#pandas.notna" title="pandas.notna"><code class="xref py py-func docutils literal notranslate"><span class="pre">notna()</span></code></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2020-01-01"</span><span class="p">),</span> <span class="n">pd</span><span class="o">.</span><span class="n">NaT</span><span class="p">])</span>
 
 <span class="gp">In [9]: </span><span class="n">ser</span>

@@ -580,8 +580,7 @@
                   
   <section id="group-by-split-apply-combine">
 <span id="groupby"></span><h1>Group by: split-apply-combine<a class="headerlink" href="#group-by-split-apply-combine" title="Link to this heading">#</a></h1>
-<p>By “group by” we are referring to a process involving one or more of the following
-steps:</p>
+<p>Grouping data involves one or more of these steps:</p>
 <ul class="simple">
 <li><p><strong>Splitting</strong> the data into groups based on some criteria.</p></li>
 <li><p><strong>Applying</strong> a function to each group independently.</p></li>
@@ -612,14 +611,12 @@ that evaluates to True or False. Some examples:</p>
 </ul>
 </li>
 </ul>
-<p>Many of these operations are defined on GroupBy objects. These operations are similar
-to those of the <a class="reference internal" href="basics.html#basics-aggregate"><span class="std std-ref">aggregating API</span></a>,
+<p>GroupBy objects provide many of these operations, which are similar to those in the
+<a class="reference internal" href="basics.html#basics-aggregate"><span class="std std-ref">aggregation API</span></a>,
 <a class="reference internal" href="window.html#window-overview"><span class="std std-ref">window API</span></a>, and <a class="reference internal" href="timeseries.html#timeseries-aggregate"><span class="std std-ref">resample API</span></a>.</p>
-<p>It is possible that a given operation does not fall into one of these categories or
-is some combination of them. In such a case, it may be possible to compute the
-operation using GroupBy’s <code class="docutils literal notranslate"><span class="pre">apply</span></code> method. This method will examine the results of the
-apply step and try to sensibly combine them into a single result if it doesn’t fit into either
-of the above three categories.</p>
+<p>Some operations do not fit neatly into one of these categories. You may be able
+to perform them with GroupBy’s <code class="docutils literal notranslate"><span class="pre">apply</span></code> method, which combines the results
+from each group into a single result.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>An operation that is split into multiple steps using built-in GroupBy operations
@@ -633,9 +630,8 @@ a SQL-based tool (or <code class="docutils literal notranslate"><span class="pre
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Column1</span><span class="p">,</span><span class="w"> </span><span class="n">Column2</span>
 </pre></div>
 </div>
-<p>We aim to make operations like this natural and easy to express using
-pandas. We’ll address each area of GroupBy functionality, then provide some
-non-trivial examples / use cases.</p>
+<p>pandas makes these operations easy to express. This guide covers the GroupBy
+features and then shows examples.</p>
 <p>See the <a class="reference internal" href="cookbook.html#cookbook-grouping"><span class="std std-ref">cookbook</span></a> for some advanced strategies.</p>
 <section id="splitting-an-object-into-groups">
 <span id="groupby-split"></span><h2>Splitting an object into groups<a class="headerlink" href="#splitting-an-object-into-groups" title="Link to this heading">#</a></h2>
@@ -1134,7 +1130,7 @@ object in a similar way as the one used to get a column from a DataFrame, you ca
 </div>
 <p>This is mainly syntactic sugar for the alternative, which is much more verbose:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [69]: </span><span class="n">df</span><span class="p">[</span><span class="s2">"C"</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"A"</span><span class="p">])</span>
-<span class="gh">Out[69]: </span><span class="go">&lt;pandas.api.typing.SeriesGroupBy object at 0x74e5a68c3b70&gt;</span>
+<span class="gh">Out[69]: </span><span class="go">&lt;pandas.api.typing.SeriesGroupBy object at 0x70e8f624dde0&gt;</span>
 </pre></div>
 </div>
 <p>Additionally, this method avoids recomputing the internal grouping information
@@ -1522,7 +1518,7 @@ provided <code class="docutils literal notranslate"><span class="pre">Series</sp
 <p class="admonition-title">Note</p>
 <p>Aggregating with a UDF is often less performant than using
 the pandas built-in methods on GroupBy. Consider breaking up a complex operation
-into a chain of operations that utilize the built-in methods.</p>
+into a chain of operations that use the built-in methods.</p>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [97]: </span><span class="n">animals</span>
 <span class="gh">Out[97]: </span>
@@ -1937,7 +1933,7 @@ supported, a fast path is used starting from the <em>second</em> chunk.</p></li>
 <p class="admonition-title">Note</p>
 <p>Transforming by supplying <code class="docutils literal notranslate"><span class="pre">transform</span></code> with a UDF is
 often less performant than using the built-in methods on GroupBy.
-Consider breaking up a complex operation into a chain of operations that utilize
+Consider breaking up a complex operation into a chain of operations that use
 the built-in methods.</p>
 <p>All of the examples in this section can be made more performant by calling
 built-in methods instead of using UDFs.
@@ -2392,7 +2388,7 @@ more than 90% of the total volume within each group.</p>
 <p class="admonition-title">Note</p>
 <p>Filtering by supplying <code class="docutils literal notranslate"><span class="pre">filter</span></code> with a User-Defined Function (UDF) is
 often less performant than using the built-in methods on GroupBy.
-Consider breaking up a complex operation into a chain of operations that utilize
+Consider breaking up a complex operation into a chain of operations that use
 the built-in methods.</p>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">filter</span></code> method takes a User-Defined Function (UDF) that, when applied to
@@ -3264,7 +3260,7 @@ introduction</span></a> and the
 <section id="groupby-by-indexer-to-resample-data">
 <h3>GroupBy by indexer to ‘resample’ data<a class="headerlink" href="#groupby-by-indexer-to-resample-data" title="Link to this heading">#</a></h3>
 <p>Resampling produces new hypothetical samples (resamples) from already existing observed data or from a model that generates data. These new samples are similar to the pre-existing samples.</p>
-<p>In order for resample to work on indices that are non-datetimelike, the following procedure can be utilized.</p>
+<p>To resample data whose index isn’t datetime-like, use the following approach.</p>
 <p>In the following examples, <strong>df.index // 5</strong> returns an integer array which is used to determine what gets selected for the groupby operation.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

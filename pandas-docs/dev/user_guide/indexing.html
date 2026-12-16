@@ -580,35 +580,27 @@
                   
   <section id="indexing-and-selecting-data">
 <span id="indexing"></span><h1>Indexing and selecting data<a class="headerlink" href="#indexing-and-selecting-data" title="Link to this heading">#</a></h1>
-<p>The axis labeling information in pandas objects serves many purposes:</p>
+<p>Labels on pandas objects serve several purposes:</p>
 <ul class="simple">
-<li><p>Identifies data (i.e. provides <em>metadata</em>) using known indicators,
-important for analysis, visualization, and interactive console display.</p></li>
-<li><p>Enables automatic and explicit data alignment.</p></li>
-<li><p>Allows intuitive getting and setting of subsets of the data set.</p></li>
+<li><p>They identify data and provide context for analysis, charts, and display.</p></li>
+<li><p>They let pandas align data automatically or explicitly.</p></li>
+<li><p>They let you select and change parts of a dataset.</p></li>
 </ul>
-<p>In this section, we will focus on the final point: namely, how to slice, dice,
-and generally get and set subsets of pandas objects. The primary focus will be
-on Series and DataFrame as they have received more development attention in
-this area.</p>
+<p>This section focuses on selecting and changing parts of pandas objects,
+especially <code class="docutils literal notranslate"><span class="pre">Series</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The Python and NumPy indexing operators <code class="docutils literal notranslate"><span class="pre">[]</span></code> and attribute operator <code class="docutils literal notranslate"><span class="pre">.</span></code>
-provide quick and easy access to pandas data structures across a wide range
-of use cases. This makes interactive work intuitive, as there’s little new
-to learn if you already know how to deal with Python dictionaries and NumPy
-arrays. However, since the type of the data to be accessed isn’t known in
-advance, directly using standard operators has some optimization limits. For
-production code, we recommended that you take advantage of the optimized
-pandas data access methods exposed in this chapter.</p>
+<p>The Python operators <code class="docutils literal notranslate"><span class="pre">[]</span></code> and <code class="docutils literal notranslate"><span class="pre">.</span></code> provide quick access to pandas data.
+If you know Python dictionaries or NumPy arrays, these operators will feel
+familiar. However, because they must handle many kinds of input, they
+are harder to optimize. For production code, use the optimized pandas
+access methods described in this chapter.</p>
 </div>
 <p>See the <a class="reference internal" href="advanced.html#advanced"><span class="std std-ref">MultiIndex / Advanced Indexing</span></a> for <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> and more advanced indexing documentation.</p>
 <p>See the <a class="reference internal" href="cookbook.html#cookbook-selection"><span class="std std-ref">cookbook</span></a> for some advanced strategies.</p>
 <section id="different-choices-for-indexing">
 <span id="indexing-choice"></span><h2>Different choices for indexing<a class="headerlink" href="#different-choices-for-indexing" title="Link to this heading">#</a></h2>
-<p>Object selection has had a number of user-requested additions in order to
-support more explicit location based indexing. pandas now supports three types
-of multi-axis indexing.</p>
+<p>pandas supports three types of multi-axis indexing.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">.loc</span></code> is primarily label based, but may also be used with a boolean array. <code class="docutils literal notranslate"><span class="pre">.loc</span></code> will raise <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> when the items are not found. Allowed inputs are:</p>
 <ul class="simple">
@@ -753,7 +745,7 @@ indexing functionality:</p>
 <p>None of the indexing functionality is time series specific unless
 specifically stated.</p>
 </div>
-<p>Thus, as per above, we have the most basic indexing using <code class="docutils literal notranslate"><span class="pre">[]</span></code>:</p>
+<p>Here is the most basic indexing, using <code class="docutils literal notranslate"><span class="pre">[]</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'A'</span><span class="p">]</span>
 
 <span class="gp">In [9]: </span><span class="n">s</span><span class="p">[</span><span class="n">dates</span><span class="p">[</span><span class="mi">5</span><span class="p">]]</span>
@@ -1252,7 +1244,7 @@ using integers in a <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 </div>
-<p>pandas provides a suite of methods in order to have <strong>purely label based indexing</strong>. This is a strict inclusion based protocol.
+<p>pandas provides a suite of methods to have <strong>purely label based indexing</strong>. This is a strict inclusion based protocol.
 Every label asked for must be in the index, or a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> will be raised.
 When slicing, both the start bound <strong>AND</strong> the stop bound are <em>included</em>, if present in the index.
 Integers are valid labels, but they refer to the label <strong>and not the position</strong>.</p>
@@ -1496,7 +1488,7 @@ while <em>step</em> skips positions within that range, regardless of the index t
 </section>
 <section id="selection-by-position">
 <span id="indexing-integer"></span><h2>Selection by position<a class="headerlink" href="#selection-by-position" title="Link to this heading">#</a></h2>
-<p>pandas provides a suite of methods in order to get <strong>purely integer based indexing</strong>. The semantics follow closely Python and NumPy slicing. These are <code class="docutils literal notranslate"><span class="pre">0-based</span></code> indexing. When slicing, the start bound is <em>included</em>, while the upper bound is <em>excluded</em>. Trying to use a non-integer, even a <strong>valid</strong> label will raise an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>.</p>
+<p>pandas provides a suite of methods to get <strong>purely integer based indexing</strong>. The semantics follow closely Python and NumPy slicing. These are <code class="docutils literal notranslate"><span class="pre">0-based</span></code> indexing. When slicing, the start bound is <em>included</em>, while the upper bound is <em>excluded</em>. Trying to use a non-integer, even a <strong>valid</strong> label will raise an <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">.iloc</span></code> attribute is the primary access method. The following are valid inputs:</p>
 <ul class="simple">
 <li><p>An integer e.g. <code class="docutils literal notranslate"><span class="pre">5</span></code>.</p></li>
@@ -1926,7 +1918,7 @@ without using a temporary variable.</p>
 </div>
 <section id="reindexing">
 <h3>Reindexing<a class="headerlink" href="#reindexing" title="Link to this heading">#</a></h3>
-<p>The idiomatic way to achieve selecting potentially not-found elements is via <code class="docutils literal notranslate"><span class="pre">.reindex()</span></code>. See also the section on <a class="reference internal" href="basics.html#basics-reindexing"><span class="std std-ref">reindexing</span></a>.</p>
+<p>The idiomatic way to achieve selecting potentially not-found elements is via <code class="docutils literal notranslate"><span class="pre">.reindex()</span></code>. See also <a class="reference internal" href="basics.html#basics-reindexing"><span class="std std-ref">reindexing</span></a>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [126]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 
 <span class="gp">In [127]: </span><span class="n">s</span><span class="o">.</span><span class="n">reindex</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
@@ -2244,9 +2236,9 @@ time is slow. See <a class="reference internal" href="merging.html#merging-appen
 </section>
 <section id="fast-scalar-value-getting-and-setting">
 <span id="indexing-basics-get-value"></span><h2>Fast scalar value getting and setting<a class="headerlink" href="#fast-scalar-value-getting-and-setting" title="Link to this heading">#</a></h2>
-<p>Since indexing with <code class="docutils literal notranslate"><span class="pre">[]</span></code> must handle a lot of cases (single-label access,
-slicing, boolean indexing, etc.), it has a bit of overhead in order to figure
-out what you’re asking for. If you only want to access a scalar value, the
+<p>Indexing with <code class="docutils literal notranslate"><span class="pre">[]</span></code> handles many cases (single labels, slicing, boolean
+indexing, etc.), so it takes a little extra time to work out what you’re
+asking for. If you only want to access a scalar value, the
 fastest way is to use the <code class="docutils literal notranslate"><span class="pre">at</span></code> and <code class="docutils literal notranslate"><span class="pre">iat</span></code> methods, which are implemented on
 all of the data structures.</p>
 <p>Similarly to <code class="docutils literal notranslate"><span class="pre">loc</span></code>, <code class="docutils literal notranslate"><span class="pre">at</span></code> provides <strong>label</strong> based scalar lookups, while, <code class="docutils literal notranslate"><span class="pre">iat</span></code> provides <strong>integer</strong> based lookups analogously to <code class="docutils literal notranslate"><span class="pre">iloc</span></code></p>
@@ -3121,7 +3113,7 @@ having to specify which frame you’re interested in querying</p>
 <span class="gp">In [280]: </span><span class="n">expr</span> <span class="o">=</span> <span class="s1">'0.0 &lt;= a &lt;= c &lt;= 0.5'</span>
 
 <span class="gp">In [281]: </span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">frame</span><span class="p">:</span> <span class="n">frame</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">expr</span><span class="p">),</span> <span class="p">[</span><span class="n">df</span><span class="p">,</span> <span class="n">df2</span><span class="p">])</span>
-<span class="gh">Out[281]: </span><span class="go">&lt;map at 0x74e5ac91a600&gt;</span>
+<span class="gh">Out[281]: </span><span class="go">&lt;map at 0x70e8f4a1d280&gt;</span>
 </pre></div>
 </div>
 </section>
@@ -3741,7 +3733,7 @@ It is also possible to give an explicit dtype when instantiating an <a class="re
 </div>
 <section id="setting-metadata">
 <span id="indexing-set-metadata"></span><h3>Setting metadata<a class="headerlink" href="#setting-metadata" title="Link to this heading">#</a></h3>
-<p>Indexes are “mostly immutable”, but it is possible to set and change their
+<p>Indexes are “mostly immutable”, but you can set and change their
 <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute. You can use the <code class="docutils literal notranslate"><span class="pre">rename</span></code>, <code class="docutils literal notranslate"><span class="pre">set_names</span></code> to set these attributes
 directly, and they default to returning a copy.</p>
 <p>See <a class="reference internal" href="advanced.html#advanced"><span class="std std-ref">Advanced Indexing</span></a> for usage of MultiIndexes.</p>

@@ -582,10 +582,9 @@
                   
   <section id="windowing-operations">
 <span id="window"></span><h1>Windowing operations<a class="headerlink" href="#windowing-operations" title="Link to this heading">#</a></h1>
-<p>pandas contains a compact set of APIs for performing windowing operations - an operation that performs
-an aggregation over a sliding partition of values. The API functions similarly to the <code class="docutils literal notranslate"><span class="pre">groupby</span></code> API
-in that <a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> and <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> call the windowing method with
-necessary parameters and then subsequently call the aggregation function.</p>
+<p>pandas provides APIs for window operations, which apply an aggregation to a
+moving subset of values. As with <code class="docutils literal notranslate"><span class="pre">groupby</span></code>, call a window method on a
+<a class="reference internal" href="../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a> or <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a>, then call an aggregation method.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
 
 <span class="gp">In [2]: </span><span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -598,8 +597,10 @@ necessary parameters and then subsequently call the aggregation function.</p>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
-<p>The windows are formed by looking back the length of the window from the current observation.
-The result above can be derived by taking the sum of the following windowed partitions of data:</p>
+<p>Each window ends at the current value and spans <code class="docutils literal notranslate"><span class="pre">window</span></code> observations.
+For an integer window like this one, a window with fewer values than that,
+such as the first one here, gives <code class="docutils literal notranslate"><span class="pre">NaN</span></code> by default (see <code class="docutils literal notranslate"><span class="pre">min_periods</span></code>).
+The example above sums these windows:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [3]: </span><span class="k">for</span> <span class="n">window</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">2</span><span class="p">):</span>
 <span class="gp">   ...: </span>    <span class="nb">print</span><span class="p">(</span><span class="n">window</span><span class="p">)</span>
 <span class="gp">   ...: </span>
@@ -720,7 +721,7 @@ to compute the rolling sums to preserve accuracy as much as possible.</p>
 <p>Some windowing operations also support the <code class="docutils literal notranslate"><span class="pre">method='table'</span></code> option in the constructor which
 performs the windowing operation over an entire <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> instead of a single column at a time.
 This can provide a useful performance benefit for a <a class="reference internal" href="../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> with many columns
-or the ability to utilize other columns during the windowing
+or the ability to use other columns during the windowing
 operation. The <code class="docutils literal notranslate"><span class="pre">method='table'</span></code> option can only be used if <code class="docutils literal notranslate"><span class="pre">engine='numba'</span></code> is specified
 in the corresponding method call.</p>
 <p>For example, a <a class="reference external" href="https://en.wikipedia.org/wiki/Weighted_arithmetic_mean">weighted mean</a> calculation can
@@ -1286,7 +1287,7 @@ for more details.</p>
 <span id="window-weighted"></span><h2>Weighted window<a class="headerlink" href="#weighted-window" title="Link to this heading">#</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">win_type</span></code> argument in <code class="docutils literal notranslate"><span class="pre">.rolling</span></code> generates a weighted window that is commonly used in filtering
 and spectral estimation. <code class="docutils literal notranslate"><span class="pre">win_type</span></code> must be a string that corresponds to a <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/signal.windows.html#module-scipy.signal.windows">scipy.signal window function</a>.
-Scipy must be installed in order to use these windows, and supplementary arguments
+Scipy must be installed to use these windows, and supplementary arguments
 that the Scipy window methods take must be specified in the aggregation function.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [70]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
 
@@ -1419,7 +1420,7 @@ When <code class="docutils literal notranslate"><span class="pre">adjust=False</
 Therefore, there is an assumption that <span class="math notranslate nohighlight">\(x_0\)</span> is not an ordinary value
 but rather an exponentially weighted moment of the infinite series up to that
 point.</p>
-<p>One must have <span class="math notranslate nohighlight">\(0 &lt; \alpha \leq 1\)</span>, and while it is possible to pass
+<p><span class="math notranslate nohighlight">\(\alpha\)</span> must satisfy <span class="math notranslate nohighlight">\(0 &lt; \alpha \leq 1\)</span>. While you can pass
 <span class="math notranslate nohighlight">\(\alpha\)</span> directly, it’s often easier to think about either the
 <strong>span</strong>, <strong>center of mass (com)</strong> or <strong>half-life</strong> of an EW moment:</p>
 <div class="math notranslate nohighlight">

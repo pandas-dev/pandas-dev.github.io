@@ -580,12 +580,10 @@
                   
   <section id="user-defined-functions-udfs">
 <span id="udf"></span><h1>User-Defined Functions (UDFs)<a class="headerlink" href="#user-defined-functions-udfs" title="Link to this heading">#</a></h1>
-<p>In pandas, User-Defined Functions (UDFs) provide a way to extend the library’s
-functionality by allowing users to apply custom computations to their data. While
-pandas comes with a set of built-in functions for data manipulation, UDFs offer
-flexibility when built-in methods are not sufficient. These functions can be
-applied at different levels: element-wise, row-wise, column-wise, or group-wise,
-and behave differently depending on the method used.</p>
+<p>pandas’ built-in methods cover many common operations. When they are not enough,
+you can use a user-defined function (UDF) to apply a custom computation to your
+data. Depending on the method, a UDF can run on each value, row, column, or
+group, and the methods behave differently.</p>
 <p>Here’s a simple example to illustrate a UDF applied to a Series:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [1]: </span><span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
 
@@ -605,11 +603,9 @@ and behave differently depending on the method used.</p>
 </div>
 <section id="why-not-to-use-user-defined-functions">
 <h2>Why Not To Use User-Defined Functions<a class="headerlink" href="#why-not-to-use-user-defined-functions" title="Link to this heading">#</a></h2>
-<p>While UDFs provide flexibility, they come with significant drawbacks, primarily
-related to performance and behavior. When using UDFs, pandas must perform inference
-on the result, and that inference could be incorrect. Furthermore, unlike vectorized operations,
-UDFs are slower because pandas can’t optimize their computations, leading to
-inefficient processing.</p>
+<p>UDFs are flexible, but they can be slower than built-in methods and vectorized
+operations. pandas must infer the result of a UDF, and that inference may be
+incorrect. It also cannot optimize a custom function’s computation.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>In general, most tasks can and should be accomplished using pandas’ built-in methods or vectorized operations.</p>
@@ -1002,8 +998,8 @@ Python code by compiling Python functions to optimized machine code at runtime.<
 especially for computationally heavy tasks.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>You may also refer to the user guide on <a class="reference internal" href="enhancingperf.html#enhancingperf-numba"><span class="std std-ref">Enhancing performance</span></a>
-for a more detailed guide to using <strong>Numba</strong>.</p>
+<p>For a more detailed guide to using <strong>Numba</strong>, see
+<a class="reference internal" href="enhancingperf.html#enhancingperf-numba"><span class="std std-ref">Enhancing performance</span></a>.</p>
 </div>
 </section>
 <section id="using-dataframe-pipe-for-composable-logic">

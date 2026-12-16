@@ -580,11 +580,10 @@
                   
   <section id="io-tools-text-csv-hdf5">
 <span id="io"></span><h1>IO tools (text, CSV, HDF5, …)<a class="headerlink" href="#io-tools-text-csv-hdf5" title="Link to this heading">#</a></h1>
-<p>The pandas I/O API is a set of top level <code class="docutils literal notranslate"><span class="pre">reader</span></code> functions accessed like
-<a class="reference internal" href="../reference/api/pandas.read_csv.html#pandas.read_csv" title="pandas.read_csv"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.read_csv()</span></code></a> that generally return a pandas object. The corresponding
-<code class="docutils literal notranslate"><span class="pre">writer</span></code> functions are object methods that are accessed like
-<a class="reference internal" href="../reference/api/pandas.DataFrame.to_csv.html#pandas.DataFrame.to_csv" title="pandas.DataFrame.to_csv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.to_csv()</span></code></a>. Below is a table containing available <code class="docutils literal notranslate"><span class="pre">readers</span></code> and
-<code class="docutils literal notranslate"><span class="pre">writers</span></code>.</p>
+<p>The pandas I/O API provides top-level reader functions, such as
+<a class="reference internal" href="../reference/api/pandas.read_csv.html#pandas.read_csv" title="pandas.read_csv"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.read_csv()</span></code></a>, that return pandas objects. The corresponding writer
+functions are methods on pandas objects, such as <a class="reference internal" href="../reference/api/pandas.DataFrame.to_csv.html#pandas.DataFrame.to_csv" title="pandas.DataFrame.to_csv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.to_csv()</span></code></a>. The
+table below lists the available readers and writers.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 12.0%" />
@@ -1867,7 +1866,7 @@ opened in text or binary mode.</p>
 <p><span class="versionmodified deprecated">Deprecated since version 3.1.0: </span>The <code class="docutils literal notranslate"><span class="pre">float_precision</span></code> parameter is deprecated. All float precision
 modes now use the same converter.</p>
 </div>
-<p>The parameter <code class="docutils literal notranslate"><span class="pre">float_precision</span></code> can be specified in order to use
+<p>The parameter <code class="docutils literal notranslate"><span class="pre">float_precision</span></code> can be specified to use
 a specific floating-point converter during parsing with the C engine.
 The options are the ordinary converter, the high-precision converter, and
 the round-trip converter (which is guaranteed to round-trip values after
@@ -2597,7 +2596,7 @@ value will be an iterable object of type <code class="docutils literal notransla
 <span class="gp">   .....: </span>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
 <span class="gp">   .....: </span>        <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 <span class="gp">   .....: </span>
-<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x74e5a05ddd10&gt;</span>
+<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x70e8f6626b70&gt;</span>
 <span class="go">          0         1         2         3</span>
 <span class="go">0 -1.294524  0.413738  0.276662 -0.472035</span>
 <span class="go">1 -0.013960 -0.362543 -0.006154 -0.923061</span>
@@ -2803,7 +2802,7 @@ at <a class="reference external" href="https://filesystem-spec.readthedocs.io/en
 for those not included in the main <code class="docutils literal notranslate"><span class="pre">fsspec</span></code>
 distribution.</p>
 <p>You can also pass parameters directly to the backend driver. Since <code class="docutils literal notranslate"><span class="pre">fsspec</span></code> does not
-utilize the <code class="docutils literal notranslate"><span class="pre">AWS_S3_HOST</span></code> environment variable, we can directly define a
+use the <code class="docutils literal notranslate"><span class="pre">AWS_S3_HOST</span></code> environment variable, we can directly define a
 dictionary containing the endpoint_url and pass the object into the storage
 option parameter:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">storage_options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"client_kwargs"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"endpoint_url"</span><span class="p">:</span> <span class="s2">"http://127.0.0.1:5555"</span><span class="p">}}</span>
@@ -5657,7 +5656,7 @@ to be read.</p>
 <p>The compression type can be an explicit parameter or be inferred from the file extension.
 If ‘infer’, then use <code class="docutils literal notranslate"><span class="pre">gzip</span></code>, <code class="docutils literal notranslate"><span class="pre">bz2</span></code>, <code class="docutils literal notranslate"><span class="pre">zip</span></code>, <code class="docutils literal notranslate"><span class="pre">xz</span></code>, <code class="docutils literal notranslate"><span class="pre">zstd</span></code> if filename ends in <code class="docutils literal notranslate"><span class="pre">'.gz'</span></code>, <code class="docutils literal notranslate"><span class="pre">'.bz2'</span></code>, <code class="docutils literal notranslate"><span class="pre">'.zip'</span></code>,
 <code class="docutils literal notranslate"><span class="pre">'.xz'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'.zst'</span></code>, respectively.</p>
-<p>The compression parameter can also be a <code class="docutils literal notranslate"><span class="pre">dict</span></code> in order to pass options to the
+<p>The compression parameter can also be a <code class="docutils literal notranslate"><span class="pre">dict</span></code> to pass options to the
 compression protocol. It must have a <code class="docutils literal notranslate"><span class="pre">'method'</span></code> key set to the name
 of the compression protocol, which must be one of
 {<code class="docutils literal notranslate"><span class="pre">'zip'</span></code>, <code class="docutils literal notranslate"><span class="pre">'gzip'</span></code>, <code class="docutils literal notranslate"><span class="pre">'bz2'</span></code>, <code class="docutils literal notranslate"><span class="pre">'xz'</span></code>, <code class="docutils literal notranslate"><span class="pre">'zstd'</span></code>}. All other key-value pairs are passed to
@@ -5777,7 +5776,7 @@ the underlying compression library.</p>
 <span class="go">Name: A, Length: 1000, dtype: float64</span>
 </pre></div>
 </div>
-<p>Passing options to the compression protocol in order to speed up compression:</p>
+<p>Passing options to the compression protocol to speed up compression:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [432]: </span><span class="n">df</span><span class="o">.</span><span class="n">to_pickle</span><span class="p">(</span><span class="s2">"data.pkl.gz"</span><span class="p">,</span> <span class="n">compression</span><span class="o">=</span><span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="s2">"gzip"</span><span class="p">,</span> <span class="s2">"compresslevel"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
 </pre></div>
 </div>

@@ -596,12 +596,12 @@
 </div>
 <div class="collapse" id="collapsedata">
     <div class="card-body">
-        <p class="card-text"><p>For this tutorial, air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> is used, made
-available by <a class="reference external" href="https://openaq.org">OpenAQ</a> and using the
+        <p class="card-text"><p>This tutorial uses air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> from
+<a class="reference external" href="https://openaq.org">OpenAQ</a>, downloaded with the
 <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.
-The <code class="docutils literal notranslate"><span class="pre">air_quality_no2.csv</span></code> data set provides <span class="math notranslate nohighlight">\(NO_2\)</span> values for
-the measurement stations <em>FR04014</em>, <em>BETR801</em> and <em>London Westminster</em>
-in respectively Paris, Antwerp and London.</p>
+The <code class="docutils literal notranslate"><span class="pre">air_quality_no2.csv</span></code> file contains <span class="math notranslate nohighlight">\(NO_2\)</span> measurements from
+stations <em>FR04014</em> (Paris), <em>BETR801</em> (Antwerp), and <em>London Westminster</em>
+(London).</p>
         </p>
         <a href="https://github.com/pandas-dev/pandas/tree/main/doc/data/air_quality_no2.csv" class="btn btn-dark btn-sm">To raw data</a>
     </div>
@@ -620,9 +620,9 @@ in respectively Paris, Antwerp and London.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">index_col=0</span></code> and <code class="docutils literal notranslate"><span class="pre">parse_dates=True</span></code> parameters passed to the <code class="docutils literal notranslate"><span class="pre">read_csv</span></code> function define
-the first (0th) column as index of the resulting <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> and convert the dates in the column
-to <a class="reference internal" href="../../reference/api/pandas.Timestamp.html#pandas.Timestamp" title="pandas.Timestamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timestamp</span></code></a>  objects, respectively.</p>
+<p><code class="docutils literal notranslate"><span class="pre">index_col=0</span></code> uses the first column as the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> index.
+<code class="docutils literal notranslate"><span class="pre">parse_dates=True</span></code> converts dates in that column to <a class="reference internal" href="../../reference/api/pandas.Timestamp.html#pandas.Timestamp" title="pandas.Timestamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timestamp</span></code></a>
+objects.</p>
 </div>
     </li>
 </ul>
@@ -635,8 +635,8 @@ to <a class="reference internal" href="../../reference/api/pandas.Timestamp.html
 </pre></div>
 </div>
 <img alt="../../_images/04_airqual_quick.svg" src="../../_images/04_airqual_quick.svg" />
-<p>With a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, pandas creates by default one line plot for each of
-the columns with numeric data.</p>
+<p>By default, pandas draws a line for each numeric column of a
+<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
     </li>
 </ul><ul class="task-bullet">
     <li><p>I want to plot only the columns of the data table with the data from Paris.</p>
@@ -647,10 +647,8 @@ the columns with numeric data.</p>
 </pre></div>
 </div>
 <img alt="../../_images/04_airqual_paris.svg" src="../../_images/04_airqual_paris.svg" />
-<p>To plot a specific column, use a selection method from the
-<a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a> in combination with the <a class="reference internal" href="../../reference/api/pandas.DataFrame.plot.html#pandas.DataFrame.plot" title="pandas.DataFrame.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a>
-method. Hence, the <a class="reference internal" href="../../reference/api/pandas.DataFrame.plot.html#pandas.DataFrame.plot" title="pandas.DataFrame.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a> method works on both <code class="docutils literal notranslate"><span class="pre">Series</span></code> and
-<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
+<p>To plot one column, select it as shown in the <a class="reference internal" href="03_subset_data.html#min-tut-03-subset"><span class="std std-ref">subset data tutorial</span></a>, then call <a class="reference internal" href="../../reference/api/pandas.DataFrame.plot.html#pandas.DataFrame.plot" title="pandas.DataFrame.plot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">plot()</span></code></a>. You can call this
+method on either a <code class="docutils literal notranslate"><span class="pre">Series</span></code> or a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
     </li>
 </ul><ul class="task-bullet">
     <li><p>I want to visually compare the <span class="math notranslate nohighlight">\(NO_2\)</span> values measured in London versus Paris.</p>
@@ -662,9 +660,8 @@ method. Hence, the <a class="reference internal" href="../../reference/api/panda
 </div>
 <img alt="../../_images/04_airqual_scatter.svg" src="../../_images/04_airqual_scatter.svg" />
     </li>
-</ul><p>Apart from the default <code class="docutils literal notranslate"><span class="pre">line</span></code> plot when using the <code class="docutils literal notranslate"><span class="pre">plot</span></code> function, a
-number of alternatives are available to plot data. Let’s use some
-standard Python to get an overview of the available plot methods:</p>
+</ul><p>Besides the default line plot, pandas offers other kinds of plots. This
+code lists them:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [11]: </span><span class="p">[</span>
 <span class="gp">   ....: </span>    <span class="n">method_name</span>
 <span class="gp">   ....: </span>    <span class="k">for</span> <span class="n">method_name</span> <span class="ow">in</span> <span class="nb">dir</span><span class="p">(</span><span class="n">air_quality</span><span class="o">.</span><span class="n">plot</span><span class="p">)</span>
@@ -687,13 +684,11 @@ standard Python to get an overview of the available plot methods:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In many development environments such as IPython and
-Jupyter Notebook, use the TAB button to get an overview of the available
-methods, for example <code class="docutils literal notranslate"><span class="pre">air_quality.plot.</span></code> + TAB.</p>
+<p>In IPython, Jupyter, and many other editors, press TAB to list the
+available methods. For example, type <code class="docutils literal notranslate"><span class="pre">air_quality.plot.</span></code> and press TAB.</p>
 </div>
-<p>One of the options is <a class="reference internal" href="../../reference/api/pandas.DataFrame.plot.box.html#pandas.DataFrame.plot.box" title="pandas.DataFrame.plot.box"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.plot.box()</span></code></a>, which refers to a
-<a class="reference external" href="https://en.wikipedia.org/wiki/Box_plot">boxplot</a>. The <code class="docutils literal notranslate"><span class="pre">box</span></code>
-method is applicable on the air quality example data:</p>
+<p>For example, <a class="reference internal" href="../../reference/api/pandas.DataFrame.plot.box.html#pandas.DataFrame.plot.box" title="pandas.DataFrame.plot.box"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.plot.box()</span></code></a> draws a
+<a class="reference external" href="https://en.wikipedia.org/wiki/Box_plot">box plot</a>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [12]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">box</span><span class="p">()</span>
 <span class="gh">Out[12]: </span><span class="go">&lt;Axes: &gt;</span>
 
@@ -702,7 +697,7 @@ method is applicable on the air quality example data:</p>
 </div>
 <img alt="../../_images/04_airqual_boxplot.svg" src="../../_images/04_airqual_boxplot.svg" />
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>For an introduction to plots other than the default line plot, see the user guide section about <a class="reference internal" href="../../user_guide/visualization.html#visualization-other"><span class="std std-ref">supported plot styles</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For plots other than the default line plot, see <a class="reference internal" href="../../user_guide/visualization.html#visualization-other"><span class="std std-ref">supported plot styles</span></a>.</p>
 </div><ul class="task-bullet">
     <li><p>I want each of the columns in a separate subplot.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [14]: </span><span class="n">axs</span> <span class="o">=</span> <span class="n">air_quality</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">area</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">subplots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -711,12 +706,11 @@ method is applicable on the air quality example data:</p>
 </pre></div>
 </div>
 <img alt="../../_images/04_airqual_area_subplot.svg" src="../../_images/04_airqual_area_subplot.svg" />
-<p>Separate subplots for each of the data columns are supported by the <code class="docutils literal notranslate"><span class="pre">subplots</span></code> argument
-of the <code class="docutils literal notranslate"><span class="pre">plot</span></code> functions. The builtin options available in each of the pandas plot
-functions are worth reviewing.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">subplots</span></code> argument draws each column in its own plot. The pandas
+plot functions have many other options worth exploring.</p>
     </li>
 </ul><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>Some more formatting options are explained in the user guide section on <a class="reference internal" href="../../user_guide/visualization.html#visualization-formatting"><span class="std std-ref">plot formatting</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more formatting options, see <a class="reference internal" href="../../user_guide/visualization.html#visualization-formatting"><span class="std std-ref">plot formatting</span></a>.</p>
 </div><ul class="task-bullet">
     <li><p>I want to further customize, extend or save the resulting plot.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [16]: </span><span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
@@ -734,11 +728,10 @@ functions are worth reviewing.</p>
 </div>
 <img alt="../../_images/04_airqual_customized.svg" src="../../_images/04_airqual_customized.svg" />
     </li>
-</ul><p>Each of the plot objects created by pandas is a
-<a class="reference external" href="https://matplotlib.org/">Matplotlib</a> object. As Matplotlib provides
-plenty of options to customize plots, making the link between pandas and
-Matplotlib explicit enables all the power of Matplotlib to the plot.
-This strategy is applied in the previous example:</p>
+</ul><p>Each plot that pandas creates is a <a class="reference external" href="https://matplotlib.org/">Matplotlib</a>
+object. Matplotlib has many options to customize plots. To use them,
+customize the Matplotlib object pandas returns, or create a figure first
+and have pandas draw on it, as in the previous example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axs</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>        <span class="c1"># Create an empty Matplotlib Figure and Axes</span>
 <span class="n">air_quality</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">area</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">axs</span><span class="p">)</span>                   <span class="c1"># Use pandas to put the area plot on the prepared Figure/Axes</span>
 <span class="n">axs</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"NO$_2$ concentration"</span><span class="p">)</span>          <span class="c1"># Do any Matplotlib customization you like</span>
@@ -748,9 +741,9 @@ This strategy is applied in the previous example:</p>
 </div>
 <div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">.plot.*</span></code> methods are applicable on both Series and DataFrames.</p></li>
-<li><p>By default, each of the columns is plotted as a different element
-(line, boxplot, …).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">.plot.*</span></code> methods work on both Series and DataFrames.</p></li>
+<li><p>By default, each column is plotted as a separate element
+(line, box, …).</p></li>
 <li><p>Any plot created by pandas is a Matplotlib object.</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">

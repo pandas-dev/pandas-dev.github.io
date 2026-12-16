@@ -593,19 +593,19 @@
 </div>
 <div class="collapse" id="collapsedata">
     <div class="card-body">
-        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as CSV. The data
-consists of the following data columns:</p>
+        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as a CSV file. It has
+these columns:</p>
 <ul class="simple">
-<li><p>PassengerId: Id of every passenger.</p></li>
-<li><p>Survived: Indication whether passenger survived. <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
-<li><p>Pclass: One out of the 3 ticket classes: Class <code class="docutils literal notranslate"><span class="pre">1</span></code>, Class <code class="docutils literal notranslate"><span class="pre">2</span></code> and Class <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+<li><p>PassengerId: ID of each passenger.</p></li>
+<li><p>Survived: Whether the passenger survived: <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
+<li><p>Pclass: Ticket class: <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, or <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
 <li><p>Name: Name of passenger.</p></li>
 <li><p>Sex: Gender of passenger.</p></li>
 <li><p>Age: Age of passenger in years.</p></li>
 <li><p>SibSp: Number of siblings or spouses aboard.</p></li>
 <li><p>Parch: Number of parents or children aboard.</p></li>
 <li><p>Ticket: Ticket number of passenger.</p></li>
-<li><p>Fare: Indicating the fare.</p></li>
+<li><p>Fare: Ticket price.</p></li>
 <li><p>Cabin: Cabin number of passenger.</p></li>
 <li><p>Embarked: Port of embarkation.</p></li>
 </ul>
@@ -647,8 +647,7 @@ consists of the following data columns:</p>
 <span class="go">Name: Age, dtype: float64</span>
 </pre></div>
 </div>
-<p>To select a single column, use square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> with the column
-name of the column of interest.</p>
+<p>Select one column by putting its name in square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
 <p>For more explanation, see <a class="reference external" href="https://python-public-policy.afeld.me/en/columbia/brackets.html">Brackets in Python and pandas</a>.</p>
     </li>
 </ul><p>Each column in a <a class="reference internal" href="../../reference/api/pandas.DataFrame.html#pandas.DataFrame" title="pandas.DataFrame"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a> is a <a class="reference internal" href="../../reference/api/pandas.Series.html#pandas.Series" title="pandas.Series"><code class="xref py py-class docutils literal notranslate"><span class="pre">Series</span></code></a>. As a single column is
@@ -663,10 +662,10 @@ by checking the type of the output:</p>
 <span class="gh">Out[7]: </span><span class="go">(891,)</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="../../reference/api/pandas.DataFrame.shape.html#pandas.DataFrame.shape" title="pandas.DataFrame.shape"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DataFrame.shape</span></code></a> is an attribute (remember <a class="reference internal" href="02_read_write.html#min-tut-02-read-write"><span class="std std-ref">tutorial on reading and writing</span></a>, do not use parentheses for attributes) of a
-pandas <code class="docutils literal notranslate"><span class="pre">Series</span></code> and <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> containing the number of rows and
-columns: <em>(nrows, ncolumns)</em>. A pandas Series is 1-dimensional and only
-the number of rows is returned.</p>
+<p><a class="reference internal" href="../../reference/api/pandas.DataFrame.shape.html#pandas.DataFrame.shape" title="pandas.DataFrame.shape"><code class="xref py py-attr docutils literal notranslate"><span class="pre">DataFrame.shape</span></code></a> is an attribute that gives the number of rows and
+columns as <em>(nrows, ncolumns)</em>. A <code class="docutils literal notranslate"><span class="pre">Series</span></code> has one dimension, so its
+<code class="docutils literal notranslate"><span class="pre">shape</span></code> contains only the number of rows. As with other attributes, do not
+add parentheses; see the <a class="reference internal" href="02_read_write.html#min-tut-02-read-write"><span class="std std-ref">reading and writing tutorial</span></a>.</p>
 <ul class="task-bullet">
     <li><p>I’m interested in the age and sex of the Titanic passengers.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">age_sex</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[[</span><span class="s2">"Age"</span><span class="p">,</span> <span class="s2">"Sex"</span><span class="p">]]</span>
@@ -681,15 +680,15 @@ the number of rows is returned.</p>
 <span class="go">4  35.0    male</span>
 </pre></div>
 </div>
-<p>To select multiple columns, use a list of column names within the
-selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>To select multiple columns, put a list of their names inside the selection
+brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
     </li>
 </ul><div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The inner square brackets define a
-<a class="reference external" href="https://docs.python.org/3/tutorial/datastructures.html#tut-morelists" title="(in Python v3.15)"><span class="xref std std-ref">Python list</span></a> with column names, whereas
-the outer square brackets are used to select the data from a pandas
-<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> as seen in the previous example.</p>
+<a class="reference external" href="https://docs.python.org/3/tutorial/datastructures.html#tut-morelists" title="(in Python v3.15)"><span class="xref std std-ref">Python list</span></a> of column names. The outer
+square brackets select data from the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, as in the previous
+example.</p>
 </div>
 <p>The returned data type is a pandas DataFrame:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="nb">type</span><span class="p">(</span><span class="n">titanic</span><span class="p">[[</span><span class="s2">"Age"</span><span class="p">,</span> <span class="s2">"Sex"</span><span class="p">]])</span>
@@ -700,10 +699,10 @@ the outer square brackets are used to select the data from a pandas
 <span class="gh">Out[11]: </span><span class="go">(891, 2)</span>
 </pre></div>
 </div>
-<p>The selection returned a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with 891 rows and 2 columns. Remember, a
-<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> is 2-dimensional with both a row and column dimension.</p>
+<p>The selection returned a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with 891 rows and 2 columns. A
+<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> has two dimensions: rows and columns.</p>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>For basic information on indexing, see the user guide section on <a class="reference internal" href="../../user_guide/indexing.html#indexing-basics"><span class="std std-ref">indexing and selecting data</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For the basics of indexing, see <a class="reference internal" href="../../user_guide/indexing.html#indexing-basics"><span class="std std-ref">indexing and selecting data</span></a>.</p>
 </div></section>
 <section id="how-do-i-filter-specific-rows-from-a-dataframe">
 <h2>How do I filter specific rows from a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>?<a class="headerlink" href="#how-do-i-filter-specific-rows-from-a-dataframe" title="Link to this heading">#</a></h2>
@@ -724,12 +723,11 @@ the outer square brackets are used to select the data from a pandas
 <span class="go">[5 rows x 12 columns]</span>
 </pre></div>
 </div>
-<p>To select rows based on a conditional expression, use a condition inside
-the selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>To select rows that meet a condition, put the condition inside the
+selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
     </li>
-</ul><p>The condition inside the selection
-brackets <code class="docutils literal notranslate"><span class="pre">titanic[&quot;Age&quot;]</span> <span class="pre">&gt;</span> <span class="pre">35</span></code> checks for which rows the <code class="docutils literal notranslate"><span class="pre">Age</span></code>
-column has a value larger than 35:</p>
+</ul><p>The condition <code class="docutils literal notranslate"><span class="pre">titanic[&quot;Age&quot;]</span> <span class="pre">&gt;</span> <span class="pre">35</span></code> checks which rows have an <code class="docutils literal notranslate"><span class="pre">Age</span></code>
+greater than 35:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [14]: </span><span class="n">titanic</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">35</span>
 <span class="gh">Out[14]: </span>
 <span class="go">0      False</span>
@@ -746,17 +744,12 @@ column has a value larger than 35:</p>
 <span class="go">Name: Age, Length: 891, dtype: bool</span>
 </pre></div>
 </div>
-<p>The output of the conditional expression (<code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, but also <code class="docutils literal notranslate"><span class="pre">==</span></code>,
-<code class="docutils literal notranslate"><span class="pre">!=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>,… would work) is actually a pandas <code class="docutils literal notranslate"><span class="pre">Series</span></code> of
-boolean values (either <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>) with the same number of
-rows as the original <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>. Such a <code class="docutils literal notranslate"><span class="pre">Series</span></code> of boolean values
-can be used to filter the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> by putting it in between the
-selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>. Only rows for which the value is <code class="docutils literal notranslate"><span class="pre">True</span></code>
-will be selected.</p>
-<p>We know from before that the original Titanic <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> consists of
-891 rows. Let’s have a look at the number of rows which satisfy the
-condition by checking the <code class="docutils literal notranslate"><span class="pre">shape</span></code> attribute of the resulting
-<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> <code class="docutils literal notranslate"><span class="pre">above_35</span></code>:</p>
+<p>The result is a <code class="docutils literal notranslate"><span class="pre">Series</span></code> of <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code> values, one for each
+row of the original <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>. Other comparisons, such as <code class="docutils literal notranslate"><span class="pre">==</span></code>,
+<code class="docutils literal notranslate"><span class="pre">!=</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;=</span></code>, work the same way. Put this <code class="docutils literal notranslate"><span class="pre">Series</span></code> inside the
+selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> to keep only the rows where the value is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+<p>The original Titanic <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> has 891 rows. To see how many rows meet
+the condition, check the <code class="docutils literal notranslate"><span class="pre">shape</span></code> of <code class="docutils literal notranslate"><span class="pre">above_35</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [15]: </span><span class="n">above_35</span><span class="o">.</span><span class="n">shape</span>
 <span class="gh">Out[15]: </span><span class="go">(217, 12)</span>
 </pre></div>
@@ -777,16 +770,12 @@ condition by checking the <code class="docutils literal notranslate"><span class
 <span class="go">[5 rows x 12 columns]</span>
 </pre></div>
 </div>
-<p>Similar to the conditional expression, the <a class="reference internal" href="../../reference/api/pandas.Series.isin.html#pandas.Series.isin" title="pandas.Series.isin"><code class="xref py py-func docutils literal notranslate"><span class="pre">isin()</span></code></a> conditional function
-returns a <code class="docutils literal notranslate"><span class="pre">True</span></code> for each row the values are in the provided list. To
-filter the rows based on such a function, use the conditional function
-inside the selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>. In this case, the condition inside
-the selection brackets <code class="docutils literal notranslate"><span class="pre">titanic[&quot;Pclass&quot;].isin([2,</span> <span class="pre">3])</span></code> checks for
-which rows the <code class="docutils literal notranslate"><span class="pre">Pclass</span></code> column is either 2 or 3.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.Series.isin.html#pandas.Series.isin" title="pandas.Series.isin"><code class="xref py py-func docutils literal notranslate"><span class="pre">isin()</span></code></a> method returns <code class="docutils literal notranslate"><span class="pre">True</span></code> for each row whose value is
+in the given list. Here, <code class="docutils literal notranslate"><span class="pre">titanic[&quot;Pclass&quot;].isin([2,</span> <span class="pre">3])</span></code> checks which rows
+have a <code class="docutils literal notranslate"><span class="pre">Pclass</span></code> of 2 or 3. As with other conditions, put it inside the
+selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> to filter the rows.</p>
     </li>
-</ul><p>The above is equivalent to filtering by rows for which the class is
-either 2 or 3 and combining the two statements with an <code class="docutils literal notranslate"><span class="pre">|</span></code> (or)
-operator:</p>
+</ul><p>This is the same as combining two conditions with the <code class="docutils literal notranslate"><span class="pre">|</span></code> (or) operator:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [18]: </span><span class="n">class_23</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[(</span><span class="n">titanic</span><span class="p">[</span><span class="s2">"Pclass"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">titanic</span><span class="p">[</span><span class="s2">"Pclass"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">)]</span>
 
 <span class="gp">In [19]: </span><span class="n">class_23</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -803,13 +792,12 @@ operator:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When combining multiple conditional statements, each condition
-must be surrounded by parentheses <code class="docutils literal notranslate"><span class="pre">()</span></code>. Moreover, you can not use
-<code class="docutils literal notranslate"><span class="pre">or</span></code>/<code class="docutils literal notranslate"><span class="pre">and</span></code> but need to use the <code class="docutils literal notranslate"><span class="pre">or</span></code> operator <code class="docutils literal notranslate"><span class="pre">|</span></code> and the <code class="docutils literal notranslate"><span class="pre">and</span></code>
-operator <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>.</p>
+<p>When combining conditions, put each one in parentheses <code class="docutils literal notranslate"><span class="pre">()</span></code>. Use
+<code class="docutils literal notranslate"><span class="pre">|</span></code> for “or” and <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> for “and”; the Python keywords <code class="docutils literal notranslate"><span class="pre">or</span></code> and
+<code class="docutils literal notranslate"><span class="pre">and</span></code> don’t work here.</p>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>See the dedicated section in the user guide about <a class="reference internal" href="../../user_guide/indexing.html#indexing-boolean"><span class="std std-ref">boolean indexing</span></a> or about the <a class="reference internal" href="../../user_guide/indexing.html#indexing-basics-indexing-isin"><span class="std std-ref">isin function</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>See <a class="reference internal" href="../../user_guide/indexing.html#indexing-boolean"><span class="std std-ref">boolean indexing</span></a> and the <a class="reference internal" href="../../user_guide/indexing.html#indexing-basics-indexing-isin"><span class="std std-ref">isin function</span></a>.</p>
 </div><ul class="task-bullet">
     <li><p>I want to work with passenger data for which the age is known.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [20]: </span><span class="n">age_no_na</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[</span><span class="n">titanic</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
@@ -826,18 +814,18 @@ operator <code class="docutils literal notranslate"><span class="pre">&amp;</spa
 <span class="go">[5 rows x 12 columns]</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.Series.notna.html#pandas.Series.notna" title="pandas.Series.notna"><code class="xref py py-meth docutils literal notranslate"><span class="pre">notna()</span></code></a> conditional function returns a <code class="docutils literal notranslate"><span class="pre">True</span></code> for each row the
-values are not a <code class="docutils literal notranslate"><span class="pre">Null</span></code> value. As such, this can be combined with the
-selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> to filter the data table.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.Series.notna.html#pandas.Series.notna" title="pandas.Series.notna"><code class="xref py py-meth docutils literal notranslate"><span class="pre">notna()</span></code></a> method returns <code class="docutils literal notranslate"><span class="pre">True</span></code> for each row whose value
+is not missing. Put it inside the selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> to filter the
+table.</p>
     </li>
-</ul><p>You might wonder what actually changed, as the first 5 lines are still
-the same values. One way to verify is to check if the shape has changed:</p>
+</ul><p>The first 5 rows look the same as before. To confirm that rows were removed,
+check whether the shape changed:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [22]: </span><span class="n">age_no_na</span><span class="o">.</span><span class="n">shape</span>
 <span class="gh">Out[22]: </span><span class="go">(714, 12)</span>
 </pre></div>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>For more dedicated functions on missing values, see the user guide section about <a class="reference internal" href="../../user_guide/missing_data.html#missing-data"><span class="std std-ref">handling missing data</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more functions for missing values, see <a class="reference internal" href="../../user_guide/missing_data.html#missing-data"><span class="std std-ref">handling missing data</span></a>.</p>
 </div></section>
 <section id="how-do-i-select-specific-rows-and-columns-from-a-dataframe">
 <span id="min-tut-03-subset-rows-and-columns"></span><h2>How do I select specific rows and columns from a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>?<a class="headerlink" href="#how-do-i-select-specific-rows-and-columns-from-a-dataframe" title="Link to this heading">#</a></h2>
@@ -856,18 +844,14 @@ the same values. One way to verify is to check if the shape has changed:</p>
 <span class="go">Name: Name, dtype: str</span>
 </pre></div>
 </div>
-<p>In this case, a subset of both rows and columns is made in one go and
-just using selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> is not sufficient anymore. The
-<code class="docutils literal notranslate"><span class="pre">loc</span></code>/<code class="docutils literal notranslate"><span class="pre">iloc</span></code> operators are required in front of the selection
-brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>. When using <code class="docutils literal notranslate"><span class="pre">loc</span></code>/<code class="docutils literal notranslate"><span class="pre">iloc</span></code>, the part before the comma
-is the rows you want, and the part after the comma is the columns you
-want to select.</p>
+<p>To select rows and columns at the same time, brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> alone are not
+enough. Put <code class="docutils literal notranslate"><span class="pre">loc</span></code> or <code class="docutils literal notranslate"><span class="pre">iloc</span></code> in front of the brackets. Inside the
+brackets, the part before the comma selects rows, and the part after the
+comma selects columns.</p>
     </li>
-</ul><p>When using column names, row labels or a condition expression, use
-the <code class="docutils literal notranslate"><span class="pre">loc</span></code> operator in front of the selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>. For both
-the part before and after the comma, you can use a single label, a list
-of labels, a slice of labels, a conditional expression or a colon. Using
-a colon specifies you want to select all rows or columns.</p>
+</ul><p>Use <code class="docutils literal notranslate"><span class="pre">loc</span></code> to select by column names, row labels, or a condition. Before
+and after the comma, you can use a single label, a list of labels, a slice
+of labels, a condition, or a colon. A colon selects all rows or all columns.</p>
 <ul class="task-bullet">
     <li><p>I’m interested in rows 10 till 25 and columns 3 to 5.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [25]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">25</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">]</span>
@@ -888,15 +872,11 @@ a colon specifies you want to select all rows or columns.</p>
 <span class="go">[16 rows x 3 columns]</span>
 </pre></div>
 </div>
-<p>Again, a subset of both rows and columns is made in one go and just
-using selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> is not sufficient anymore. When
-specifically interested in certain rows and/or columns based on their
-position in the table, use the <code class="docutils literal notranslate"><span class="pre">iloc</span></code> operator in front of the
-selection brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">iloc</span></code> to select rows and columns by their position in the table.</p>
     </li>
-</ul><p>When selecting specific rows and/or columns with <code class="docutils literal notranslate"><span class="pre">loc</span></code> or <code class="docutils literal notranslate"><span class="pre">iloc</span></code>,
-new values can be assigned to the selected data. For example, to assign
-the name <code class="docutils literal notranslate"><span class="pre">anonymous</span></code> to the first 3 elements of the fourth column:</p>
+</ul><p>You can also assign new values to a selection made with <code class="docutils literal notranslate"><span class="pre">loc</span></code> or
+<code class="docutils literal notranslate"><span class="pre">iloc</span></code>. For example, to set the first 3 values of the fourth column to
+<code class="docutils literal notranslate"><span class="pre">anonymous</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [26]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"anonymous"</span>
 
 <span class="gp">In [27]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
@@ -910,7 +890,7 @@ the name <code class="docutils literal notranslate"><span class="pre">anonymous<
 </pre></div>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>See the user guide section on <a class="reference internal" href="../../user_guide/indexing.html#indexing-choice"><span class="std std-ref">different choices for indexing</span></a> to get more insight into the usage of <code class="docutils literal notranslate"><span class="pre">loc</span></code> and <code class="docutils literal notranslate"><span class="pre">iloc</span></code>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about <code class="docutils literal notranslate"><span class="pre">loc</span></code> and <code class="docutils literal notranslate"><span class="pre">iloc</span></code>, see <a class="reference internal" href="../../user_guide/indexing.html#indexing-choice"><span class="std std-ref">different choices for indexing</span></a>.</p>
 </div><div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
 <li><p>When selecting subsets of data, square brackets <code class="docutils literal notranslate"><span class="pre">[]</span></code> are used.</p></li>
@@ -922,7 +902,7 @@ a colon.</p></li>
 <li><p>You can assign new values to a selection based on <code class="docutils literal notranslate"><span class="pre">loc</span></code>/<code class="docutils literal notranslate"><span class="pre">iloc</span></code>.</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>A full overview of indexing is provided in the user guide pages on <a class="reference internal" href="../../user_guide/indexing.html#indexing"><span class="std std-ref">indexing and selecting data</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For a full overview, see <a class="reference internal" href="../../user_guide/indexing.html#indexing"><span class="std std-ref">indexing and selecting data</span></a>.</p>
 </div></section>
 </section>
 

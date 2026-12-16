@@ -596,12 +596,12 @@
             </div>
             <div class="collapse" id="collapsedata">
                 <div class="card-body">
-                    <p class="card-text"><p>For this tutorial, air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> is used, made available by
-<a class="reference external" href="https://openaq.org">OpenAQ</a> and downloaded using the
-<a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">air_quality_no2_long.csv</span></code> data set provides <span class="math notranslate nohighlight">\(NO_2\)</span>
-values for the measurement stations <em>FR04014</em>, <em>BETR801</em> and <em>London
-Westminster</em> in respectively Paris, Antwerp and London.</p>
+                    <p class="card-text"><p>This tutorial uses air quality data from <a class="reference external" href="https://openaq.org">OpenAQ</a>,
+downloaded with the <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a>
+package.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">air_quality_no2_long.csv</span></code> file contains <span class="math notranslate nohighlight">\(NO_2\)</span> measurements from
+stations <em>FR04014</em> (Paris), <em>BETR801</em> (Antwerp), and <em>London Westminster</em>
+(London).</p>
             </p>
         <a href="https://github.com/pandas-dev/pandas/tree/main/doc/data/air_quality_no2_long.csv" class="btn btn-dark btn-sm">To raw data</a>
     </div>
@@ -630,13 +630,13 @@ Westminster</em> in respectively Paris, Antwerp and London.</p>
     </div>
     <div class="collapse" id="collapsedata2">
         <div class="card-body">
-            <p class="card-text"><p>For this tutorial, air quality data about Particulate
-matter less than 2.5 micrometers is used, made available by
-<a class="reference external" href="https://openaq.org">OpenAQ</a> and downloaded using the
-<a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">air_quality_pm25_long.csv</span></code> data set provides <span class="math notranslate nohighlight">\(PM_{25}\)</span>
-values for the measurement stations <em>FR04014</em>, <em>BETR801</em> and <em>London
-Westminster</em> in respectively Paris, Antwerp and London.</p>
+            <p class="card-text"><p>This tutorial also uses air quality data about particulate matter smaller
+than 2.5 micrometers (<span class="math notranslate nohighlight">\(PM_{25}\)</span>) from <a class="reference external" href="https://openaq.org">OpenAQ</a>,
+downloaded with the <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a>
+package.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">air_quality_pm25_long.csv</span></code> file contains <span class="math notranslate nohighlight">\(PM_{25}\)</span>
+measurements from stations <em>FR04014</em> (Paris), <em>BETR801</em> (Antwerp), and
+<em>London Westminster</em> (London).</p>
             </p>
         <a href="https://github.com/pandas-dev/pandas/tree/main/doc/data/air_quality_pm25_long.csv" class="btn btn-dark btn-sm">To raw data</a>
     </div>
@@ -666,7 +666,7 @@ Westminster</em> in respectively Paris, Antwerp and London.</p>
 <h2>Concatenating objects<a class="headerlink" href="#concatenating-objects" title="Link to this heading">#</a></h2>
 <img alt="Diagram showing two tables concatenated by rows" class="align-center" src="../../_images/08_concat_row.svg" />
 <ul class="task-bullet">
-    <li><p>I want to combine the measurements of <span class="math notranslate nohighlight">\(NO_2\)</span> and <span class="math notranslate nohighlight">\(PM_{25}\)</span>, two tables with a similar structure, in a single table.</p>
+    <li><p>I want to combine the <span class="math notranslate nohighlight">\(NO_2\)</span> and <span class="math notranslate nohighlight">\(PM_{25}\)</span> measurements, two tables with the same structure, into one table.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [8]: </span><span class="n">air_quality</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">air_quality_pm25</span><span class="p">,</span> <span class="n">air_quality_no2</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="gp">In [9]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -679,12 +679,11 @@ Westminster</em> in respectively Paris, Antwerp and London.</p>
 <span class="go">4  2019-06-17 05:00:00+00:00  BETR801      pm25    7.5</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.concat.html#pandas.concat" title="pandas.concat"><code class="xref py py-func docutils literal notranslate"><span class="pre">concat()</span></code></a> function performs concatenation operations of multiple
-tables along one of the axes (row-wise or column-wise).</p>
+<p>Use <a class="reference internal" href="../../reference/api/pandas.concat.html#pandas.concat" title="pandas.concat"><code class="xref py py-func docutils literal notranslate"><span class="pre">concat()</span></code></a> to combine tables by rows or columns.</p>
     </li>
-</ul><p>By default concatenation is along axis 0, so the resulting table combines the rows
-of the input tables. Let’s check the shape of the original and the
-concatenated tables to verify the operation:</p>
+</ul><p>By default, <code class="docutils literal notranslate"><span class="pre">concat</span></code> works along axis 0, so it stacks the rows of the
+input tables. Compare the shapes of the original and combined tables to
+check:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [10]: </span><span class="nb">print</span><span class="p">(</span><span class="s1">'Shape of the ``air_quality_pm25`` table: '</span><span class="p">,</span> <span class="n">air_quality_pm25</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="go">Shape of the ``air_quality_pm25`` table:  (1110, 4)</span>
 
@@ -695,20 +694,17 @@ concatenated tables to verify the operation:</p>
 <span class="go">Shape of the resulting ``air_quality`` table:  (3178, 4)</span>
 </pre></div>
 </div>
-<p>Hence, the resulting table has 3178 = 1110 + 2068 rows.</p>
+<p>The combined table has 3178 = 1110 + 2068 rows.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <strong>axis</strong> argument will return in a number of pandas
-methods that can be applied <strong>along an axis</strong>. A <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> has two
-corresponding axes: the first running vertically downwards across rows
-(axis 0), and the second running horizontally across columns (axis 1).
-Most operations like concatenation or summary statistics are by default
-across rows (axis 0), but can be applied across columns as well.</p>
+<p>Many pandas methods use the <strong>axis</strong> argument to choose whether to work
+across rows or columns. In a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, axis 0 runs down the rows and
+axis 1 runs across the columns. By default, concatenation and summary
+statistics work along axis 0, but you can choose axis 1 instead.</p>
 </div>
-<p>Sorting the table on the datetime information also illustrates the
-combination of both tables, with the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> column defining the
-origin of the table (either <code class="docutils literal notranslate"><span class="pre">no2</span></code> from table <code class="docutils literal notranslate"><span class="pre">air_quality_no2</span></code> or
-<code class="docutils literal notranslate"><span class="pre">pm25</span></code> from table <code class="docutils literal notranslate"><span class="pre">air_quality_pm25</span></code>):</p>
+<p>Sorting by date shows rows from both tables mixed together. The
+<code class="docutils literal notranslate"><span class="pre">parameter</span></code> column shows where each row came from: <code class="docutils literal notranslate"><span class="pre">no2</span></code> from
+<code class="docutils literal notranslate"><span class="pre">air_quality_no2</span></code> or <code class="docutils literal notranslate"><span class="pre">pm25</span></code> from <code class="docutils literal notranslate"><span class="pre">air_quality_pm25</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [13]: </span><span class="n">air_quality</span> <span class="o">=</span> <span class="n">air_quality</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"date.utc"</span><span class="p">)</span>
 
 <span class="gp">In [14]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -721,11 +717,9 @@ origin of the table (either <code class="docutils literal notranslate"><span cla
 <span class="go">2067  2019-05-07 01:00:00+00:00  London Westminster       no2   23.0</span>
 </pre></div>
 </div>
-<p>In this specific example, the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> column provided by the data
-ensures that each of the original tables can be identified. This is not
-always the case. The <code class="docutils literal notranslate"><span class="pre">concat</span></code> function provides a convenient solution
-with the <code class="docutils literal notranslate"><span class="pre">keys</span></code> argument, adding an additional (hierarchical) row
-index. For example:</p>
+<p>Here, the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> column identifies the original table, but data
+won’t always have a column like that. Instead, you can pass the <code class="docutils literal notranslate"><span class="pre">keys</span></code>
+argument to <code class="docutils literal notranslate"><span class="pre">concat</span></code>, which adds another level to the row index:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [15]: </span><span class="n">air_quality_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">air_quality_pm25</span><span class="p">,</span> <span class="n">air_quality_no2</span><span class="p">],</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s2">"PM25"</span><span class="p">,</span> <span class="s2">"NO2"</span><span class="p">])</span>
 
 <span class="gp">In [16]: </span><span class="n">air_quality_</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -740,32 +734,28 @@ index. For example:</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The existence of multiple row/column indices at the same time
-has not been mentioned within these tutorials. <em>Hierarchical indexing</em>
-or <em>MultiIndex</em> is an advanced and powerful pandas feature to analyze
-higher dimensional data.</p>
-<p>Multi-indexing is out of scope for this pandas introduction. For the
-moment, remember that the function <code class="docutils literal notranslate"><span class="pre">reset_index</span></code> can be used to
-convert any level of an index to a column, e.g.
-<code class="docutils literal notranslate"><span class="pre">air_quality.reset_index(level=0)</span></code></p>
+<p>An index with more than one level is called a <em>hierarchical index</em>
+or <em>MultiIndex</em>. It is an advanced feature for working with data that
+has more than two dimensions, and these tutorials don’t cover it. For
+now, know that <code class="docutils literal notranslate"><span class="pre">reset_index</span></code> turns any level of an index into a
+column, for example <code class="docutils literal notranslate"><span class="pre">air_quality.reset_index(level=0)</span></code>.</p>
 <div class="d-flex flex-row  gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>Feel free to dive into the world of multi-indexing at the user guide section on <a class="reference internal" href="../../user_guide/advanced.html#advanced"><span class="std std-ref">advanced indexing</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>To learn more, see <a class="reference internal" href="../../user_guide/advanced.html#advanced"><span class="std std-ref">advanced indexing</span></a>.</p>
 </div></div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>More options on table concatenation (row and column
-wise) and how <code class="docutils literal notranslate"><span class="pre">concat</span></code> can be used to define the logic (union or
-intersection) of the indexes on the other axes is provided at the section on
+    <span class="badge badge-info">To user guide</span><p>For more ways to concatenate tables by rows or columns, including how
+<code class="docutils literal notranslate"><span class="pre">concat</span></code> combines the other axis (union or intersection), see
 <a class="reference internal" href="../../user_guide/merging.html#merging-concat"><span class="std std-ref">object concatenation</span></a>.</p>
 </div></section>
 <section id="join-tables-using-a-common-identifier">
 <h2>Join tables using a common identifier<a class="headerlink" href="#join-tables-using-a-common-identifier" title="Link to this heading">#</a></h2>
 <img alt="Diagram showing a left merge of two tables" class="align-center" src="../../_images/08_merge_left.svg" />
 <ul class="task-bullet">
-    <li><p>Add the station coordinates, provided by the stations metadata table, to the corresponding rows in the measurements table.</p>
+    <li><p>Add the station coordinates from the stations table to the matching rows of the measurements table.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The air quality measurement station coordinates are stored in a data
-file <code class="docutils literal notranslate"><span class="pre">air_quality_stations.csv</span></code>, downloaded using the
+<p>The station coordinates are in <code class="docutils literal notranslate"><span class="pre">air_quality_stations.csv</span></code>,
+downloaded with the
 <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.</p>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [17]: </span><span class="n">stations_coord</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/air_quality_stations.csv"</span><span class="p">)</span>
@@ -782,10 +772,10 @@ file <code class="docutils literal notranslate"><span class="pre">air_quality_st
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The stations used in this example (FR04014, BETR801 and London
-Westminster) are just three entries enlisted in the metadata table. We
-only want to add the coordinates of these three to the measurements
-table, each on the corresponding rows of the <code class="docutils literal notranslate"><span class="pre">air_quality</span></code> table.</p>
+<p>The stations table lists more stations than the three in this
+example (FR04014, BETR801, and London Westminster). We only want to
+add coordinates for these three, each to its matching rows in
+<code class="docutils literal notranslate"><span class="pre">air_quality</span></code>.</p>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [19]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[19]: </span>
@@ -811,21 +801,19 @@ table, each on the corresponding rows of the <code class="docutils literal notra
 <span class="go">[5 rows x 6 columns]</span>
 </pre></div>
 </div>
-<p>Using the <a class="reference internal" href="../../reference/api/pandas.merge.html#pandas.merge" title="pandas.merge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code></a> function, for each of the rows in the
-<code class="docutils literal notranslate"><span class="pre">air_quality</span></code> table, the corresponding coordinates are added from the
-<code class="docutils literal notranslate"><span class="pre">air_quality_stations_coord</span></code> table. Both tables have the column
-<code class="docutils literal notranslate"><span class="pre">location</span></code> in common which is used as a key to combine the
-information. By choosing the <code class="docutils literal notranslate"><span class="pre">left</span></code> join, only the locations available
-in the <code class="docutils literal notranslate"><span class="pre">air_quality</span></code> (left) table, i.e. FR04014, BETR801 and London
-Westminster, end up in the resulting table. The <code class="docutils literal notranslate"><span class="pre">merge</span></code> function
-supports multiple join options similar to database-style operations.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.merge.html#pandas.merge" title="pandas.merge"><code class="xref py py-meth docutils literal notranslate"><span class="pre">merge()</span></code></a> function adds the matching coordinates from
+<code class="docutils literal notranslate"><span class="pre">stations_coord</span></code> to each row of <code class="docutils literal notranslate"><span class="pre">air_quality</span></code>. Both tables have a
+<code class="docutils literal notranslate"><span class="pre">location</span></code> column, which is used as the key to match rows. With a
+<code class="docutils literal notranslate"><span class="pre">left</span></code> join, only locations in the <code class="docutils literal notranslate"><span class="pre">air_quality</span></code> (left) table end up
+in the result: FR04014, BETR801, and London Westminster. <code class="docutils literal notranslate"><span class="pre">merge</span></code>
+supports other join types, like those in databases.</p>
     </li>
 </ul><ul class="task-bullet">
-    <li><p>Add the parameters’ full description and name, provided by the parameters metadata table, to the measurements table.</p>
+    <li><p>Add each parameter’s full name and description from the parameters table to the measurements table.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The air quality parameters metadata are stored in a data file
-<code class="docutils literal notranslate"><span class="pre">air_quality_parameters.csv</span></code>, downloaded using the
+<p>The parameter descriptions are in <code class="docutils literal notranslate"><span class="pre">air_quality_parameters.csv</span></code>,
+downloaded with the
 <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.</p>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [22]: </span><span class="n">air_quality_parameters</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/air_quality_parameters.csv"</span><span class="p">)</span>
@@ -856,27 +844,23 @@ supports multiple join options similar to database-style operations.</p>
 <span class="go">[5 rows x 9 columns]</span>
 </pre></div>
 </div>
-<p>Compared to the previous example, there is no common column name.
-However, the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> column in the <code class="docutils literal notranslate"><span class="pre">air_quality</span></code> table and the
-<code class="docutils literal notranslate"><span class="pre">id</span></code> column in the <code class="docutils literal notranslate"><span class="pre">air_quality_parameters</span></code> table both provide the
-measured variable in a common format. The <code class="docutils literal notranslate"><span class="pre">left_on</span></code> and <code class="docutils literal notranslate"><span class="pre">right_on</span></code>
-arguments are used here (instead of just <code class="docutils literal notranslate"><span class="pre">on</span></code>) to make the link
-between the two tables.</p>
+<p>Unlike the previous example, the tables don’t share a column name.
+Instead, the <code class="docutils literal notranslate"><span class="pre">parameter</span></code> column in <code class="docutils literal notranslate"><span class="pre">air_quality</span></code> and the <code class="docutils literal notranslate"><span class="pre">id</span></code>
+column in <code class="docutils literal notranslate"><span class="pre">air_quality_parameters</span></code> hold the same values. Use
+<code class="docutils literal notranslate"><span class="pre">left_on</span></code> and <code class="docutils literal notranslate"><span class="pre">right_on</span></code>, instead of <code class="docutils literal notranslate"><span class="pre">on</span></code>, to match them.</p>
     </li>
 </ul><div class="d-flex flex-row gs-torefguide">
     <span class="badge badge-info">To user guide</span><p>pandas also supports inner, outer, and right joins.
-More information on join/merge of tables is provided in the user guide section on
-<a class="reference internal" href="../../user_guide/merging.html#merging-join"><span class="std std-ref">database style merging of tables</span></a>. Or have a look at the
+For more about joining tables, see
+<a class="reference internal" href="../../user_guide/merging.html#merging-join"><span class="std std-ref">database style merging of tables</span></a> or the
 <a class="reference internal" href="../comparison/comparison_with_sql.html#compare-with-sql-join"><span class="std std-ref">comparison with SQL</span></a> page.</p>
 </div><div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
-<li><p>Multiple tables can be concatenated column-wise or row-wise using
-the <code class="docutils literal notranslate"><span class="pre">concat</span></code> function.</p></li>
-<li><p>For database-like merging/joining of tables, use the <code class="docutils literal notranslate"><span class="pre">merge</span></code>
-function.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">concat</span></code> to combine tables by rows or columns.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">merge</span></code> to join tables, as in a database.</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>See the user guide for a full description of the various <a class="reference internal" href="../../user_guide/merging.html#merging"><span class="std std-ref">facilities to combine data tables</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For a full description, see <a class="reference internal" href="../../user_guide/merging.html#merging"><span class="std std-ref">facilities to combine data tables</span></a>.</p>
 </div></section>
 </section>
 

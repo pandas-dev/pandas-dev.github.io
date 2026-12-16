@@ -595,19 +595,19 @@
 </div>
 <div class="collapse" id="collapsedata">
     <div class="card-body">
-        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as CSV. The data
-consists of the following data columns:</p>
+        <p class="card-text"><p>This tutorial uses the Titanic data set, stored as a CSV file. It has
+these columns:</p>
 <ul class="simple">
-<li><p>PassengerId: Id of every passenger.</p></li>
-<li><p>Survived: Indication whether passenger survived. <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
-<li><p>Pclass: One out of the 3 ticket classes: Class <code class="docutils literal notranslate"><span class="pre">1</span></code>, Class <code class="docutils literal notranslate"><span class="pre">2</span></code> and Class <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
+<li><p>PassengerId: ID of each passenger.</p></li>
+<li><p>Survived: Whether the passenger survived: <code class="docutils literal notranslate"><span class="pre">0</span></code> for no and <code class="docutils literal notranslate"><span class="pre">1</span></code> for yes.</p></li>
+<li><p>Pclass: Ticket class: <code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">2</span></code>, or <code class="docutils literal notranslate"><span class="pre">3</span></code>.</p></li>
 <li><p>Name: Name of passenger.</p></li>
 <li><p>Sex: Gender of passenger.</p></li>
 <li><p>Age: Age of passenger in years.</p></li>
 <li><p>SibSp: Number of siblings or spouses aboard.</p></li>
 <li><p>Parch: Number of parents or children aboard.</p></li>
 <li><p>Ticket: Ticket number of passenger.</p></li>
-<li><p>Fare: Indicating the fare.</p></li>
+<li><p>Fare: Ticket price.</p></li>
 <li><p>Cabin: Cabin number of passenger.</p></li>
 <li><p>Embarked: Port of embarkation.</p></li>
 </ul>
@@ -635,32 +635,27 @@ consists of the following data columns:</p>
     </div>
     <div class="collapse" id="collapsedata2">
         <div class="card-body">
-            <p class="card-text"><p>This tutorial uses air quality data about <span class="math notranslate nohighlight">\(NO_2\)</span> and Particulate matter less than 2.5
-micrometers, made available by
-<a class="reference external" href="https://openaq.org">OpenAQ</a> and using the
-<a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a> package.
-The <code class="docutils literal notranslate"><span class="pre">air_quality_long.csv</span></code> data set provides <span class="math notranslate nohighlight">\(NO_2\)</span> and
-<span class="math notranslate nohighlight">\(PM_{25}\)</span> values for the measurement stations <em>FR04014</em>, <em>BETR801</em>
-and <em>London Westminster</em> in respectively Paris, Antwerp and London.</p>
-<p>The air-quality data set has the following columns:</p>
+            <p class="card-text"><p>This tutorial uses air quality data from <a class="reference external" href="https://openaq.org">OpenAQ</a>,
+downloaded with the <a class="reference external" href="http://dhhagan.github.io/py-openaq/index.html">py-openaq</a>
+package. The <code class="docutils literal notranslate"><span class="pre">air_quality_long.csv</span></code> file contains <span class="math notranslate nohighlight">\(NO_2\)</span> and
+<span class="math notranslate nohighlight">\(PM_{25}\)</span> measurements from stations in Paris, Antwerp, and London.</p>
+<p>The data set has these columns:</p>
 <ul class="simple">
 <li><p>city: city where the sensor is used, either Paris, Antwerp or London</p></li>
 <li><p>country: country where the sensor is used, either FR, BE or GB</p></li>
 <li><p>location: the id of the sensor, either <em>FR04014</em>, <em>BETR801</em> or
 <em>London Westminster</em></p></li>
-<li><p>parameter: the parameter measured by the sensor, either <span class="math notranslate nohighlight">\(NO_2\)</span>
-or Particulate matter</p></li>
+<li><p>parameter: what the sensor measures, either <span class="math notranslate nohighlight">\(NO_2\)</span> or
+<span class="math notranslate nohighlight">\(PM_{25}\)</span> (particulate matter smaller than 2.5 micrometers)</p></li>
 <li><p>value: the measured value</p></li>
-<li><p>unit: the unit of the measured parameter, in this case ‘µg/m³’</p></li>
+<li><p>unit: the unit of the measured value, in this case ‘µg/m³’</p></li>
 </ul>
-<p>and the index of the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> is <code class="docutils literal notranslate"><span class="pre">datetime</span></code>, the datetime of the
-measurement.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">date.utc</span></code> column, the time of each measurement, is the index of the
+<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The air-quality data is provided in a so-called <em>long format</em>
-data representation with each observation on a separate row and each
-variable a separate column of the data table. The long/narrow format is
-also known as the <a class="reference external" href="https://www.jstatsoft.org/article/view/v059i10">tidy data
+<p>The data uses <em>long format</em>: each observation has its own row, and each
+variable has its own column. This is also known as the <a class="reference external" href="https://www.jstatsoft.org/article/view/v059i10">tidy data
 format</a>.</p>
 </div>
             </p>
@@ -689,14 +684,14 @@ format</a>.</p>
 <section id="sort-table-rows">
 <h2>Sort table rows<a class="headerlink" href="#sort-table-rows" title="Link to this heading">#</a></h2>
 <ul class="task-bullet">
-    <li><p>I want to sort the Titanic data according to the age of the passengers.</p>
+    <li><p>I want to sort the Titanic data by passenger age.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [6]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"Age"</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[6]: </span>
 <span class="go">     PassengerId  Survived  Pclass  ...     Fare Cabin Embarked</span>
 <span class="go">803          804         1       3  ...   8.5167   NaN        C</span>
 <span class="go">755          756         1       2  ...  14.5000   NaN        S</span>
-<span class="go">469          470         1       3  ...  19.2583   NaN        C</span>
 <span class="go">644          645         1       3  ...  19.2583   NaN        C</span>
+<span class="go">469          470         1       3  ...  19.2583   NaN        C</span>
 <span class="go">78            79         1       2  ...  29.0000   NaN        S</span>
 
 <span class="go">[5 rows x 12 columns]</span>
@@ -704,7 +699,7 @@ format</a>.</p>
 </div>
     </li>
 </ul><ul class="task-bullet">
-    <li><p>I want to sort the Titanic data according to the cabin class and age in descending order.</p>
+    <li><p>I want to sort the Titanic data by cabin class and age, in descending order.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [7]: </span><span class="n">titanic</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="s1">'Pclass'</span><span class="p">,</span> <span class="s1">'Age'</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[7]: </span>
 <span class="go">     PassengerId  Survived  Pclass  ...    Fare Cabin Embarked</span>
@@ -717,18 +712,17 @@ format</a>.</p>
 <span class="go">[5 rows x 12 columns]</span>
 </pre></div>
 </div>
-<p>With <a class="reference internal" href="../../reference/api/pandas.DataFrame.sort_values.html#pandas.DataFrame.sort_values" title="pandas.DataFrame.sort_values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.sort_values()</span></code></a>, the rows in the table are sorted according to the
-defined column(s). The index will follow the row order.</p>
+<p><a class="reference internal" href="../../reference/api/pandas.DataFrame.sort_values.html#pandas.DataFrame.sort_values" title="pandas.DataFrame.sort_values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.sort_values()</span></code></a> sorts the rows by the given columns. The index
+labels stay with their rows.</p>
     </li>
 </ul><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>More details about sorting of tables is provided in the user guide section on <a class="reference internal" href="../../user_guide/basics.html#basics-sorting"><span class="std std-ref">sorting data</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about sorting tables, see <a class="reference internal" href="../../user_guide/basics.html#basics-sorting"><span class="std std-ref">sorting data</span></a>.</p>
 </div></section>
 <section id="long-to-wide-table-format">
 <h2>Long to wide table format<a class="headerlink" href="#long-to-wide-table-format" title="Link to this heading">#</a></h2>
-<p>Let’s use a small subset of the air quality data set. We focus on
-<span class="math notranslate nohighlight">\(NO_2\)</span> data and only use the first two measurements of each
-location (i.e. the head of each group). The subset of data will be
-called <code class="docutils literal notranslate"><span class="pre">no2_subset</span></code>.</p>
+<p>This example uses a small part of the air quality data: the first two
+<span class="math notranslate nohighlight">\(NO_2\)</span> measurements from each location. This subset is called
+<code class="docutils literal notranslate"><span class="pre">no2_subset</span></code>.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="go"># filter for no2 data only</span>
 <span class="gp">In [8]: </span><span class="n">no2</span> <span class="o">=</span> <span class="n">air_quality</span><span class="p">[</span><span class="n">air_quality</span><span class="p">[</span><span class="s2">"parameter"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"no2"</span><span class="p">]</span>
 </pre></div>
@@ -762,12 +756,12 @@ called <code class="docutils literal notranslate"><span class="pre">no2_subset</
 <span class="go">2019-04-09 03:00:00+00:00      NaN      NaN                67.0</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.pivot.html#pandas.pivot" title="pandas.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a> function is purely reshaping of the data: a single value
-for each index/column combination is required.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.pivot.html#pandas.pivot" title="pandas.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a> function only rearranges the data. Each
+combination of index and column can have at most one value.</p>
     </li>
-</ul><p>As pandas supports plotting of multiple columns (see <a class="reference internal" href="04_plotting.html#min-tut-04-plotting"><span class="std std-ref">plotting tutorial</span></a>) out of the box, the conversion from
-<em>long</em> to <em>wide</em> table format enables the plotting of the different time
-series at the same time:</p>
+</ul><p>pandas plots each column as a separate line (see the <a class="reference internal" href="04_plotting.html#min-tut-04-plotting"><span class="std std-ref">plotting tutorial</span></a>).
+So, converting from <em>long</em> to <em>wide</em> format lets you plot each station’s
+time series together:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [12]: </span><span class="n">no2</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 <span class="gh">Out[12]: </span>
 <span class="go">                            city country location parameter  value   unit</span>
@@ -786,11 +780,11 @@ series at the same time:</p>
 <img alt="../../_images/7_reshape_columns.svg" src="../../_images/7_reshape_columns.svg" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When the <code class="docutils literal notranslate"><span class="pre">index</span></code> parameter is not defined, the existing
-index (row labels) is used.</p>
+<p>If you don’t pass the <code class="docutils literal notranslate"><span class="pre">index</span></code> parameter, pandas uses the existing
+index (row labels).</p>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>For more information about <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot.html#pandas.DataFrame.pivot" title="pandas.DataFrame.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a>, see the user guide section on <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-reshaping"><span class="std std-ref">pivoting DataFrame objects</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot.html#pandas.DataFrame.pivot" title="pandas.DataFrame.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a>, see <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-reshaping"><span class="std std-ref">pivoting DataFrame objects</span></a>.</p>
 </div></section>
 <section id="pivot-table">
 <h2>Pivot table<a class="headerlink" href="#pivot-table" title="Link to this heading">#</a></h2>
@@ -809,14 +803,13 @@ index (row labels) is used.</p>
 <span class="go">London Westminster  29.740050  13.443568</span>
 </pre></div>
 </div>
-<p>In the case of <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot.html#pandas.DataFrame.pivot" title="pandas.DataFrame.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a>, the data is only rearranged. When multiple
-values need to be aggregated (in this specific case, the values on
-different time steps), <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a> can be used, providing an
-aggregation function (e.g. mean) on how to combine these values.</p>
+<p><a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot.html#pandas.DataFrame.pivot" title="pandas.DataFrame.pivot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot()</span></code></a> only rearranges the data. When several values
+need to be combined (here, the values from different times), use
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a> with an aggregation function, such as
+<code class="docutils literal notranslate"><span class="pre">mean</span></code>.</p>
     </li>
-</ul><p>Pivot table is a well known concept in spreadsheet software. When
-interested in the row/column margins (subtotals) for each variable, set
-the <code class="docutils literal notranslate"><span class="pre">margins</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
+</ul><p>Pivot tables are common in spreadsheet software. To add row and column
+totals, set the <code class="docutils literal notranslate"><span class="pre">margins</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [15]: </span><span class="n">air_quality</span><span class="o">.</span><span class="n">pivot_table</span><span class="p">(</span>
 <span class="gp">   ....: </span>    <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span>
 <span class="gp">   ....: </span>    <span class="n">index</span><span class="o">=</span><span class="s2">"location"</span><span class="p">,</span>
@@ -835,11 +828,11 @@ the <code class="docutils literal notranslate"><span class="pre">margins</span><
 </pre></div>
 </div>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>For more information about <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a>, see the user guide section on <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-pivot"><span class="std std-ref">pivot tables</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a>, see <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-pivot"><span class="std std-ref">pivot tables</span></a>.</p>
 </div><div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>In case you are wondering, <a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a> is indeed directly linked
-to <a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a>. The same result can be derived by grouping on both
+<p><a class="reference internal" href="../../reference/api/pandas.DataFrame.pivot_table.html#pandas.DataFrame.pivot_table" title="pandas.DataFrame.pivot_table"><code class="xref py py-meth docutils literal notranslate"><span class="pre">pivot_table()</span></code></a> is closely related to
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.groupby.html#pandas.DataFrame.groupby" title="pandas.DataFrame.groupby"><code class="xref py py-meth docutils literal notranslate"><span class="pre">groupby()</span></code></a>. You can get the same result by grouping by
 <code class="docutils literal notranslate"><span class="pre">parameter</span></code> and <code class="docutils literal notranslate"><span class="pre">location</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">air_quality</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"parameter"</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">])[[</span><span class="s2">"value"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 </pre></div>
@@ -849,8 +842,9 @@ to <a class="reference internal" href="../../reference/api/pandas.DataFrame.grou
     <span class="badge badge-info">To user guide</span></div></section>
 <section id="wide-to-long-format">
 <h2>Wide to long format<a class="headerlink" href="#wide-to-long-format" title="Link to this heading">#</a></h2>
-<p>Starting again from the wide format table created in the previous
-section, we add a new index to the <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> with <a class="reference internal" href="../../reference/api/pandas.DataFrame.reset_index.html#pandas.DataFrame.reset_index" title="pandas.DataFrame.reset_index"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset_index()</span></code></a>.</p>
+<p>Start from the wide table created in the previous section. Use
+<a class="reference internal" href="../../reference/api/pandas.DataFrame.reset_index.html#pandas.DataFrame.reset_index" title="pandas.DataFrame.reset_index"><code class="xref py py-meth docutils literal notranslate"><span class="pre">reset_index()</span></code></a> to turn the dates back into a column and
+add a default index.</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [16]: </span><span class="n">no2_pivoted</span> <span class="o">=</span> <span class="n">no2</span><span class="o">.</span><span class="n">pivot</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="s2">"location"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
 <span class="gp">In [17]: </span><span class="n">no2_pivoted</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
@@ -878,15 +872,14 @@ section, we add a new index to the <code class="docutils literal notranslate"><s
 <span class="go">4 2019-04-09 05:00:00+00:00  BETR801   46.5</span>
 </pre></div>
 </div>
-<p>The <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a> method on a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> converts the data table from wide
-format to long format. The column headers become the variable names in a
-newly created column.</p>
+<p>The <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a> method converts a table from wide to long format.
+The column names become values in a new column.</p>
     </li>
-</ul><p>The solution is the short version on how to apply <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a>. The method
-will <em>melt</em> all columns NOT mentioned in <code class="docutils literal notranslate"><span class="pre">id_vars</span></code> together into two
-columns: A column with the column header names and a column with the
-values itself. The latter column gets by default the name <code class="docutils literal notranslate"><span class="pre">value</span></code>.</p>
-<p>The parameters passed to <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a> can be defined in more detail:</p>
+</ul><p>This is the shortest way to use <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a>. It <em>melts</em> every
+column not listed in <code class="docutils literal notranslate"><span class="pre">id_vars</span></code> into two columns: one with the original
+column names and one with their values. By default, the values column is
+named <code class="docutils literal notranslate"><span class="pre">value</span></code>.</p>
+<p>You can also pass more parameters to <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a>:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [20]: </span><span class="n">no_2</span> <span class="o">=</span> <span class="n">no2_pivoted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span>
 <span class="gp">   ....: </span>    <span class="n">id_vars</span><span class="o">=</span><span class="s2">"date.utc"</span><span class="p">,</span>
 <span class="gp">   ....: </span>    <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s2">"BETR801"</span><span class="p">,</span> <span class="s2">"FR04014"</span><span class="p">,</span> <span class="s2">"London Westminster"</span><span class="p">],</span>
@@ -905,30 +898,27 @@ values itself. The latter column gets by default the name <code class="docutils 
 <span class="go">4 2019-04-09 05:00:00+00:00     BETR801  46.5</span>
 </pre></div>
 </div>
-<p>The additional parameters have the following effects:</p>
+<p>These parameters do the following:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">value_vars</span></code> defines which columns to <em>melt</em> together</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">value_name</span></code> provides a custom column name for the values column
-instead of the default column name <code class="docutils literal notranslate"><span class="pre">value</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">var_name</span></code> provides a custom column name for the column collecting
-the column header names. Otherwise it takes the index name or a
-default <code class="docutils literal notranslate"><span class="pre">variable</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_vars</span></code> chooses which columns to <em>melt</em> together.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">value_name</span></code> names the values column, instead of the default
+<code class="docutils literal notranslate"><span class="pre">value</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">var_name</span></code> names the column that holds the original column names.
+Otherwise, pandas uses the index name or <code class="docutils literal notranslate"><span class="pre">variable</span></code>.</p></li>
 </ul>
-<p>Hence, the arguments <code class="docutils literal notranslate"><span class="pre">value_name</span></code> and <code class="docutils literal notranslate"><span class="pre">var_name</span></code> are just
-user-defined names for the two generated columns. The columns to melt
-are defined by <code class="docutils literal notranslate"><span class="pre">id_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">value_vars</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">value_name</span></code> and <code class="docutils literal notranslate"><span class="pre">var_name</span></code> only name the two new columns.
+<code class="docutils literal notranslate"><span class="pre">id_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">value_vars</span></code> choose which columns to melt.</p>
 <div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>Conversion from wide to long format with <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a> is explained in the user guide section on <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-melt"><span class="std std-ref">reshaping by melt</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For more about <a class="reference internal" href="../../reference/api/pandas.melt.html#pandas.melt" title="pandas.melt"><code class="xref py py-func docutils literal notranslate"><span class="pre">pandas.melt()</span></code></a>, see <a class="reference internal" href="../../user_guide/reshaping.html#reshaping-melt"><span class="std std-ref">reshaping by melt</span></a>.</p>
 </div><div class="shadow gs-callout gs-callout-remember">
     <h4>REMEMBER</h4><ul class="simple">
-<li><p>Sorting by one or more columns is supported by <code class="docutils literal notranslate"><span class="pre">sort_values</span></code>.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">pivot</span></code> function is purely restructuring of the data,
-<code class="docutils literal notranslate"><span class="pre">pivot_table</span></code> supports aggregations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sort_values</span></code> sorts by one or more columns.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pivot</span></code> only rearranges data; <code class="docutils literal notranslate"><span class="pre">pivot_table</span></code> also aggregates it.</p></li>
 <li><p>The reverse of <code class="docutils literal notranslate"><span class="pre">pivot</span></code> (long to wide format) is <code class="docutils literal notranslate"><span class="pre">melt</span></code> (wide to
 long format).</p></li>
 </ul>
 </div><div class="d-flex flex-row gs-torefguide">
-    <span class="badge badge-info">To user guide</span><p>A full overview is available in the user guide on the pages about <a class="reference internal" href="../../user_guide/reshaping.html#reshaping"><span class="std std-ref">reshaping and pivoting</span></a>.</p>
+    <span class="badge badge-info">To user guide</span><p>For a full overview, see <a class="reference internal" href="../../user_guide/reshaping.html#reshaping"><span class="std std-ref">reshaping and pivoting</span></a>.</p>
 </div></section>
 </section>
 
