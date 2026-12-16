@@ -818,8 +818,10 @@ no indexing information part of input data and no index provided.</p>
 defaulting to RangeIndex(0, 1, 2, …, n). If data contains column labels,
 will perform column selection instead.</p>
 </dd>
-<dt><strong>dtype</strong><span class="classifier">dtype, default None</span></dt><dd><p>Data type to force. Only a single dtype is allowed. If None, infer.
-If <code class="docutils literal notranslate"><span class="pre">data</span></code> is DataFrame then is ignored. Missing values in <code class="docutils literal notranslate"><span class="pre">data</span></code>
+<dt><strong>dtype</strong><span class="classifier">dtype or dict of {Hashable: dtype}, default None</span></dt><dd><p>Data type to force. If None, infer. A dict maps column labels to
+dtypes; keys that do not match a column are ignored, and a
+<code class="docutils literal notranslate"><span class="pre">defaultdict</span></code>’s default applies to unlisted columns, which are
+otherwise inferred. Missing values in <code class="docutils literal notranslate"><span class="pre">data</span></code>
 are not cast: for example, with <code class="docutils literal notranslate"><span class="pre">dtype=str</span></code> a <code class="docutils literal notranslate"><span class="pre">NaN</span></code> entry stays
 missing rather than becoming the string <code class="docutils literal notranslate"><span class="pre">&quot;nan&quot;</span></code>.</p>
 </dd>

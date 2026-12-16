@@ -866,15 +866,15 @@ for partial selection on the rows:</p>
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">27</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">df</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span>
 
-<span class="nn">File ~/work/pandas/pandas/pandas/core/frame.py:4447,</span> in <span class="ni">DataFrame.__getitem__</span><span class="nt">(self, key)</span>
-<span class="g g-Whitespace">   </span><span class="mi">4443</span> 
-<span class="g g-Whitespace">   </span><span class="mi">4444</span>         <span class="k">if</span> <span class="n">is_single_key</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">4445</span>             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">nlevels</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-<span class="g g-Whitespace">   </span><span class="mi">4446</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getitem_multilevel</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-<span class="ne">-&gt; </span><span class="mi">4447</span>             <span class="n">indexer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
-<span class="g g-Whitespace">   </span><span class="mi">4448</span>             <span class="k">if</span> <span class="n">is_integer</span><span class="p">(</span><span class="n">indexer</span><span class="p">):</span>
-<span class="g g-Whitespace">   </span><span class="mi">4449</span>                 <span class="n">indexer</span> <span class="o">=</span> <span class="p">[</span><span class="n">indexer</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
-<span class="g g-Whitespace">   </span><span class="mi">4450</span>         <span class="k">else</span><span class="p">:</span>
+<span class="nn">File ~/work/pandas/pandas/pandas/core/frame.py:4487,</span> in <span class="ni">DataFrame.__getitem__</span><span class="nt">(self, key)</span>
+<span class="g g-Whitespace">   </span><span class="mi">4483</span> 
+<span class="g g-Whitespace">   </span><span class="mi">4484</span>         <span class="k">if</span> <span class="n">is_single_key</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">4485</span>             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">nlevels</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">4486</span>                 <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_getitem_multilevel</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">4487</span>             <span class="n">indexer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">4488</span>             <span class="k">if</span> <span class="n">is_integer</span><span class="p">(</span><span class="n">indexer</span><span class="p">):</span>
+<span class="g g-Whitespace">   </span><span class="mi">4489</span>                 <span class="n">indexer</span> <span class="o">=</span> <span class="p">[</span><span class="n">indexer</span><span class="p">]</span>  <span class="c1"># type: ignore[assignment]</span>
+<span class="g g-Whitespace">   </span><span class="mi">4490</span>         <span class="k">else</span><span class="p">:</span>
 
 <span class="nn">File ~/work/pandas/pandas/pandas/core/indexes/base.py:3922,</span> in <span class="ni">Index.get_loc</span><span class="nt">(self, key)</span>
 <span class="g g-Whitespace">   </span><span class="mi">3915</span>     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">casted_key</span><span class="p">,</span> <span class="nb">slice</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
@@ -1695,49 +1695,49 @@ they need to be sorted. As with any index, you can use <a class="reference inter
 <span class="gp">In [107]: </span><span class="n">s</span>
 <span class="gh">Out[107]: </span>
 <span class="go">bar  one    1.519970</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">qux  two    0.600178</span>
-<span class="go">baz  one    0.274230</span>
-<span class="go">qux  one    0.132885</span>
-<span class="go">foo  one   -0.023688</span>
-<span class="go">     two    2.410179</span>
-<span class="go">bar  two    1.450520</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">baz  two    0.600178</span>
+<span class="go">     one    0.274230</span>
+<span class="go">qux  two    0.132885</span>
+<span class="go">foo  two   -0.023688</span>
+<span class="go">bar  two    2.410179</span>
+<span class="go">qux  one    1.450520</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [108]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
 <span class="gh">Out[108]: </span>
 <span class="go">bar  one    1.519970</span>
-<span class="go">     two    1.450520</span>
-<span class="go">baz  one    0.274230</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one   -0.023688</span>
 <span class="go">     two    2.410179</span>
-<span class="go">qux  one    0.132885</span>
+<span class="go">baz  one    0.274230</span>
 <span class="go">     two    0.600178</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">     two   -0.023688</span>
+<span class="go">qux  one    1.450520</span>
+<span class="go">     two    0.132885</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [109]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gh">Out[109]: </span>
 <span class="go">bar  one    1.519970</span>
-<span class="go">     two    1.450520</span>
-<span class="go">baz  one    0.274230</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one   -0.023688</span>
 <span class="go">     two    2.410179</span>
-<span class="go">qux  one    0.132885</span>
+<span class="go">baz  one    0.274230</span>
 <span class="go">     two    0.600178</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">     two   -0.023688</span>
+<span class="go">qux  one    1.450520</span>
+<span class="go">     two    0.132885</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [110]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="gh">Out[110]: </span>
 <span class="go">bar  one    1.519970</span>
 <span class="go">baz  one    0.274230</span>
-<span class="go">foo  one   -0.023688</span>
-<span class="go">qux  one    0.132885</span>
-<span class="go">bar  two    1.450520</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">foo  two    2.410179</span>
-<span class="go">qux  two    0.600178</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">qux  one    1.450520</span>
+<span class="go">bar  two    2.410179</span>
+<span class="go">baz  two    0.600178</span>
+<span class="go">foo  two   -0.023688</span>
+<span class="go">qux  two    0.132885</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -1749,13 +1749,13 @@ are named.</p>
 <span class="gh">Out[112]: </span>
 <span class="go">L1   L2 </span>
 <span class="go">bar  one    1.519970</span>
-<span class="go">     two    1.450520</span>
-<span class="go">baz  one    0.274230</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one   -0.023688</span>
 <span class="go">     two    2.410179</span>
-<span class="go">qux  one    0.132885</span>
+<span class="go">baz  one    0.274230</span>
 <span class="go">     two    0.600178</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">     two   -0.023688</span>
+<span class="go">qux  one    1.450520</span>
+<span class="go">     two    0.132885</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [113]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"L2"</span><span class="p">)</span>
@@ -1763,12 +1763,12 @@ are named.</p>
 <span class="go">L1   L2 </span>
 <span class="go">bar  one    1.519970</span>
 <span class="go">baz  one    0.274230</span>
-<span class="go">foo  one   -0.023688</span>
-<span class="go">qux  one    0.132885</span>
-<span class="go">bar  two    1.450520</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">foo  two    2.410179</span>
-<span class="go">qux  two    0.600178</span>
+<span class="go">foo  one   -0.493662</span>
+<span class="go">qux  one    1.450520</span>
+<span class="go">bar  two    2.410179</span>
+<span class="go">baz  two    0.600178</span>
+<span class="go">foo  two   -0.023688</span>
+<span class="go">qux  two    0.132885</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -2013,8 +2013,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [145]: </span><span class="o">%</span><span class="k">timeit</span> arr[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> arr.take(indexer, axis=0)
 <span class="gp">   .....: </span>
-<span class="go">252 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">35 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">458 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">62.5 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [146]: </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
@@ -2022,8 +2022,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [147]: </span><span class="o">%</span><span class="k">timeit</span> ser.iloc[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> ser.take(indexer)
 <span class="gp">   .....: </span>
-<span class="go">150 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">79.2 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">282 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">146 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 </section>
