@@ -582,7 +582,7 @@
 <span id="advanced"></span><h1>MultiIndex / advanced indexing<a class="headerlink" href="#multiindex-advanced-indexing" title="Link to this heading">#</a></h1>
 <p>This section covers <a class="reference internal" href="#advanced-hierarchical"><span class="std std-ref">indexing with a MultiIndex</span></a>
 and <a class="reference internal" href="#advanced-index-types"><span class="std std-ref">other advanced indexing features</span></a>.</p>
-<p>See the <a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">Indexing and Selecting Data</span></a> for general indexing documentation.</p>
+<p>See <a class="reference internal" href="indexing.html#indexing"><span class="std std-ref">Indexing and selecting data</span></a> for general indexing documentation.</p>
 <p>See the <a class="reference internal" href="cookbook.html#cookbook-selection"><span class="std std-ref">cookbook</span></a> for some advanced strategies.</p>
 <section id="hierarchical-indexing-multiindex">
 <span id="advanced-hierarchical"></span><h2>Hierarchical indexing (MultiIndex)<a class="headerlink" href="#hierarchical-indexing-multiindex" title="Link to this heading">#</a></h2>
@@ -1130,7 +1130,7 @@ row matching on the leading levels:</p>
 <section id="using-slicers">
 <span id="advanced-mi-slicers"></span><h3>Using slicers<a class="headerlink" href="#using-slicers" title="Link to this heading">#</a></h3>
 <p>You can slice a <code class="docutils literal notranslate"><span class="pre">MultiIndex</span></code> by providing multiple indexers.</p>
-<p>You can provide any of the selectors as if you are indexing by label, see <a class="reference internal" href="indexing.html#indexing-label"><span class="std std-ref">Selection by Label</span></a>,
+<p>You can provide any of the selectors as if you are indexing by label, see <a class="reference internal" href="indexing.html#indexing-label"><span class="std std-ref">Selection by label</span></a>,
 including slices, lists of labels, labels, and boolean indexers.</p>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">slice(None)</span></code> to select all the contents of <em>that</em> level. You do not need to specify all the
 <em>deeper</em> levels, they will be implied as <code class="docutils literal notranslate"><span class="pre">slice(None)</span></code>.</p>
@@ -1689,50 +1689,50 @@ they need to be sorted. As with any index, you can use <a class="reference inter
 
 <span class="gp">In [107]: </span><span class="n">s</span>
 <span class="gh">Out[107]: </span>
-<span class="go">qux  one    1.519970</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">bar  two    0.274230</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">foo  two   -0.023688</span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">qux  two    1.450520</span>
+<span class="go">qux  two    1.519970</span>
+<span class="go">     one   -0.493662</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">foo  one    0.274230</span>
+<span class="go">baz  two    0.132885</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">     two    2.410179</span>
+<span class="go">foo  two    1.450520</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [108]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
 <span class="gh">Out[108]: </span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">     two    0.274230</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">qux  one    1.519970</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">     two    2.410179</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">     two    0.132885</span>
+<span class="go">foo  one    0.274230</span>
 <span class="go">     two    1.450520</span>
+<span class="go">qux  one   -0.493662</span>
+<span class="go">     two    1.519970</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [109]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gh">Out[109]: </span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">     two    0.274230</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">qux  one    1.519970</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">     two    2.410179</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">     two    0.132885</span>
+<span class="go">foo  one    0.274230</span>
 <span class="go">     two    1.450520</span>
+<span class="go">qux  one   -0.493662</span>
+<span class="go">     two    1.519970</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [110]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="gh">Out[110]: </span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">qux  one    1.519970</span>
-<span class="go">bar  two    0.274230</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">foo  two   -0.023688</span>
-<span class="go">qux  two    1.450520</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">foo  one    0.274230</span>
+<span class="go">qux  one   -0.493662</span>
+<span class="go">bar  two    2.410179</span>
+<span class="go">baz  two    0.132885</span>
+<span class="go">foo  two    1.450520</span>
+<span class="go">qux  two    1.519970</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -1743,27 +1743,27 @@ are named.</p>
 <span class="gp">In [112]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"L1"</span><span class="p">)</span>
 <span class="gh">Out[112]: </span>
 <span class="go">L1   L2 </span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">     two    0.274230</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">     two   -0.493662</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">     two   -0.023688</span>
-<span class="go">qux  one    1.519970</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">     two    2.410179</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">     two    0.132885</span>
+<span class="go">foo  one    0.274230</span>
 <span class="go">     two    1.450520</span>
+<span class="go">qux  one   -0.493662</span>
+<span class="go">     two    1.519970</span>
 <span class="go">dtype: float64</span>
 
 <span class="gp">In [113]: </span><span class="n">s</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="s2">"L2"</span><span class="p">)</span>
 <span class="gh">Out[113]: </span>
 <span class="go">L1   L2 </span>
-<span class="go">bar  one    2.410179</span>
-<span class="go">baz  one    0.132885</span>
-<span class="go">foo  one    0.600178</span>
-<span class="go">qux  one    1.519970</span>
-<span class="go">bar  two    0.274230</span>
-<span class="go">baz  two   -0.493662</span>
-<span class="go">foo  two   -0.023688</span>
-<span class="go">qux  two    1.450520</span>
+<span class="go">bar  one   -0.023688</span>
+<span class="go">baz  one    0.600178</span>
+<span class="go">foo  one    0.274230</span>
+<span class="go">qux  one   -0.493662</span>
+<span class="go">bar  two    2.410179</span>
+<span class="go">baz  two    0.132885</span>
+<span class="go">foo  two    1.450520</span>
+<span class="go">qux  two    1.519970</span>
 <span class="go">dtype: float64</span>
 </pre></div>
 </div>
@@ -2008,8 +2008,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [145]: </span><span class="o">%</span><span class="k">timeit</span> arr[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> arr.take(indexer, axis=0)
 <span class="gp">   .....: </span>
-<span class="go">320 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">57.8 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">229 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">31.3 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [146]: </span><span class="n">ser</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span>
@@ -2017,8 +2017,8 @@ faster than fancy indexing.</p>
 <span class="gp">In [147]: </span><span class="o">%</span><span class="k">timeit</span> ser.iloc[indexer]
 <span class="gp">   .....: </span><span class="o">%</span><span class="k">timeit</span> ser.take(indexer)
 <span class="gp">   .....: </span>
-<span class="go">180 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
-<span class="go">117 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">141 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
+<span class="go">71.5 us +- 0 ns per loop (mean +- std. dev. of 1 run, 3 loops each)</span>
 </pre></div>
 </div>
 </section>
