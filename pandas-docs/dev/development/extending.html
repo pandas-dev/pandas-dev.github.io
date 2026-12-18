@@ -835,6 +835,18 @@ appropriate pandas <code class="docutils literal notranslate"><span class="pre">
 <p>Those methods have been implemented for the nullable integer and string extension
 dtypes included in pandas, and ensure roundtrip to pyarrow and the Parquet file format.</p>
 </section>
+<section id="writing-to-sql-databases">
+<span id="extending-extension-sql"></span><h3>Writing to SQL databases<a class="headerlink" href="#writing-to-sql-databases" title="Link to this heading">#</a></h3>
+<p>For an <code class="docutils literal notranslate"><span class="pre">ExtensionArray</span></code> column whose <code class="docutils literal notranslate"><span class="pre">dtype.kind</span></code> is not <code class="docutils literal notranslate"><span class="pre">&quot;M&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;m&quot;</span></code>, <a class="reference internal" href="../reference/api/pandas.DataFrame.to_sql.html#pandas.DataFrame.to_sql" title="pandas.DataFrame.to_sql"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.to_sql()</span></code></a> writes the objects returned by
+<code class="docutils literal notranslate"><span class="pre">ExtensionArray.astype(object)</span></code> and infers the SQL column type from them.
+The database driver must be able to store these objects:
+if it cannot, convert the column before writing, or register an adapter with
+the driver (for example <a class="reference external" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.register_adapter" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sqlite3.register_adapter()</span></code></a>). Pass <code class="docutils literal notranslate"><span class="pre">dtype</span></code> to
+<a class="reference internal" href="../reference/api/pandas.DataFrame.to_sql.html#pandas.DataFrame.to_sql" title="pandas.DataFrame.to_sql"><code class="xref py py-meth docutils literal notranslate"><span class="pre">DataFrame.to_sql()</span></code></a> to override the inferred column type. ADBC
+connections instead convert the column to Arrow, see
+<a class="reference internal" href="#extending-extension-arrow"><span class="std std-ref">Compatibility with Apache Arrow</span></a>.</p>
+</section>
 </section>
 <section id="subclassing-pandas-data-structures">
 <span id="extending-subclassing-pandas"></span><h2>Subclassing pandas data structures<a class="headerlink" href="#subclassing-pandas-data-structures" title="Link to this heading">#</a></h2>
@@ -1097,6 +1109,7 @@ of my custom list, and setting it to a higher value, than the priority of the pa
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-universal-functions">NumPy universal functions</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-extension-arrays">Testing extension arrays</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compatibility-with-apache-arrow">Compatibility with Apache Arrow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-to-sql-databases">Writing to SQL databases</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subclassing-pandas-data-structures">Subclassing pandas data structures</a><ul class="nav section-nav flex-column">
