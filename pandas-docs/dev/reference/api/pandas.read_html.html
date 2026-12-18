@@ -659,7 +659,8 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">match</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.+'</span></span></em>,</dd>
-<dd><em class="sig-param"><span class="n"><span class="pre">flavor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">flavor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">index_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">skiprows</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
@@ -679,7 +680,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/html.py#L1100-L1349"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_html" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/html.py#L1102-L1371"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.read_html" title="Link to this definition">#</a></dt>
 <dd><p>Read HTML tables into a <code class="docutils literal notranslate"><span class="pre">list</span></code> of <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> objects.</p>
 <p>This function requires one of the following libraries:
 <a class="reference external" href="https://lxml.de/">lxml</a>, <a class="reference external" href="https://github.com/html5lib/html5lib-python">html5lib</a>,
@@ -707,10 +708,18 @@ string). The default value will return all tables contained on a page.
 This value is converted to a regular expression so that there is
 consistent behavior between Beautiful Soup and lxml.</p>
 </dd>
-<dt><strong>flavor</strong><span class="classifier">{“lxml”, “html5lib”, “bs4”} or list-like, optional</span></dt><dd><p>The parsing engine (or list of parsing engines) to use. ‘bs4’ and
+<dt><strong>engine</strong><span class="classifier">{“lxml”, “html5lib”, “bs4”} or list-like, optional</span></dt><dd><p>The parsing engine (or list of parsing engines) to use. ‘bs4’ and
 ‘html5lib’ are synonymous with each other, they are both there for
 backwards compatibility. The default of <code class="docutils literal notranslate"><span class="pre">None</span></code> tries to use <code class="docutils literal notranslate"><span class="pre">lxml</span></code>
 to parse and if that fails it falls back on <code class="docutils literal notranslate"><span class="pre">bs4</span></code> + <code class="docutils literal notranslate"><span class="pre">html5lib</span></code>.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
+</dd>
+<dt><strong>flavor</strong><span class="classifier">{“lxml”, “html5lib”, “bs4”} or list-like, optional</span></dt><dd><p>Alias of <code class="docutils literal notranslate"><span class="pre">engine</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Use <code class="docutils literal notranslate"><span class="pre">engine</span></code> instead.</p>
+</div>
 </dd>
 <dt><strong>header</strong><span class="classifier">int or list-like, optional</span></dt><dd><p>The row (or list of rows for a <a class="reference internal" href="pandas.MultiIndex.html#pandas.MultiIndex" title="pandas.MultiIndex"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiIndex</span></code></a>) to use to
 make the columns headers.</p>

@@ -656,8 +656,8 @@
 
 <dl>
 <dd><em class="sig-param"><span class="n"><span class="pre">destination</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
-<dd><em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>,</dd>
-<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">/</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">root_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'data'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">row_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'row'</span></span></em>,</dd>
@@ -669,13 +669,14 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">encoding</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'utf-8'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">xml_declaration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">pretty_print</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>,</dd>
-<dd><em class="sig-param"><span class="n"><span class="pre">parser</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'lxml'</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">parser</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;no_default&gt;</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">stylesheet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">compression</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'infer'</span></span></em>,</dd>
 <dd><em class="sig-param"><span class="n"><span class="pre">storage_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L3617-L3855"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.to_xml" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L3619-L3868"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.to_xml" title="Link to this definition">#</a></dt>
 <dd><p>Render a DataFrame to an XML document.</p>
 <p>Produces an XML representation of the DataFrame where each row becomes
 an XML element. Column values can be mapped to either XML element text
@@ -733,9 +734,17 @@ dict.</p>
 <dt><strong>pretty_print</strong><span class="classifier">bool, default True</span></dt><dd><p>Whether output should be pretty printed with indentation and
 line breaks.</p>
 </dd>
-<dt><strong>parser</strong><span class="classifier">{‘lxml’,’etree’}, default ‘lxml’</span></dt><dd><p>Parser module to use for building of tree. Only ‘lxml’ and
+<dt><strong>engine</strong><span class="classifier">{‘lxml’,’etree’}, default ‘lxml’</span></dt><dd><p>Parser module to use for building of tree. Only ‘lxml’ and
 ‘etree’ are supported. With ‘lxml’, the ability to use XSLT
 stylesheet is supported.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 3.2.0.</span></p>
+</div>
+</dd>
+<dt><strong>parser</strong><span class="classifier">{‘lxml’,’etree’}, optional</span></dt><dd><p>Alias of <code class="docutils literal notranslate"><span class="pre">engine</span></code>.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 3.2.0: </span>Use <code class="docutils literal notranslate"><span class="pre">engine</span></code> instead.</p>
+</div>
 </dd>
 <dt><strong>stylesheet</strong><span class="classifier">str, path object or file-like object, optional</span></dt><dd><p>A URL, file-like object, or a raw string containing an XSLT
 script used to transform the raw XML output. Script should use
