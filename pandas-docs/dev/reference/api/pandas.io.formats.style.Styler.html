@@ -640,7 +640,7 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/formats/style.py#L85-L4310"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.io.formats.style.Styler" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/io/formats/style.py#L85-L4318"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.io.formats.style.Styler" title="Link to this definition">#</a></dt>
 <dd><p>Helps style a DataFrame or Series according to the data with HTML and CSS.</p>
 <p>This class provides methods for styling and formatting a Pandas DataFrame or Series.
 The styled output can be rendered as HTML or LaTeX, and it supports CSS-based
@@ -684,10 +684,10 @@ given uses <code class="docutils literal notranslate"><span class="pre">pandas.o
 given uses <code class="docutils literal notranslate"><span class="pre">pandas.options.styler.format.thousands</span></code>.</p>
 </dd>
 <dt><strong>escape</strong><span class="classifier">str, optional</span></dt><dd><p>Use ‘html’ to replace the characters <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">'</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;</span></code>
-in cell display string with HTML-safe sequences.</p>
+in the display strings of data cells with HTML-safe sequences.</p>
 <p>Use ‘latex’ to replace the characters <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>, <code class="docutils literal notranslate"><span class="pre">%</span></code>, <code class="docutils literal notranslate"><span class="pre">$</span></code>, <code class="docutils literal notranslate"><span class="pre">#</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code>,
-<code class="docutils literal notranslate"><span class="pre">{</span></code>, <code class="docutils literal notranslate"><span class="pre">}</span></code>, <code class="docutils literal notranslate"><span class="pre">~</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, and <code class="docutils literal notranslate"><span class="pre">\</span></code> in the cell display string with
-LaTeX-safe sequences. Use ‘latex-math’ to replace the characters
+<code class="docutils literal notranslate"><span class="pre">{</span></code>, <code class="docutils literal notranslate"><span class="pre">}</span></code>, <code class="docutils literal notranslate"><span class="pre">~</span></code>, <code class="docutils literal notranslate"><span class="pre">^</span></code>, and <code class="docutils literal notranslate"><span class="pre">\</span></code> in the display strings of data cells
+with LaTeX-safe sequences. Use ‘latex-math’ to replace the characters
 the same way as in ‘latex’ mode, except for math substrings,
 which either are surrounded by two characters <code class="docutils literal notranslate"><span class="pre">$</span></code> or start with
 the character <code class="docutils literal notranslate"><span class="pre">\(</span></code> and end with <code class="docutils literal notranslate"><span class="pre">\)</span></code>.
@@ -746,9 +746,17 @@ uses <code class="docutils literal notranslate"><span class="pre">pandas.options
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p><code class="docutils literal notranslate"><span class="pre">Styler</span></code> is primarily intended for use on safe input that you control.
-When using <code class="docutils literal notranslate"><span class="pre">Styler</span></code> on untrusted, user-provided input to serve HTML,
-you should set <code class="docutils literal notranslate"><span class="pre">escape=&quot;html&quot;</span></code> to prevent security vulnerabilities.
-See the Jinja2 documentation on escaping HTML for more.</p>
+Each <code class="docutils literal notranslate"><span class="pre">escape</span></code> option replaces special characters only in the display
+strings it applies to:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">escape</span></code> in the constructor, <code class="docutils literal notranslate"><span class="pre">Styler.format</span></code>, and the
+<code class="docutils literal notranslate"><span class="pre">styler.format.escape</span></code> option apply to data cells.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">escape</span></code> in <code class="docutils literal notranslate"><span class="pre">Styler.format_index</span></code> applies to index and column labels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">escape</span></code> in <code class="docutils literal notranslate"><span class="pre">Styler.format_index_names</span></code> applies to index and column
+names.</p></li>
+</ul>
+<p>Captions, tooltips, CSS classes, CSS styles, and table attributes are
+never escaped.</p>
 </div>
 <p>Most styling will be done by passing style functions into
 <code class="docutils literal notranslate"><span class="pre">Styler.apply</span></code> or <code class="docutils literal notranslate"><span class="pre">Styler.map</span></code>. Style functions should
