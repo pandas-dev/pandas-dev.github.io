@@ -2596,7 +2596,7 @@ value will be an iterable object of type <code class="docutils literal notransla
 <span class="gp">   .....: </span>    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">reader</span><span class="p">:</span>
 <span class="gp">   .....: </span>        <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 <span class="gp">   .....: </span>
-<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7fdc9cfb3750&gt;</span>
+<span class="go">&lt;pandas.io.parsers.readers.TextFileReader object at 0x7fb364ee1450&gt;</span>
 <span class="go">          0         1         2         3</span>
 <span class="go">0 -1.294524  0.413738  0.276662 -0.472035</span>
 <span class="go">1 -0.013960 -0.362543 -0.006154 -0.923061</span>
@@ -8744,10 +8744,10 @@ numeric categories for values with no label.</p>
 <p>The top-level function <a class="reference internal" href="../reference/api/pandas.read_sas.html#pandas.read_sas" title="pandas.read_sas"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_sas()</span></code></a> can read (but not write) SAS
 XPORT (.xpt) and SAS7BDAT (.sas7bdat) format files.</p>
 <p>SAS files only contain two value types: ASCII text and floating point
-values (usually 8 bytes but sometimes truncated).  For xport files,
-there is no automatic type conversion to integers, dates, or
-categoricals.  For SAS7BDAT files, the format codes may allow date
-variables to be automatically converted to dates.  By default the
+values (usually 8 bytes but sometimes truncated).  <a class="reference internal" href="../reference/api/pandas.read_sas.html#pandas.read_sas" title="pandas.read_sas"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_sas()</span></code></a>
+converts numeric variables with a SAS date or datetime format (for
+example <code class="docutils literal notranslate"><span class="pre">DATE9.</span></code> or <code class="docutils literal notranslate"><span class="pre">DATETIME20.</span></code>) to <code class="docutils literal notranslate"><span class="pre">datetime64</span></code>.  There is no
+automatic conversion to integers or categoricals.  By default the
 whole file is read and returned as a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.</p>
 <p>Specify a <code class="docutils literal notranslate"><span class="pre">chunksize</span></code> or use <code class="docutils literal notranslate"><span class="pre">iterator=True</span></code> to obtain reader
 objects (<code class="docutils literal notranslate"><span class="pre">XportReader</span></code> or <code class="docutils literal notranslate"><span class="pre">SAS7BDATReader</span></code>) for incrementally
