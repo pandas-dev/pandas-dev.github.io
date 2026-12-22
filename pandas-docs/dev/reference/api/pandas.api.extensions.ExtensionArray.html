@@ -842,11 +842,12 @@ by overriding:</p>
 <li><p>__repr__ : A default repr for the ExtensionArray.</p></li>
 <li><p>_formatter : Print scalars inside a Series or DataFrame.</p></li>
 </ul>
+<p>Subclasses should implement <code class="docutils literal notranslate"><span class="pre">__array__</span></code>, such that <code class="docutils literal notranslate"><span class="pre">np.asarray(arr)</span></code>
+matches <code class="docutils literal notranslate"><span class="pre">arr.to_numpy()</span></code>. The default implementation is deprecated.</p>
 <p>Some methods convert the ExtensionArray to an ndarray of Python objects,
-with <code class="docutils literal notranslate"><span class="pre">self.astype(object)</span></code> or with <code class="docutils literal notranslate"><span class="pre">np.asarray(self)</span></code> when
-<code class="docutils literal notranslate"><span class="pre">__array__</span></code> is not implemented, which may be expensive. When
-performance is a concern, we highly recommend overriding the following
-methods:</p>
+with <code class="docutils literal notranslate"><span class="pre">self.astype(object)</span></code> or with <code class="docutils literal notranslate"><span class="pre">np.asarray(self)</span></code>, which may be
+expensive. When performance is a concern, we highly recommend overriding
+the following methods:</p>
 <ul class="simple">
 <li><p>unique</p></li>
 <li><p>factorize / _values_for_factorize</p></li>
