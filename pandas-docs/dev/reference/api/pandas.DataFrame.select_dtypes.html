@@ -795,7 +795,7 @@
 <h1>pandas.DataFrame.select_dtypes<a class="headerlink" href="#pandas-dataframe-select-dtypes" title="Link to this heading">#</a></h1>
 <dl class="py method">
 <dt class="sig sig-object py" id="pandas.DataFrame.select_dtypes">
-<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">select_dtypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L5657-L6227"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.select_dtypes" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">DataFrame.</span></span><span class="sig-name descname"><span class="pre">select_dtypes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exclude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/pandas-dev/pandas/blob/main/pandas/core/frame.py#L5657-L6301"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pandas.DataFrame.select_dtypes" title="Link to this definition">#</a></dt>
 <dd><p>Return a subset of the DataFrame’s columns based on the column dtypes.</p>
 <p>This method allows for filtering columns based on their data types.
 It is useful when working with heterogeneous DataFrames where operations
@@ -845,7 +845,11 @@ or <code class="docutils literal notranslate"><span class="pre">'interval[dateti
 </div>
 <p class="rubric">Notes</p>
 <ul class="simple">
-<li><p>To select all <em>numeric</em> types, use <code class="docutils literal notranslate"><span class="pre">np.number</span></code> or <code class="docutils literal notranslate"><span class="pre">'number'</span></code></p></li>
+<li><p>To select all <em>numeric</em> types, use <code class="docutils literal notranslate"><span class="pre">'number'</span></code>, which selects the
+columns that <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code> keeps, minus bools. <code class="docutils literal notranslate"><span class="pre">np.number</span></code>
+follows the numpy hierarchy, so it also selects timedelta64 columns.
+<code class="docutils literal notranslate"><span class="pre">'number'</span></code>, <code class="docutils literal notranslate"><span class="pre">'integer'</span></code> and <code class="docutils literal notranslate"><span class="pre">'signedinteger'</span></code> currently select
+timedelta64 columns too; this is deprecated</p></li>
 <li><p>To select strings, use the builtin <code class="docutils literal notranslate"><span class="pre">str</span></code>, which selects
 <a class="reference internal" href="pandas.StringDtype.html#pandas.StringDtype" title="pandas.StringDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.StringDtype</span></code></a> columns and <a class="reference internal" href="pandas.ArrowDtype.html#pandas.ArrowDtype" title="pandas.ArrowDtype"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.ArrowDtype</span></code></a>
 <code class="docutils literal notranslate"><span class="pre">string</span></code>/<code class="docutils literal notranslate"><span class="pre">large_string</span></code> columns; the string spec <code class="docutils literal notranslate"><span class="pre">'str'</span></code>

@@ -4652,13 +4652,13 @@ columns <em>without</em> these dtypes” (<code class="docutils literal notransl
 </div>
 <p><a class="reference internal" href="../reference/api/pandas.DataFrame.select_dtypes.html#pandas.DataFrame.select_dtypes" title="pandas.DataFrame.select_dtypes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select_dtypes()</span></code></a> also works with generic dtypes.</p>
 <p>For example, to select all numeric and boolean columns while excluding unsigned
-integers:</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [436]: </span><span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s2">"number"</span><span class="p">,</span> <span class="s2">"bool"</span><span class="p">],</span> <span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="s2">"unsignedinteger"</span><span class="p">])</span>
+integers (<code class="docutils literal notranslate"><span class="pre">&quot;number&quot;</span></code> currently also matches timedelta64 columns, which is deprecated):</p>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [436]: </span><span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="s2">"number"</span><span class="p">,</span> <span class="s2">"bool"</span><span class="p">],</span> <span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="s2">"unsignedinteger"</span><span class="p">,</span> <span class="s2">"timedelta"</span><span class="p">])</span>
 <span class="gh">Out[436]: </span>
-<span class="go">   int64  float64  bool1  bool2 tdeltas</span>
-<span class="go">0      1      4.0   True  False     NaT</span>
-<span class="go">1      2      5.0  False   True  1 days</span>
-<span class="go">2      3      6.0   True  False  1 days</span>
+<span class="go">   int64  float64  bool1  bool2</span>
+<span class="go">0      1      4.0   True  False</span>
+<span class="go">1      2      5.0  False   True</span>
+<span class="go">2      3      6.0   True  False</span>
 </pre></div>
 </div>
 <p>To select string columns include <code class="docutils literal notranslate"><span class="pre">str</span></code>:</p>
