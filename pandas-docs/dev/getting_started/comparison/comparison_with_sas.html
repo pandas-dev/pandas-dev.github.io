@@ -687,7 +687,7 @@ these keywords are unnecessary with Copy-on-Write.</p>
 <p>A SAS data set can be built from specified values by
 placing the data after a <code class="docutils literal notranslate"><span class="pre">datalines</span></code> statement and
 specifying the column names.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data df;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>df;
     <span class="k">input</span> <span class="k">x</span> y;
 <span class="k">    datalines;</span>
 <span class="x">    1 2</span>
@@ -719,7 +719,7 @@ many formats.  The <code class="docutils literal notranslate"><span class="pre">
 tests (<a class="reference external" href="https://raw.githubusercontent.com/pandas-dev/pandas/main/pandas/tests/io/data/csv/tips.csv">csv</a>)
 will be used in many of the following examples.</p>
 <p>SAS provides <code class="docutils literal notranslate"><span class="pre">PROC</span> <span class="pre">IMPORT</span></code> to read csv data into a data set.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc import datafile=<span class="s">'tips.csv'</span> dbms=csv <span class="k">out</span>=tips <span class="k">replace</span>;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc import </span>datafile=<span class="s">'tips.csv'</span> dbms=csv <span class="k">out</span>=tips <span class="k">replace</span>;
     getnames=yes;
 <span class="kr">run;</span>
 </pre></div>
@@ -780,7 +780,7 @@ This can be overridden by <a class="reference internal" href="../../user_guide/o
 </pre></div>
 </div>
 <p>The equivalent in SAS would be:</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc print data=df(obs=<span class="m">5</span>);
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc print </span>data=df(obs=<span class="m">5</span>);
 <span class="kr">run;</span>
 </pre></div>
 </div>
@@ -788,7 +788,7 @@ This can be overridden by <a class="reference internal" href="../../user_guide/o
 <section id="exporting-data">
 <h3>Exporting data<a class="headerlink" href="#exporting-data" title="Link to this heading">#</a></h3>
 <p>The inverse of <code class="docutils literal notranslate"><span class="pre">PROC</span> <span class="pre">IMPORT</span></code> in SAS is <code class="docutils literal notranslate"><span class="pre">PROC</span> <span class="pre">EXPORT</span></code></p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc export data=tips outfile=<span class="s">'tips2.csv'</span> dbms=csv;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc export </span>data=tips outfile=<span class="s">'tips2.csv'</span> dbms=csv;
 <span class="kr">run;</span>
 </pre></div>
 </div>
@@ -805,7 +805,7 @@ and other data formats follow a similar api.</p>
 <h3>Operations on columns<a class="headerlink" href="#operations-on-columns" title="Link to this heading">#</a></h3>
 <p>In the <code class="docutils literal notranslate"><span class="pre">DATA</span></code> step, arbitrary math expressions can
 be used on new or existing columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>tips;
     <span class="k">set</span> tips;
     total_bill = total_bill - <span class="m">2</span>;
     new_bill = total_bill / <span class="m">2</span>;
@@ -844,7 +844,7 @@ a column from the <code class="docutils literal notranslate"><span class="pre">D
 <h3>Filtering<a class="headerlink" href="#filtering" title="Link to this heading">#</a></h3>
 <p>Filtering in SAS is done with an <code class="docutils literal notranslate"><span class="pre">if</span></code> or <code class="docutils literal notranslate"><span class="pre">where</span></code> statement, on one
 or more columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>tips;
     <span class="k">set</span> tips;
     <span class="k">if</span> total_bill &gt; <span class="m">10</span>;
 <span class="kr">run;</span>
@@ -925,7 +925,7 @@ returning all rows with <code class="docutils literal notranslate"><span class="
 <section id="if-then-logic">
 <h3>If/then logic<a class="headerlink" href="#if-then-logic" title="Link to this heading">#</a></h3>
 <p>In SAS, if/then logic can be used to create new columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>tips;
     <span class="k">set</span> tips;
     <span class="k">format</span> bucket $<span class="m">4</span>.;
 
@@ -961,7 +961,7 @@ the <code class="docutils literal notranslate"><span class="pre">where</span></c
 <h3>Date functionality<a class="headerlink" href="#date-functionality" title="Link to this heading">#</a></h3>
 <p>SAS provides a variety of functions to do operations on
 date/datetime columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>tips;
     <span class="k">set</span> tips;
     <span class="k">format</span> date1 date2 date1_plusmonth mmddyy10.;
     date1 = <span class="nb">mdy(</span><span class="m">1</span>, <span class="m">15</span>, <span class="m">2013</span>);
@@ -1020,7 +1020,7 @@ see the <a class="reference internal" href="../../user_guide/timeseries.html#tim
 <h3>Selection of columns<a class="headerlink" href="#selection-of-columns" title="Link to this heading">#</a></h3>
 <p>SAS provides keywords in the <code class="docutils literal notranslate"><span class="pre">DATA</span></code> step to select,
 drop, and rename columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>tips;
     <span class="k">set</span> tips;
     <span class="k">keep</span> sex total_bill tip;
 <span class="kr">run;</span>
@@ -1104,7 +1104,7 @@ drop, and rename columns.</p>
 <section id="sorting-by-values">
 <h3>Sorting by values<a class="headerlink" href="#sorting-by-values" title="Link to this heading">#</a></h3>
 <p>Sorting in SAS is accomplished via <code class="docutils literal notranslate"><span class="pre">PROC</span> <span class="pre">SORT</span></code></p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc sort data=tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc sort </span>data=tips;
     <span class="k">by</span> sex total_bill;
 <span class="kr">run;</span>
 </pre></div>
@@ -1140,7 +1140,7 @@ drop, and rename columns.</p>
 <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a002284668.htm">LENGTHN</a>
 and <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a002283942.htm">LENGTHC</a>
 functions. <code class="docutils literal notranslate"><span class="pre">LENGTHN</span></code> excludes trailing blanks and <code class="docutils literal notranslate"><span class="pre">LENGTHC</span></code> includes trailing blanks.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data <span class="kc">_null_</span>;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span><span class="kc">_null_</span>;
 <span class="k">set</span> tips;
 <span class="k">put</span>(LENGTHN(time));
 <span class="k">put</span>(LENGTHC(time));
@@ -1161,7 +1161,7 @@ Use <code class="docutils literal notranslate"><span class="pre">len</span></cod
 <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a002978282.htm">FINDW</a> function.
 <code class="docutils literal notranslate"><span class="pre">FINDW</span></code> takes the string defined by the first argument and searches for the first position of the substring
 you supply as the second argument.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data <span class="kc">_null_</span>;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span><span class="kc">_null_</span>;
 <span class="k">set</span> tips;
 <span class="k">put</span>(FINDW(sex,<span class="s">'ale'</span>));
 <span class="kr">run;</span>
@@ -1192,7 +1192,7 @@ zero-based.</p>
 <h3>Extracting substring by position<a class="headerlink" href="#extracting-substring-by-position" title="Link to this heading">#</a></h3>
 <p>SAS extracts a substring from a string based on its position with the
 <a class="reference external" href="https://support.sas.com/documentation/cdl/en/imlug/66845/HTML/default/viewer.htm#imlug_langref_sect455.htm">SUBSTR</a> function.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data <span class="kc">_null_</span>;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span><span class="kc">_null_</span>;
 <span class="k">set</span> tips;
 <span class="k">put</span>(<span class="nb">substr(</span>sex,<span class="m">1</span>,<span class="m">1</span>));
 <span class="kr">run;</span>
@@ -1223,7 +1223,7 @@ indexes are zero-based.</p>
 <p>The SAS <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a000214639.htm">SCAN</a>
 function returns the nth word from a string. The first argument is the string you want to parse and the
 second argument specifies which word you want to extract.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data firstlast;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>firstlast;
 <span class="k">input</span> String $<span class="m">60</span>.;
 First_Name = <span class="nb">scan(</span>string, <span class="m">1</span>);
 Last_Name = <span class="nb">scan(</span>string, -<span class="m">1</span>);
@@ -1256,7 +1256,7 @@ word by index. Note there are more powerful approaches should you need them.</p>
 <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/viewer.htm#a000245912.htm">LOWCASE</a> and
 <a class="reference external" href="https://support.sas.com/documentation/cdl/en/lrdict/64316/HTML/default/a002598106.htm">PROPCASE</a>
 functions change the case of the argument.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data firstlast;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>firstlast;
 <span class="k">input</span> String $<span class="m">60</span>.;
 string_up = <span class="nb">UPCASE(</span>string);
 string_low = <span class="nb">LOWCASE(</span>string);
@@ -1292,7 +1292,7 @@ Jane Cook;
 types of joins are accomplished using the <code class="docutils literal notranslate"><span class="pre">in=</span></code> dummy
 variables to track whether a match was found in one or both
 input frames.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc sort data=df1;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc sort </span>data=df1;
     <span class="k">by</span> <span class="k">key</span>;
 <span class="kr">run;</span>
 
@@ -1340,7 +1340,7 @@ ignored by default for aggregations.</p>
 </div>
 <p>One difference is that missing data cannot be compared to its sentinel value.
 For example, in SAS you could do this to filter missing values.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>data outer_join_<span class="kc">null</span>s;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">data </span>outer_join_<span class="kc">null</span>s;
     <span class="k">set</span> outer_join;
     <span class="k">if</span> value_x = .;
 <span class="kr">run;</span>
@@ -1384,7 +1384,7 @@ For example, in SAS you could do this to filter missing values.</p>
 <p>SAS’s <code class="docutils literal notranslate"><span class="pre">PROC</span> <span class="pre">SUMMARY</span></code> can be used to group by one or
 more key variables and compute aggregations on
 numeric columns.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc summary data=tips nway;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc summary </span>data=tips nway;
     class sex smoker;
     var total_bill tip;
     <span class="k">output</span> <span class="k">out</span>=tips_summed sum=;
@@ -1411,7 +1411,7 @@ numeric columns.</p>
 <p>In SAS, if the group aggregations need to be used with
 the original frame, it must be merged back together.  For
 example, to subtract the mean for each observation by smoker group.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc summary data=tips <span class="k">missing</span> nway;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc summary </span>data=tips <span class="k">missing</span> nway;
     class smoker;
     var total_bill;
     <span class="k">output</span> <span class="k">out</span>=smoker_means <span class="nb">mean(</span>total_bill)=group_bill;
@@ -1460,7 +1460,7 @@ succinctly expressed in one operation.</p>
 replicate most other by group processing from SAS. For example,
 this <code class="docutils literal notranslate"><span class="pre">DATA</span></code> step reads the data by sex/smoker group and filters to
 the first entry for each.</p>
-<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span>proc sort data=tips;
+<div class="highlight-sas notranslate"><div class="highlight"><pre><span></span><span class="kr">proc sort </span>data=tips;
    <span class="k">by</span> sex smoker;
 <span class="kr">run;</span>
 
