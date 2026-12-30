@@ -1414,7 +1414,7 @@ step size of that instance’s resolution:</p>
 <p>Because <a class="reference internal" href="../reference/api/pandas.Timestamp.html#pandas.Timestamp" title="pandas.Timestamp"><code class="xref py py-class docutils literal notranslate"><span class="pre">Timestamp</span></code></a> construction automatically picks a resolution wide
 enough to represent the input, a value outside the nanosecond range (such as
 <code class="docutils literal notranslate"><span class="pre">&quot;3000-06-10&quot;</span></code>) is parsed using a coarser unit rather than raising
-<code class="xref py py-class docutils literal notranslate"><span class="pre">OutOfBoundsDatetime</span></code>:</p>
+<code class="xref py py-class docutils literal notranslate"><span class="pre">OutOfBoundsDatetime</span></code>, unless it is a string with nanosecond precision:</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [108]: </span><span class="n">far_future</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"3000-06-10"</span><span class="p">)</span>
 
 <span class="gp">In [109]: </span><span class="n">far_future</span>
@@ -3443,7 +3443,7 @@ or calendars with additional rules.</p>
 <span class="gp">In [315]: </span><span class="n">cal</span><span class="o">.</span><span class="n">rules</span>
 <span class="gh">Out[315]: </span>
 <span class="go">[Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f61a823f7f0&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fdcb542f7f0&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 
 <span class="gp">In [316]: </span><span class="n">new_cal</span> <span class="o">=</span> <span class="n">HolidayCalendarFactory</span><span class="p">(</span><span class="s2">"NewExampleCalendar"</span><span class="p">,</span> <span class="n">cal</span><span class="p">,</span> <span class="n">USLaborDay</span><span class="p">)</span>
@@ -3452,7 +3452,7 @@ or calendars with additional rules.</p>
 <span class="gh">Out[317]: </span>
 <span class="go">[Holiday: Labor Day (month=9, day=1, offset=&lt;DateOffset: weekday=MO(+1)&gt;),</span>
 <span class="go"> Holiday: Memorial Day (month=5, day=31, offset=&lt;DateOffset: weekday=MO(-1)&gt;),</span>
-<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7f61a823f7f0&gt;),</span>
+<span class="go"> Holiday: July 4th (month=7, day=4, observance=&lt;function nearest_workday at 0x7fdcb542f7f0&gt;),</span>
 <span class="go"> Holiday: Columbus Day (month=10, day=1, offset=&lt;DateOffset: weekday=MO(+2)&gt;)]</span>
 </pre></div>
 </div>
